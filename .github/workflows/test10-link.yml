@@ -19,7 +19,7 @@ jobs:
           def info(p):
               d=Path(p).read_bytes(); return len(d), hashlib.sha256(d).hexdigest()
           expected={
-           'downloads/MBI-Signal-Seeker.apk':(5954623,'3b9083e0b150b6bdc9851c6c01ff769a715bafef4879b32ad9f71aa887bda92'),
+           'downloads/MBI-Signal-Seeker.apk':(5954623,'3b908b3e0b150b6bdc9851c6c01ff769a715bafef4879b32ad9f71aa887bda92'),
            'downloads/MBI-Signal-Seeker-test6.apk':(5966915,'9e5ad7743586b849ed6ee94e97413c126b0f0956b0f735ac38149985710aacd4'),
            'downloads/MBI-Signal-Seeker-test7.apk':(5966915,'4d8ec63558b3649e74059683fc10460803488e7d02589382a6f70395637d5ef5'),
            'downloads/MBI-Signal-Seeker-test7b.apk':(5966915,'ea45b83173a433e7aac55ac0f426b4e1222220193c3f1e7ec16a626558429437'),
