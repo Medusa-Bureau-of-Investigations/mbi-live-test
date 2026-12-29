@@ -11,40 +11,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect downloads
+      - name: Inspect zips
         shell: bash
         run: |
           set +e
-          echo '=== SIZES SHA256 FILE ==='
-          ls -l downloads apple-seeker.html index.html apple.html information.html
-          sha256sum downloads/* apple-seeker.html
-          file downloads/* apple-seeker.html
-          echo '=== ZIP TESTS AND LISTS ==='
-          unzip -t downloads/android-scanner.zip | tail -5
-          unzip -l downloads/android-scanner.zip
-          unzip -t downloads/windows-scanner.zip | tail -5
-          unzip -l downloads/windows-scanner.zip
-          mkdir -p /tmp/androidzip /tmp/windowszip
-          unzip -q -o downloads/android-scanner.zip -d /tmp/androidzip
-          unzip -q -o downloads/windows-scanner.zip -d /tmp/windowszip
-          echo '=== ANDROID ZIP FILES ==='
-          find /tmp/androidzip -type f -printf '%s %p\n' | sort -k2
-          echo '=== WINDOWS ZIP FILES ==='
-          find /tmp/windowszip -type f -printf '%s %p\n' | sort -k2
-          echo '=== TEXT HEADS ==='
-          head -50 downloads/apple-access.txt
-          grep -R -n -i 'download' --include='*.html' index.html apple.html information.html apple-seeker.html downloads/signal-log.html
+          unzip -t downloads/mbi-android-scanner.zip | tail -3
+          unzip -l downloads/mbi-android-scanner.zip
+          unzip -t downloads/mbi-windows-scanner.zip | tail -3
+          unzip -l downloads/mbi-windows-scanner.zip
+          mkdir -p /tmp/az /tmp/wz
+          unzip -q -o downloads/mbi-android-scanner.zip -d /tmp/az
+          unzip -q -o downloads/mbi-windows-scanner.zip -d /tmp/wz
+          echo ANDROID_FILES
+          find /tmp/az -type f -printf '%s %p\n' | sort -k2
+          echo WINDOWS_FILES
+          find /tmp/wz -type f -printf '%s %p\n' | sort -k2
+          echo WINDOWS_TEXT
+          find /tmp/wz -type f \( -name '*.txt' -o -name '*.md' -o -name '*.bat' -o -name '*.py' \) -exec echo ---{} \; -exec head -60 {} \;
           AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort | tail -1)
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort | tail -1)
-          echo "AAPT=$AAPT APKSIGNER=$APKSIGNER"
-          for apk in downloads/*.apk $(find /tmp/androidzip -name '*.apk' | sort); do
-            echo "=== APK $apk ==="
-            ls -l "$apk"
-            sha256sum "$apk"
-            file "$apk"
+          for apk in $(find /tmp/az -name '*.apk' | sort); do
+            echo "=== NESTED APK $apk ==="
+            ls -l "$apk"; sha256sum "$apk"; file "$apk"
             unzip -t "$apk" | tail -3
-            unzip -l "$apk" | head -40
-            "$AAPT" dump badging "$apk" | head -30
+            "$AAPT" dump badging "$apk" | head -8
             "$APKSIGNER" verify --verbose --print-certs "$apk"
-            echo "apksigner exit $?"
+            echo "exit $?"
           done
+          echo DIRECT_COMPARE
+          sha256sum downloads/MBI-Signal-Seeker.apk downloads/Medusa-Guardian.apk
