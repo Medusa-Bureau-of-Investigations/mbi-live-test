@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>MBI Flip Cards — Live Test</title><link rel="icon" href="/mbi-live-test/favicon.svg">
+<style>body{margin:0;font-family:Arial,sans-serif;background:#07130c;color:#f4fff6}#fallback{max-width:760px;margin:24px auto;padding:0 18px;line-height:1.55}#fallback a{color:#39ff88;font-weight:700}</style>
+<script src="/mbi-live-test/test-enhance.js?v=step89"></script></head><body>
+<div id="root"></div>
+<div id="fallback"><h1>MBI Flip Cards — Live Test</h1><p>Every flip card has a stable direct link. Opening one lands on that card back with readable text.</p><ul><li id="people"><a href="/mbi-live-test/cards/#people">People card — direct link</a></li><li id="effects"><a href="/mbi-live-test/cards/#effects">Effects card — direct link</a></li><li id="technology"><a href="/mbi-live-test/cards/#technology">Technology card — direct link</a></li><li id="patents"><a href="/mbi-live-test/cards/#patents">Patents card — direct link</a></li><li id="case-files"><a href="/mbi-live-test/cards/#case-files">Case files card — direct link</a></li><li id="records"><a href="/mbi-live-test/cards/#records">Records card — direct link</a></li><li id="tools"><a href="/mbi-live-test/cards/#tools">Tools card — direct link</a></li><li id="speculation"><a href="/mbi-live-test/cards/#speculation">Speculation card — direct link</a></li><li id="myth"><a href="/mbi-live-test/cards/#myth">Myth card — direct link</a></li><li id="sensitive"><a href="/mbi-live-test/cards/#sensitive">Sensitive card — direct link</a></li></ul><p>Loading inside the public MBI live test. If it does not appear, use these readable test pages:</p><p><a href="/mbi-live-test/">Test Welcome and Downloads</a> · <a href="/mbi-live-test/full-website/">Full Website</a> · <a href="/mbi-live-test/cards/">Flip Cards</a> · <a href="/mbi-live-test/search/">Search</a> · <a href="/mbi-live-test/apple-seeker.html">Apple Live Signal Seeker</a> · <a href="/mbi-live-test/signal-tracker/">Signal Tracker</a> · <a href="/mbi-live-test/information.html">Information</a></p></div>
+<script type="module">
+const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
+try{
+ localStorage.setItem('mg-hologram-v2','0');sessionStorage.setItem('mg-welcome','1');sessionStorage.setItem('mg-booted','1');document.documentElement.dataset.mgHologram='off';
+ const route='/mbi-live-test/start-here/'+(location.hash&&location.hash.length>1?'#card='+location.hash.slice(1):'');
+ history.replaceState(null,'',route);
+ const css=await (await fetch('/mbi-live-test/assets/index-Djmfv4Jw.css')).text();
+ const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
+ let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();
+ js=fix(js).split('import("./').join('import("/mbi-live-test/assets/').split("import('./").join("import('/mbi-live-test/assets/").split('from"./').join('from"/mbi-live-test/assets/').split("from'./").join("from'/mbi-live-test/assets/");
+ await import(URL.createObjectURL(new Blob([js],{type:'text/javascript'})));
+ const iv=setInterval(()=>{const r=document.getElementById('root');if(r&&r.textContent.trim().length>80){document.getElementById('fallback')?.remove();clearInterval(iv);}},700);
+ setTimeout(()=>clearInterval(iv),20000);
+}catch(e){document.getElementById('fallback').insertAdjacentHTML('beforeend','<p>This test page could not start in this browser. The readable test links above still work.</p>');}
+</script></body></html>
