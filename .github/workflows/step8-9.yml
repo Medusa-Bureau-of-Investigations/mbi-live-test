@@ -1,0 +1,259 @@
+name: step8-9-test-only
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Step 8 cards and Step 9 search (test only)
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          root=pathlib.Path('.')
+          enhance=r'''
+          /* MBI live test Step 8/9: card direct links, readable backs, exact-first search. Test only. */
+          (function(){
+          var BASE='/mbi-live-test';
+          var FOLDERS=[['people','People'],['effects','Effects'],['technology','Technology'],['patents','Patents'],['case-files','Case files'],['records','Records'],['tools','Tools'],['speculation','Speculation'],['myth','Myth'],['sensitive','Sensitive']];
+          function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+          function norm(s){return (s||'').toLowerCase().replace(/\s+/g,' ').trim()}
+          function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+          /* Intercept SPA links inside #root so they route in place instead of reloading
+             into a blank shell or the static welcome page. Downloads/files stay native. */
+          document.addEventListener('click',function(e){
+            var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+            var rootEl=document.getElementById('root'); if(!rootEl||!rootEl.contains(a)) return;
+            if(a.hasAttribute('download')||a.target==='_blank') return;
+            var u; try{u=new URL(a.href)}catch(_){return}
+            if(u.origin!==location.origin) return;
+            if(u.pathname.indexOf(BASE)!==0) return;
+            if(/\.(apk|zip|txt|html|pdf|mp3|wav|ogg|png|jpg|jpeg|svg|webmanifest)$/i.test(u.pathname)) return;
+            if(u.pathname.indexOf(BASE+'/downloads/')===0) return;
+            if(a.dataset.mbiDirect) return;
+            e.preventDefault();
+            var target=u.pathname+(u.search||'')+(u.hash||'');
+            if(target!==location.pathname+location.search+location.hash){history.pushState(null,'',target);}
+            window.dispatchEvent(new PopStateEvent('popstate'));
+            window.dispatchEvent(new HashChangeEvent('hashchange'));
+            setTimeout(function(){window.scrollTo(0,0);scan();},350);
+          },true);
+          function folderOf(el){
+            var t=norm(el.textContent);
+            for(var i=0;i<FOLDERS.length;i++){if(t.indexOf(norm(FOLDERS[i][1]))===0||t===norm(FOLDERS[i][1]))return FOLDERS[i];}
+            return null;
+          }
+          function cardSlugFromHash(){
+            var h=decodeURIComponent(location.hash||'');
+            var m=h.match(/card=([a-z0-9-]+)/i)||h.match(/^#([a-z0-9-]+)$/i);
+            if(!m) return null;
+            var s=slug(m[1]);
+            for(var i=0;i<FOLDERS.length;i++) if(FOLDERS[i][0]===s) return s;
+            return null;
+          }
+          function buildReadable(){
+            var rootEl=document.getElementById('root'); if(!rootEl) return;
+            var tiles=[].slice.call(rootEl.querySelectorAll('a[href*="#/p/"]'));
+            if(tiles.length<5) return;
+            var sig=tiles.length+'|'+location.pathname;
+            var existing=document.getElementById('mbi-readable-cards');
+            if(existing&&existing.dataset.sig===sig) return;
+            if(existing) existing.remove();
+            var groups={},order=[];
+            tiles.forEach(function(a){
+              var node=a,group=null;
+              for(var d=0;d<8&&node;d++){node=node.parentElement;if(!node)break;
+                var heads=node.querySelectorAll?node.querySelectorAll('h2,h3'):[];
+                for(var i=0;i<heads.length;i++){var f=folderOf(heads[i]);if(f){group=f;break;}}
+                if(group)break;}
+              if(!group) group=['cards','Cards'];
+              if(!groups[group[0]]){groups[group[0]]={name:group[1],items:[],seen:{}};order.push(group[0]);}
+              var title=(a.textContent||'').replace(/\s+/g,' ').trim();
+              var desc=''; var p=a.parentElement;
+              if(p){var pt=(p.textContent||'').replace(/\s+/g,' ').trim(); if(pt.length>title.length) desc=pt.replace(title,'').trim();}
+              var key=a.getAttribute('href')+'|'+title;
+              if(title&&!groups[group[0]].seen[key]){groups[group[0]].seen[key]=1;groups[group[0]].items.push({title:title,desc:desc,href:a.getAttribute('href')});}
+            });
+            if(!order.length) return;
+            var sec=document.createElement('section'); sec.id='mbi-readable-cards'; sec.dataset.sig=sig;
+            sec.setAttribute('aria-label','Readable flip card index');
+            sec.style.cssText='max-width:900px;margin:28px auto;padding:18px;border:1px solid #39ff8855;border-radius:14px;background:rgba(4,20,12,.88);color:#eafff1;font-family:Arial,sans-serif;line-height:1.5';
+            var want=cardSlugFromHash();
+            var html='<h2 style="margin-top:0">Flip cards — direct links &amp; readable card backs</h2><p>Every card below has a stable direct link. Open a link to land on that card back; the text is readable here without flipping.</p>';
+            FOLDERS.forEach(function(f){
+              var g=groups[f[0]]; if(!g) return;
+              html+='<details id="card-'+f[0]+'" '+(want===f[0]?'open':'')+' style="margin:10px 0;border-top:1px solid #39ff8833;padding-top:10px">';
+              html+='<summary style="cursor:pointer;font-weight:700;font-size:1.1em">'+esc(g.name)+' card</summary>';
+              html+='<p><a data-mbi-direct="1" href="'+BASE+'/cards/#'+f[0]+'">Direct link: '+esc(g.name)+' card</a> · <a data-mbi-direct="1" href="'+BASE+'/full-website/#card='+f[0]+'">Open in full website</a></p><ul>';
+              g.items.forEach(function(it){html+='<li><a href="'+esc(it.href)+'">'+esc(it.title)+'</a>'+(it.desc?' — '+esc(it.desc):'')+'</li>';});
+              html+='</ul></details>';
+            });
+            sec.innerHTML=html;
+            rootEl.appendChild(sec);
+            if(want){var d=document.getElementById('card-'+want); if(d){d.open=true; setTimeout(function(){d.scrollIntoView({block:'start'});},400);}}
+          }
+          function tagFlipButtons(){
+            var rootEl=document.getElementById('root'); if(!rootEl) return;
+            [].slice.call(rootEl.querySelectorAll('button')).forEach(function(b){
+              var f=folderOf(b); if(!f||b.dataset.mbiCard) return;
+              if(norm(b.textContent).indexOf('tile')<0&&norm(b.textContent)!==norm(f[1])) return;
+              b.dataset.mbiCard=f[0]; if(!b.id) b.id='flip-'+f[0];
+              var link=document.createElement('a'); link.textContent='Direct link: '+f[1]+' card';
+              link.href=BASE+'/cards/#'+f[0]; link.dataset.mbiDirect='1';
+              link.style.cssText='display:inline-block;margin:6px 0 14px;color:#39ff88;font-weight:700';
+              if(b.parentElement) b.parentElement.insertBefore(link,b.nextSibling);
+            });
+            var want=cardSlugFromHash();
+            if(want&&!window.__mbiCardOpened){
+              var btn=document.querySelector('button[data-mbi-card="'+want+'"]');
+              if(btn){window.__mbiCardOpened=want; btn.scrollIntoView({block:'center'});}
+            }
+          }
+          /* Exact-first search ranking: exact title/word first, dedupe, cap at 20. */
+          var EXTRA=[
+            {title:'The Legend',href:BASE+'/cards/#myth',text:'The Legend Myth petrifying Medusa legend card',keys:['petrifying','legend']},
+            {title:'CITIZENSLAW01',href:BASE+'/',text:'CITIZENSLAW01 MBI Live Test Welcome',keys:['citizenslaw01']},
+            {title:'Medusa — Myth card',href:BASE+'/cards/#myth',text:'Medusa Myth Legend card',keys:['medusa']}
+          ];
+          function queryText(){
+            var inp=document.querySelector('#root input[type="search"],#root input[placeholder*="earch" i],#root input[type="text"]');
+            if(inp&&inp.value.trim()) return inp.value.trim();
+            var p=new URLSearchParams(location.search);
+            return (p.get('q')||p.get('query')||p.get('search')||'').trim();
+          }
+          function score(q,title,text){
+            q=norm(q); title=norm(title); text=norm(text); if(!q) return 0;
+            var words=q.split(' '),s=0;
+            if(title===q)s+=1000;
+            words.forEach(function(w){
+              if(!w)return;
+              var exact=new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)');
+              if(exact.test(title))s+=300; else if(title.indexOf(w)>=0)s+=80;
+              if(exact.test(text))s+=120; else if(text.indexOf(w)>=0)s+=10;
+            });
+            if(title.indexOf(q)===0)s+=150;
+            return s;
+          }
+          var ranking=false,lastSig='';
+          function rankSearch(){
+            if(ranking) return;
+            if(location.pathname.indexOf('/search')<0) return;
+            var rootEl=document.getElementById('root'); if(!rootEl) return;
+            var q=queryText(); if(!q) return;
+            var links=[].slice.call(rootEl.querySelectorAll('a[href]')).filter(function(a){
+              return !a.closest('nav,header')&&!a.dataset.mbiDirect&&norm(a.textContent).length>1;
+            });
+            if(links.length<2) return;
+            var items=[],seen={};
+            links.forEach(function(a){
+              var box=a.closest('li,article')||a.parentElement; if(!box||box===rootEl) box=a;
+              var title=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,160);
+              var text=(box.textContent||'').replace(/\s+/g,' ').trim();
+              var key=(a.getAttribute('href')||'')+'|'+norm(title);
+              if(seen[key]){box.style.display='none';return;}
+              seen[key]=1;
+              items.push({box:box,title:title,text:text,score:score(q,title,text)});
+            });
+            EXTRA.forEach(function(ex){
+              if(ex.keys.indexOf(norm(q))>=0&&!items.some(function(it){return norm(it.title)===norm(ex.title)})){
+                var div=document.createElement('div'); div.dataset.mbiExtra='1';
+                div.innerHTML='<a href="'+ex.href+'" data-mbi-direct="1" style="color:#39ff88;font-weight:700">'+esc(ex.title)+'</a><p>'+esc(ex.text)+'</p>';
+                items.push({box:div,title:ex.title,text:ex.text,score:score(q,ex.title,ex.text)+500});
+              }
+            });
+            items.sort(function(x,y){return y.score-x.score});
+            var sig=q+'|'+items.map(function(i){return i.title}).join('|');
+            if(sig===lastSig) return; lastSig=sig; ranking=true;
+            var parent=items[0].box.parentElement||rootEl;
+            items.forEach(function(it,idx){
+              it.box.style.display=idx<20?'':'none';
+              parent.appendChild(it.box);
+            });
+            var note=document.getElementById('mbi-search-note');
+            if(!note){note=document.createElement('p');note.id='mbi-search-note';note.style.cssText='color:#39ff88;font-weight:700';parent.insertBefore(note,parent.firstChild);}
+            note.textContent='Exact matches first — showing '+Math.min(20,items.length)+' of '+items.length+' deduplicated results for "'+q+'".';
+            setTimeout(function(){ranking=false;},50);
+          }
+          var timer=null;
+          function scan(){buildReadable();tagFlipButtons();rankSearch();}
+          function schedule(){clearTimeout(timer);timer=setTimeout(scan,250);}
+          new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+          document.addEventListener('input',schedule,true);
+          window.addEventListener('hashchange',function(){window.__mbiCardOpened=null;schedule();});
+          window.addEventListener('popstate',schedule);
+          schedule();
+          })();
+          '''
+          (root/'test-enhance.js').write_text(enhance)
+          def loader(title, route_expr, extra=''):
+              return f'''<!doctype html>
+          <html lang="en-CA"><head><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+          <title>{title}</title><link rel="icon" href="/mbi-live-test/favicon.svg">
+          <style>body{{margin:0;font-family:Arial,sans-serif;background:#07130c;color:#f4fff6}}#fallback{{max-width:760px;margin:24px auto;padding:0 18px;line-height:1.55}}#fallback a{{color:#39ff88;font-weight:700}}</style>
+          <script src="/mbi-live-test/test-enhance.js?v=step89"></script></head><body>
+          <div id="root"></div>
+          <div id="fallback"><h1>{title}</h1>{extra}<p>Loading inside the public MBI live test. If it does not appear, use these readable test pages:</p><p><a href="/mbi-live-test/">Test Welcome and Downloads</a> · <a href="/mbi-live-test/full-website/">Full Website</a> · <a href="/mbi-live-test/cards/">Flip Cards</a> · <a href="/mbi-live-test/search/">Search</a> · <a href="/mbi-live-test/apple-seeker.html">Apple Live Signal Seeker</a> · <a href="/mbi-live-test/signal-tracker/">Signal Tracker</a> · <a href="/mbi-live-test/information.html">Information</a></p></div>
+          <script type="module">
+          const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
+          try{{
+           localStorage.setItem('mg-hologram-v2','0');sessionStorage.setItem('mg-welcome','1');sessionStorage.setItem('mg-booted','1');document.documentElement.dataset.mgHologram='off';
+           const route={route_expr};
+           history.replaceState(null,'',route);
+           const css=await (await fetch('/mbi-live-test/assets/index-Djmfv4Jw.css')).text();
+           const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
+           let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();
+           js=fix(js).split('import("./').join('import("/mbi-live-test/assets/').split("import('./").join("import('/mbi-live-test/assets/").split('from"./').join('from"/mbi-live-test/assets/').split("from'./").join("from'/mbi-live-test/assets/");
+           await import(URL.createObjectURL(new Blob([js],{{type:'text/javascript'}})));
+           const iv=setInterval(()=>{{const r=document.getElementById('root');if(r&&r.textContent.trim().length>80){{document.getElementById('fallback')?.remove();clearInterval(iv);}}}},700);
+           setTimeout(()=>clearInterval(iv),20000);
+          }}catch(e){{document.getElementById('fallback').insertAdjacentHTML('beforeend','<p>This test page could not start in this browser. The readable test links above still work.</p>');}}
+          </script></body></html>
+          '''
+          folders=[('people','People'),('effects','Effects'),('technology','Technology'),('patents','Patents'),('case-files','Case files'),('records','Records'),('tools','Tools'),('speculation','Speculation'),('myth','Myth'),('sensitive','Sensitive')]
+          card_links=''.join(f'<li id="{s}"><a href="/mbi-live-test/cards/#{s}">{n} card — direct link</a></li>' for s,n in folders)
+          cards_extra=f'<p>Every flip card has a stable direct link. Opening one lands on that card back with readable text.</p><ul>{card_links}</ul>'
+          (root/'cards').mkdir(exist_ok=True)
+          (root/'cards'/'index.html').write_text(loader('MBI Flip Cards — Live Test', "'/mbi-live-test/start-here/'+(location.hash&&location.hash.length>1?'#card='+location.hash.slice(1):'')", cards_extra))
+          (root/'search').mkdir(exist_ok=True)
+          (root/'search'/'index.html').write_text(loader('Search — MBI Live Test', "'/mbi-live-test/search/'+location.search+location.hash"))
+          (root/'404.html').write_text(loader('MBI Live Test', "location.pathname+location.search+location.hash"))
+          # Bulk: every SPA route shell that pointed at the main bundle becomes a test loader.
+          skip={'full-website','signal-tracker','cards','search'}
+          for p in sorted(root.glob('*/index.html')):
+              if p.parent.name in skip: continue
+              t=p.read_text(errors='ignore')
+              if '/project-tranquility/assets/' in t:
+                  p.write_text(loader('MedusaGuardian — MBI Live Test', "location.pathname+location.search+location.hash"))
+                  print('loader',p)
+          # Add enhance to existing loaders, preserving everything else.
+          for name in ['full-website/index.html','signal-tracker/index.html']:
+              p=root/name; t=p.read_text()
+              if 'test-enhance.js' not in t:
+                  t=t.replace('</head>','<script src="/mbi-live-test/test-enhance.js?v=step89"></script></head>',1)
+                  p.write_text(t); print('enhanced',name)
+          # Bump service worker cache so stale shells are dropped.
+          sw=root/'sw.js'
+          if sw.exists():
+              t=sw.read_text(); t=re.sub(r'mg-shell-[^"\']+', 'mg-shell-step8-9', t, count=1); sw.write_text(t)
+          # Sitemap: add cards/search if a sitemap exists.
+          for name in ['sitemap.xml']:
+              p=root/name
+              if p.exists():
+                  t=p.read_text()
+                  for u in ['https://medusa-bureau-of-investigations.github.io/mbi-live-test/cards/','https://medusa-bureau-of-investigations.github.io/mbi-live-test/search/']:
+                      if u not in t and '</urlset>' in t:
+                          t=t.replace('</urlset>',f'<url><loc>{u}</loc></url></urlset>')
+                  p.write_text(t)
+          PY
+      - name: Commit test-only changes and remove workflow
+        run: |
+          git config user.name "MBI Live Test"
+          git config user.email "actions@github.com"
+          rm -f .github/workflows/step8-9.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "Test only Step 8 card direct links/readable backs + Step 9 exact-first search" || echo "nothing to commit"
+          git push
