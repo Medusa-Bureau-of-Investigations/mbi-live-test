@@ -1,5 +1,11 @@
 # Recently added - MBI live test
 
+## MBI Signal Seeker Test10 - 2026-12-29
+
+- Download: `downloads/MBI-Signal-Seeker-test10.apk` (live test button on the home page).
+- Test10 live test build. Size: 5,975,107 bytes. SHA-256: 6843de61c4b467880686f0bfa552831eccc03c68275e6be90e8607eda9c88404. Package: org.projecttranquility.mbiscanner.test10. Installs side-by-side; do not uninstall the main app or earlier tests. Grant the permissions it requests for testing.
+- Earlier downloads verified unchanged (sizes checked, SHA-256 recorded in the publishing workflow, files not modified): main, Test6, Test7, Test7b, Test8 and Test9.
+
 ## 2026-12-29 - RADAR TEST9 proof / calibration / AI shield (recently added)
 
 - File: `downloads/MBI-Signal-Seeker-test9.apk`
