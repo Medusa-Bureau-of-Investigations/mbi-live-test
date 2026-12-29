@@ -30,15 +30,18 @@ a.button:focus,a.button:hover{background:#fff200;outline:3px solid #fff;outline-
 <nav class="buttons" aria-label="MBI live test downloads and links">
 <a class="button" href="/mbi-live-test/full-website/">ENTER FULL WEBSITE</a>
 <a class="button" href="/mbi-live-test/apple-seeker.html">APPLE LIVE SIGNAL SEEKER</a>
-<a class="button" href="/mbi-live-test/apple-seeker.html" download>DOWNLOAD APPLE SEEKER HTML</a>
-<a class="button" href="/mbi-live-test/downloads/apple-access.txt" download>DOWNLOAD APPLE ACCESS TXT</a>
+<a class="button" href="/mbi-live-test/apple-seeker.html" download="apple-seeker.html" data-force-download>DOWNLOAD APPLE SEEKER HTML</a>
+<a class="button" href="/mbi-live-test/downloads/apple-access.txt" download="apple-access.txt" data-force-download>DOWNLOAD APPLE ACCESS TXT</a>
 <a class="button" href="/mbi-live-test/downloads/signal-log.html">OPEN SIGNAL LOG</a>
-<a class="button" href="/mbi-live-test/downloads/signal-log.html" download>DOWNLOAD SIGNAL LOG</a>
-<a class="button" href="/mbi-live-test/downloads/MBI-Signal-Seeker.apk" download>DOWNLOAD ANDROID SIGNAL SEEKER APK</a>
-<a class="button" href="/mbi-live-test/downloads/Medusa-Guardian.apk" download>DOWNLOAD MEDUSA GUARDIAN APK</a>
-<a class="button" href="/mbi-live-test/downloads/mbi-android-scanner.zip" download>DOWNLOAD ANDROID SCANNER ZIP</a>
-<a class="button" href="/mbi-live-test/downloads/mbi-windows-scanner.zip" download>DOWNLOAD WINDOWS SCANNER ZIP</a>
+<a class="button" href="/mbi-live-test/downloads/signal-log.html" download="signal-log.html" data-force-download>DOWNLOAD SIGNAL LOG</a>
+<a class="button" href="/mbi-live-test/downloads/MBI-Signal-Seeker.apk" download="MBI-Signal-Seeker.apk" data-force-download>DOWNLOAD ANDROID SIGNAL SEEKER APK</a>
+<a class="button" href="/mbi-live-test/downloads/Medusa-Guardian.apk" download="Medusa-Guardian.apk" data-force-download>DOWNLOAD MEDUSA GUARDIAN APK</a>
+<a class="button" href="/mbi-live-test/downloads/mbi-android-scanner.zip" download="mbi-android-scanner.zip" data-force-download>DOWNLOAD ANDROID SCANNER ZIP</a>
+<a class="button" href="/mbi-live-test/downloads/mbi-windows-scanner.zip" download="mbi-windows-scanner.zip" data-force-download>DOWNLOAD WINDOWS SCANNER ZIP</a>
 <a class="button" href="/mbi-live-test/information.html">INFORMATION</a>
 </nav>
 <p class="small">No account needed. PUBLIC LIVE TEST · Exact baseline before broken radar · CITIZENSLAW01</p>
-</main></body></html>
+<p class="note">Android install: use the ready-to-install APK above. The Android Scanner ZIP now contains that same ready APK (not source or debug). If Android says App not installed, uninstall the older or conflicting MBI Signal Seeker first, then install the direct APK. Do not install the old v1.0 debug APK from the source bundle. Windows ZIP is a Python package (needs Python 3), not an EXE. <a href="/mbi-live-test/downloads/mbi-android-scanner-source.zip" download="mbi-android-scanner-source.zip" data-force-download>Download Android Scanner Source ZIP (developer project, old v1.0 APKs - not for installing)</a></p></main><script data-force-download-script>
+(()=>{let busy=false;document.addEventListener('click',async e=>{const a=e.target.closest('a[download]');if(!a||a.dataset.fallback)return;e.preventDefault();if(busy)return;busy=true;const name=a.getAttribute('download')||a.href.split('/').pop().split('?')[0];try{const r=await fetch(a.href,{credentials:'same-origin'});if(!r.ok)throw new Error(r.status);const b=await r.blob();const u=URL.createObjectURL(b);const t=document.createElement('a');t.href=u;t.download=name;t.style.display='none';document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}catch(err){const t=document.createElement('a');t.href=a.href;t.download=name;t.dataset.fallback='1';t.style.display='none';document.body.appendChild(t);t.click();t.remove();}finally{setTimeout(()=>{busy=false;},500);}},true);})();
+</script>
+</body></html>
