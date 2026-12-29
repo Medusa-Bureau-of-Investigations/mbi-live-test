@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal Log - Personal RF Tracker</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0b0b0f;color:#e8e8ea;margin:0;padding:16px}
+h1{font-size:22px;margin:0 0 4px}
+p{color:#a8a8b3;font-size:14px;line-height:1.5}
+.card{background:#15151d;border:1px solid #2a2a36;border-radius:12px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#c8c8d0}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f0f14;color:#fff;box-sizing:border-box}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#ffd400;color:#000;font-weight:800;margin-top:10px}
+button.secondary{background:#222;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid #2a2a36;padding:6px;text-align:left;vertical-align:top}
+.small{font-size:12px;color:#a8a8b3}
+#status{white-space:pre-wrap;font-size:12px;background:#000;padding:10px;border-radius:8px;min-height:60px}
+</style>
+</head>
+<body>
+<h1>Signal Log</h1>
+<p><b>What this is:</b> A personal log for signals and frequencies you can measure.<br>
+<b>What it is not:</b> A weapon detector, a frequency identifier, or proof of intent.<br>
+<b>Rule:</b> Log facts. Time, place, reading, test. Not conclusions.</p>
+
+<div class="card">
+<h2>1. Live Phone Scan</h2>
+<p class="small">Uses only radios and sensors your browser allows. Wi-Fi, cell bands, and exact RF frequency are NOT exposed by browsers for privacy. That is why you log meter readings by hand.</p>
+<button onclick="scanPhone()">Scan Phone Sensors</button>
+<button class="secondary" onclick="scanBluetooth()">Scan Bluetooth Nearby</button>
+<div id="status">Press Scan.</div>
+</div>
+
+<div class="card">
+<h2>2. Add Reading</h2>
+<label>Date / Time</label>
+<input id="dt" type="datetime-local">
+<label>Place</label>
+<input id="place" placeholder="Bedroom, outside, window, car">
+<label>Meter</label>
+<select id="meter">
+<option>LATNEX AF-5000</option>
+<option>Phone Only</option>
+<option>Spectrum Analyzer</option>
+<option>SDR</option>
+<option>Other</option>
+</select>
+<label>Reading</label>
+<input id="reading" inputmode="decimal" placeholder="Example: 679.7 mV/m or 0.68 V/m">
+<label>Peak / Hold</label>
+<input id="peak" inputmode="decimal" placeholder="Example: 992.5 mV/m">
+<label>Frequency if known</label>
+<input id="freq" placeholder="Example: 2.4 GHz, 900 MHz, Unknown">
+<label>Test</label>
+<select id="test">
+<option>Baseline</option>
+<option>Phone airplane mode</option>
+<option>Phone powered off</option>
+<option>Breaker off</option>
+<option>Microwave on</option>
+<option>Microwave off</option>
+<option>Metal pot shield</option>
+<option>Hat on</option>
+<option>Hat off</option>
+<option>Walk away 2m</option>
+<option>Walk away 5m</option>
+<option>Outside</option>
+<option>Window</option>
+</select>
+<label>Distance from body / source</label>
+<input id="dist" placeholder="Example: 0.3 m, 1 m, 3 m">
+<label>Symptoms 0-10</label>
+<input id="sym" type="number" min="0" max="10" placeholder="0 = none, 10 = severe">
+<label>Notes</label>
+<textarea id="notes" rows="3" placeholder="What changed? What stayed same?"></textarea>
+<button onclick="saveEntry()">Save Entry</button>
+</div>
+
+<div class="card">
+<h2>3. Pattern Check</h2>
+<button onclick="checkPattern()">Check Pattern</button>
+<div id="pattern" class="small">No data yet.</div>
+</div>
+
+<div class="card">
+<h2>4. Log</h2>
+<button class="secondary" onclick="exportCSV()">Export CSV</button>
+<button class="secondary" onclick="clearLog()">Clear Log</button>
+<div style="overflow:auto">
+<table>
+<thead><tr><th>Time</th><th>Place</th><th>Reading</th><th>Peak</th><th>Freq</th><th>Test</th><th>Symptoms</th><th>Notes</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</div>
+
+<script>
+let log = JSON.parse(localStorage.getItem('signal_log_v1')||'[]');
+const $=id=>document.getElementById(id);
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+$('dt').value=nowLocal();
+
+async function scanPhone(){
+ let out=[];
+ out.push('Time: '+new Date().toLocaleString());
+ out.push('User Agent: '+navigator.userAgent);
+ out.push('Online: '+navigator.onLine);
+ out.push('Connection: '+(navigator.connection? (navigator.connection.effectiveType+' / '+(navigator.connection.downlink||'')+' Mbps') : 'Not exposed'));
+ out.push('Battery: '+(navigator.getBattery? 'Checking...' : 'Not exposed'));
+ out.push('Geolocation: '+(navigator.geolocation? 'Available, needs permission' : 'Not available'));
+ out.push('Bluetooth API: '+(navigator.bluetooth? 'Available' : 'Not available'));
+ out.push('Wi-Fi SSID / Cell band / Exact RF: NOT exposed by browser. Log meter by hand.');
+ $('status').textContent=out.join('\n');
+ if(navigator.getBattery){try{let b=await navigator.getBattery();$('status').textContent+='\nBattery level: '+Math.round(b.level*100)+'%  Charging: '+b.charging;}catch(e){}}
+ if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{$('status').textContent+='\nGPS: '+p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+'  Accuracy: '+Math.round(p.coords.accuracy)+'m';},()=>{$('status').textContent+='\nGPS: Denied';});}
+}
+async function scanBluetooth(){
+ if(!navigator.bluetooth){$('status').textContent='Bluetooth API not available in this browser. Use Chrome on Android.';return;}
+ try{
+  let d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
+  $('status').textContent='Bluetooth device found:\nName: '+(d.name||'Unknown')+'\nID: '+d.id+'\nThis proves a 2.4 GHz Bluetooth signal nearby. It does NOT prove a weapon.';
+ }catch(e){$('status').textContent='Bluetooth scan cancelled or denied.';}
+}
+function saveEntry(){
+ let e={dt:$('dt').value,place:$('place').value,meter:$('meter').value,reading:$('reading').value,peak:$('peak').value,freq:$('freq').value,test:$('test').value,dist:$('dist').value,sym:$('sym').value,notes:$('notes').value};
+ if(!e.dt||!e.reading){alert('Add time and reading.');return;}
+ log.unshift(e);localStorage.setItem('signal_log_v1',JSON.stringify(log));render();
+ $('reading').value='';$('peak').value='';$('notes').value='';
+}
+function render(){
+ $('rows').innerHTML=log.map(x=>`<tr><td>${x.dt||''}</td><td>${x.place||''}</td><td>${x.reading||''}</td><td>${x.peak||''}</td><td>${x.freq||''}</td><td>${x.test||''}</td><td>${x.sym||''}</td><td>${x.notes||''}</td></tr>`).join('');
+}
+function checkPattern(){
+ if(log.length<3){$('pattern').textContent='Need at least 3 entries to check a pattern.';return;}
+ let shield=log.filter(x=>x.test.includes('Hat on')||x.test.includes('Metal pot'));
+ let base=log.filter(x=>x.test==='Baseline');
+ let avg=a=>{let n=a.map(x=>parseFloat(x.reading)).filter(v=>!isNaN(v));return n.length? (n.reduce((s,v)=>s+v,0)/n.length).toFixed(1)+' (n='+n.length+')':'No numbers';};
+ $('pattern').innerHTML='<b>Entries:</b> '+log.length+'<br><b>Baseline avg reading:</b> '+avg(base)+'<br><b>Shield avg reading:</b> '+avg(shield)+'<br><b>Rule:</b> If shield drops reading consistently, and rises when shield removed, that is a real RF change. If no change, it is not RF or not blocked by that shield.';
+}
+function exportCSV(){
+ let head='datetime,place,meter,reading,peak,frequency,test,distance,symptoms,notes\n';
+ let body=log.map(x=>[x.dt,x.place,x.meter,x.reading,x.peak,x.freq,x.test,x.dist,x.sym,'"'+(x.notes||'').replace(/"/g,'""')+'"'].join(',')).join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head+body],{type:'text/csv'}));a.download='signal-log.csv';a.click();
+}
+function clearLog(){if(confirm('Clear all log?')){log=[];localStorage.removeItem('signal_log_v1');render();}}
+render();
+</script>
+</body>
+</html>
