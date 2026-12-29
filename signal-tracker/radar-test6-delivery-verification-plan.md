@@ -1,0 +1,70 @@
+# Radar test6 - delivery and verification plan (TEST ONLY, not uploaded)
+
+Status: PAUSED at approval gate. Radar test6 APK was built locally, debug-signed, baseline fixed5. It has NOT been uploaded. The main APK download is UNCHANGED and must stay unchanged until the user gives exact approval to upload/replace. Main/private backup untouched.
+
+Current public download (do not replace without exact user approval): downloads/MBI-Signal-Seeker.apk - 5,954,623 bytes - SHA-256 3b908b3e0b150b6bdc9851c6c01ff769a715bafef4879b32ad9f71aa887bda92 (Signal Seeker v3.19.3 on the Signal Tracker page.)
+
+## Approval gate (exact)
+
+Nothing below happens until the user says, in so many words, to upload test6 and where. Approved delivery, when given, is test-only first:
+
+1. Upload as a SEPARATE file, e.g. downloads/MBI-Signal-Seeker-test6.apk, in mbi-live-test only. Do not overwrite MBI-Signal-Seeker.apk, the Android Scanner ZIP, or any main-site download.
+2. Record here before linking anywhere: exact filename, byte size, SHA-256, versionName/versionCode, build date, baseline fixed5, debug-signed.
+3. Link only from a clearly labelled test spot; never silently swap the existing Android APK button.
+4. Verify the uploaded file downloads natively: plain click, exact filename, size and hash match, before announcing it.
+5. Only after the device checklist passes may the user be asked to promote it to the main download. Promotion is a separate exact approval.
+
+## Install caution (debug-signed test6)
+
+- Test6 is debug-signed. Android will refuse to install it over the existing release-signed Signal Seeker (App not installed / signature conflict). Expected, not a broken file.
+- To test: note/export anything needed, uninstall existing MBI Signal Seeker, then install test6. Old app data may be lost on uninstall - warn the tester first.
+- Android may warn about installing from the browser/unknown apps; allow only for this test install, from the exact test link and recorded hash.
+- Grant Location + Bluetooth + Wi-Fi permissions; zoom/follow cannot be judged without GPS permission and a real fix.
+- Use a test phone if possible; do not install on a phone that must keep the current working app untouched.
+- Rollback likewise requires uninstalling test6 first; signatures differ both ways.
+
+## Acceptance checklist - zoom/follow (reported bug)
+
+Record pass/fail each, phone model, Android version, test6 version, screen recording if possible.
+
+Zoom anchoring:
+- [ ] Stand still with GPS fix. Note 3+ ground dots and map features. Screenshot starting zoom.
+- [ ] Pinch zoom IN 3 levels slowly: dots stay on same ground spots; spacing scales evenly; no jump/swap/drift.
+- [ ] Pinch zoom OUT 3 levels back to start: every dot returns to exact starting screen position.
+- [ ] Repeat twice, including fast pinch; stand still 60 seconds at each zoom: no fake movement.
+- [ ] Fully in and fully out: dots anchored; labels/buttons readable and tappable.
+
+Follow:
+- [ ] Follow on (YOU centred), zoom in: tracker stays centred. Zoom must NOT switch follow off (v3.19.3 behaviour).
+- [ ] Walk a short safe route zoomed in: map follows GPS continuously without tapping YOU.
+- [ ] Repeat walking zoomed out: map still follows.
+- [ ] Pan away deliberately: map stays put; GPS does not yank it back.
+- [ ] Tap YOU: follow resumes and stays on through zoom in/out.
+- [ ] Rotate phone, background/reopen app: follow state and dot positions sane.
+
+Satellites unchanged (do not touch satellite tracking):
+- [ ] Satellite dots, labels and count behaviour same as fixed5/v3.19.3 at same time/place.
+- [ ] Zoom in/out: satellites move only by correct projection; no new drift/disappearance/label breakage.
+- [ ] Satellites still update/track over several minutes as before.
+
+Regression:
+- [ ] Signal list, compass/bearing, YOU, zoom/range controls and every radar button work first tap.
+- [ ] No crash on open, scan start/stop, permission deny/allow, GPS off/on.
+- [ ] Battery/heat/scan no worse than fixed5 in a 10-minute run.
+
+Pass rule: ALL zoom, follow and satellite boxes pass on a real phone. Any fail: test6 stays separate test file, main download unchanged, report exact failing step with recording/screenshots.
+
+## Rollback
+
+1. Uninstall test6 (debug-signed).
+2. Reinstall current public APK from unchanged downloads/MBI-Signal-Seeker.apk (5,954,623 bytes, SHA-256 above), or main site if user prefers.
+3. Re-grant Location + Bluetooth + Wi-Fi; confirm radar, satellites, YOU/follow as v3.19.3.
+4. Website rollback is deleting the separate test6 file/link from mbi-live-test only; main download was never replaced.
+
+## Paused live-test state (Step 8/9)
+
+Step 8/9 paused after its current safe step at user priority: workflow commit 8870f05 ran successfully, applying card direct links/readable backs, exact-first search ranking, test loaders for SPA routes, and a service-worker cache bump in mbi-live-test only. Live verification of Step 8/9 (search terms petrifying/Frey/CITIZENSLAW01/Medusa, card links, mobile, remaining Windows ZIP and source ZIP downloads) is PAUSED, not finished; resume only when user says so. Downloads verified natively before pause: Apple Seeker HTML 7 KB, Apple Access TXT 685 bytes, Signal Log 9 KB, Android Signal Seeker APK 5.7 MB, Medusa Guardian APK 186 KB, Android Scanner ZIP 5.4 MB. Radar blueprint: signal-tracker/radar-zoom-follow-fix-blueprint.md.
+
+## Next step
+
+User decision: approve uploading test6 as a separate test-only file with size/SHA-256/version, or keep it local. Until then: no upload, no download change, no main-site change.
