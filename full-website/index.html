@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBI Live Test Full Website</title>
+<link rel="icon" href="/mbi-live-test/favicon.svg">
+<link rel="apple-touch-icon" href="/mbi-live-test/apple-touch-icon.png">
+<link rel="manifest" href="/mbi-live-test/manifest.webmanifest">
+<style>body{margin:0;font-family:Arial,sans-serif;background:#07130c;color:#f4fff6}.top{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#102418}.top a{padding:8px 11px;border-radius:9px;background:#39ff88;color:#06130a;font-weight:800;text-decoration:none;font-size:14px}.top a.exit{background:#d40000;color:#fff}#fallback{max-width:680px;margin:24px auto;padding:0 18px;line-height:1.5}#fallback a{color:#39ff88;font-weight:700}</style>
+</head>
+<body>
+<div class="top"><a href="/mbi-live-test/">BACK TO TEST WELCOME</a><a class="exit" href="https://www.google.com">QUICK EXIT</a><span>PUBLIC LIVE TEST · Exact baseline before broken radar · CITIZENSLAW01</span></div>
+<div id="root"></div>
+<div id="fallback"><h1>MBI Live Test Full Website</h1><p>Loading the exact baseline full website inside the public test version. If it does not appear, use these readable test pages:</p><p><a href="/mbi-live-test/information.html">Information</a> · <a href="/mbi-live-test/apple-seeker.html">Apple Live Signal Seeker</a> · <a href="/mbi-live-test/downloads/signal-log.html">Signal Log</a> · <a href="/mbi-live-test/">Test Welcome and Downloads</a></p></div>
+<script type="module">
+const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
+try{
+ history.replaceState(null,'','/mbi-live-test/start-here/');
+ const css=await (await fetch('/mbi-live-test/assets/index-CX3f8y9Z.css')).text();
+ const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
+ let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();
+ js=fix(js).split('import("./').join('import("/mbi-live-test/assets/').split("import('./").join("import('/mbi-live-test/assets/").split('from"./').join('from"/mbi-live-test/assets/').split("from'./").join("from'/mbi-live-test/assets/");
+ await import(URL.createObjectURL(new Blob([js],{type:'text/javascript'})));
+ setTimeout(()=>{if(document.getElementById('root').textContent.trim().length>80)document.getElementById('fallback').remove();},2500);
+}catch(e){document.getElementById('fallback').insertAdjacentHTML('beforeend','<p>Full website loader could not start in this browser. The readable test links above still work.</p>');}
+</script>
+</body>
+</html>
