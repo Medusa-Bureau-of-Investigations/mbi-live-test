@@ -1,6 +1,6 @@
 # Radar test6 - delivery and verification plan (TEST ONLY, not uploaded)
 
-Status: PAUSED at approval gate. Radar test6 APK was built locally, debug-signed, baseline fixed5. It has NOT been uploaded. The main APK download is UNCHANGED and must stay unchanged until the user gives exact approval to upload/replace. Main/private backup untouched.
+Status: UPLOADED as separate labelled test file (user approved). Radar test6 APK was built locally, debug-signed, baseline fixed5. It has NOT been uploaded. The main APK download is UNCHANGED and must stay unchanged until the user gives exact approval to upload/replace. Main/private backup untouched.
 
 Current public download (do not replace without exact user approval): downloads/MBI-Signal-Seeker.apk - 5,954,623 bytes - SHA-256 3b908b3e0b150b6bdc9851c6c01ff769a715bafef4879b32ad9f71aa887bda92 (Signal Seeker v3.19.3 on the Signal Tracker page.)
 
@@ -68,3 +68,13 @@ Step 8/9 paused after its current safe step at user priority: workflow commit 88
 ## Next step
 
 User decision: approve uploading test6 as a separate test-only file with size/SHA-256/version, or keep it local. Until then: no upload, no download change, no main-site change.
+
+          ## Uploaded test6 record (user approved, test only)
+
+- File: `downloads/MBI-Signal-Seeker-test6.apk`
+- Size: 5,966,915 bytes
+- SHA-256: `9e5ad7743586b849ed6ee94e97413c126b0f0956b0f735ac38149985710aacd4`
+- Version: 3.19.6-test6 test6 (baseline fixed5, debug-signed)
+- Baseline: fixed5. Debug-signed: uninstall existing Signal Seeker first (signature conflict expected, app data may be lost), allow install from browser, grant Location + Bluetooth + Wi-Fi.
+- Main APK unchanged: `downloads/MBI-Signal-Seeker.apk` was not replaced.
+- Download: https://medusa-bureau-of-investigations.github.io/mbi-live-test/downloads/MBI-Signal-Seeker-test6.apk
