@@ -1,5 +1,11 @@
 # Download audit (mbi-live-test, test only)
 
+## 2026-12-29 - MBI Signal Seeker Test11 live test download
+
+- Added `downloads/MBI-Signal-Seeker-test11.apk` (5,975,107 bytes, SHA-256 `c113bf99a4cf270fde109cb7f6732e2e654e42f8202cb4a90a69ea9223df1473`), copied from the uploaded `MBI-Signal-Seeker-test11-aligned-debugSigned.apk`.
+- Added the Test11 download button to the live test home page, above the Test10 button.
+- Verified earlier downloads unchanged by exact byte size (main, Test6, Test7, Test7b, Test8, Test9, Test10), with SHA-256 values printed in the workflow log; Test10 also matched its recorded SHA-256.
+
 ## MBI Signal Seeker Test10 - 2026-12-29
 
 - Download: `downloads/MBI-Signal-Seeker-test10.apk` (live test button on the home page).
