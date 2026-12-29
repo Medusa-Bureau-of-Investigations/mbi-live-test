@@ -88,3 +88,14 @@ User decision: approve uploading test6 as a separate test-only file with size/SH
 - Debug-signed: uninstall existing Signal Seeker first (signature conflict expected, app data may be lost), allow install from browser, grant Location + Bluetooth + Wi-Fi.
 - Main APK and test6 unchanged.
 - Download: https://medusa-bureau-of-investigations.github.io/mbi-live-test/downloads/MBI-Signal-Seeker-test7.apk
+
+## Uploaded test7b record (side-by-side, test only)
+
+- File: `downloads/MBI-Signal-Seeker-test7b.apk`
+- Size: 5,966,915 bytes
+- SHA-256: `ea45b83173a433e7aac55ac0f426b4e1222220193c3f1e7ec16a626558429457`
+- Version: 3.19.7-test7b test7b (debug-signed, side-by-side)
+- Package: `see manifest candidates`
+- Side-by-side: installs alongside existing app, NO UNINSTALL needed. Debug-signed test build; allow browser install, grant Location + Bluetooth + Wi-Fi.
+- Main APK, test6 and test7 unchanged (hashes verified in workflow).
+- Download: https://medusa-bureau-of-investigations.github.io/mbi-live-test/downloads/MBI-Signal-Seeker-test7b.apk
