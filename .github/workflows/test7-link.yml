@@ -1,0 +1,66 @@
+name: test7-link-test-only
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename test7, record hash, label buttons, verify main and test6 unchanged
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, zipfile
+          root=pathlib.Path('.')
+          def info(p):
+              d=p.read_bytes(); return len(d), hashlib.sha256(d).hexdigest()
+          main=root/'downloads/MBI-Signal-Seeker.apk'
+          t6=root/'downloads/MBI-Signal-Seeker-test6.apk'
+          print('main before',info(main)); print('test6 before',info(t6))
+          assert info(main)[0]==5954623
+          assert info(t6)==(5966915,'9e5ad7743586b849ed6ee94e97413c126b0f0956b0f735ac38149985710aacd4')
+          src=root/'downloads/MBI-Signal-Seeker-test7-aligned-debugSigned.apk'
+          dst=root/'downloads/MBI-Signal-Seeker-test7.apk'
+          if src.exists():
+              if dst.exists(): dst.unlink()
+              src.rename(dst)
+          assert dst.exists()
+          size,sha=info(dst); print('test7',size,sha)
+          version='test7 (debug-signed)'
+          try:
+              with zipfile.ZipFile(dst) as z: man=z.read('AndroidManifest.xml')
+              decoded=[s.decode('utf-16le','ignore') for s in re.findall(rb'(?:[ -~]\x00){3,}',man)]
+              cands=[s for s in decoded if re.fullmatch(r'\d+\.\d+(\.\d+)?([-.][A-Za-z0-9.]+)?',s.strip())]
+              print('version candidates',cands[:10])
+              if cands: version=cands[0]+' test7 (debug-signed)'
+          except Exception as e: print('manifest',e)
+          print('main after',info(main)); print('test6 after',info(t6))
+          record=f"\n## Uploaded test7 record (user approved, test only)\n\n- File: `downloads/MBI-Signal-Seeker-test7.apk`\n- Size: {size:,} bytes\n- SHA-256: `{sha}`\n- Version: {version}\n- Debug-signed: uninstall existing Signal Seeker first (signature conflict expected, app data may be lost), allow install from browser, grant Location + Bluetooth + Wi-Fi.\n- Main APK and test6 unchanged.\n- Download: https://medusa-bureau-of-investigations.github.io/mbi-live-test/downloads/MBI-Signal-Seeker-test7.apk\n"
+          plan=root/'signal-tracker/radar-test6-delivery-verification-plan.md'
+          t=plan.read_text()
+          if 'Uploaded test7 record' not in t: plan.write_text(t.rstrip()+"\n"+record)
+          # Rebuild welcome test buttons inside main, styled like other download buttons.
+          idx=root/'index.html'; h=idx.read_text()
+          h=re.sub(r'<a[^>]*MBI-Signal-Seeker-test[67]\.apk[^>]*>.*?</a>','',h,flags=re.S|re.I)
+          h=re.sub(r'<p[^>]*>RADAR TEST[67]:.*?</p>','',h,flags=re.S|re.I)
+          style='display:block;max-width:680px;margin:10px auto;padding:16px 12px;background:#39ff88;color:#04150a;border:2px solid #d8ff3d;border-radius:14px;font-weight:800;text-align:center;text-decoration:none;font-family:Arial,sans-serif'
+          t6size,t6sha=info(t6)
+          block=(f'<div style="max-width:720px;margin:18px auto;padding:0 14px;text-align:center">'
+                 f'<a style="{style}" href="downloads/MBI-Signal-Seeker-test7.apk" download="MBI-Signal-Seeker-test7.apk">DOWNLOAD RADAR TEST7 APK (DEBUG TEST - UNINSTALL OLD APP FIRST)</a>'
+                 f'<p style="line-height:1.5">RADAR TEST7: {size:,} bytes, SHA-256 {sha}. Version {version}. Debug-signed: uninstall old Signal Seeker first if Android says App not installed, then install test7. Main APK and test6 unchanged.</p>'
+                 f'<a style="{style}" href="downloads/MBI-Signal-Seeker-test6.apk" download="MBI-Signal-Seeker-test6.apk">DOWNLOAD RADAR TEST6 APK (DEBUG TEST - UNINSTALL OLD APP FIRST)</a>'
+                 f'<p style="line-height:1.5">RADAR TEST6: {t6size:,} bytes, SHA-256 {t6sha}.</p></div>')
+          if '</main>' in h: h=h.replace('</main>',block+'</main>',1)
+          else: h=h.replace('</body>',block+'</body>',1)
+          idx.write_text(h)
+          print('buttons placed')
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "MBI Live Test"
+          git config user.email "actions@github.com"
+          rm -f .github/workflows/test7-link.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "Test only: RADAR TEST7 separate APK download, hash recorded, main/test6 unchanged" || echo nothing
+          git push
