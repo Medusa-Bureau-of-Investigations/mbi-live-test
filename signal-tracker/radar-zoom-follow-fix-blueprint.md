@@ -21,7 +21,7 @@ track properly.
    pinch handler, GPS listener, or dot-projection code in the web bundle.
 3. This repo ships the radar only as a binary:
    `downloads/MBI-Signal-Seeker.apk` (5,954,623 bytes, SHA-256 shown on the
-   page: `1e3af3a8e54a6e7d0b1e9e1c...e2a4b6c8d0f2a4b6c8d0f2a4b6c8d0f2a4`).
+   page: `3b908b3e0b150b6bdc9851c6c01ff769a715bafef4879b32ad9f71aa887bda92`).
    Code search finds no `.kt`/`.java` Signal Seeker source and there are no
    build workflows, so no web commit here can change the APK's radar.
 4. The v3.19.3 changelog on the page is the smoking gun for follow:
