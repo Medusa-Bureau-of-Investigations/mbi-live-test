@@ -1,0 +1,65 @@
+name: download-audit-test-only
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit downloads, fix test7b package name
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, zipfile
+          root=pathlib.Path('.')
+          def info(p):
+              d=p.read_bytes(); return len(d), hashlib.sha256(d).hexdigest()
+          # Package: try UTF-16 and UTF-8 string pools, all files in APK
+          dst=root/'downloads/MBI-Signal-Seeker-test7b.apk'
+          pkgs=set(); versions=set()
+          with zipfile.ZipFile(dst) as z:
+              names=z.namelist(); print('apk entries',names[:20])
+              for n in names:
+                  if n.endswith(('AndroidManifest.xml','.dex','.arsc')) or 'manifest' in n.lower():
+                      data=z.read(n)
+                      for enc,pat in [('utf16',rb'(?:[ -~]\x00){4,}'),('utf8',rb'[ -~]{4,}')]:
+                          for s in re.findall(pat,data):
+                              try: t=s.decode('utf-16le' if enc=='utf16' else 'utf-8','ignore').strip()
+                              except: continue
+                              if re.fullmatch(r'[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+',t): pkgs.add(t)
+                              if re.fullmatch(r'\d+\.\d+(\.\d+)?([-.][A-Za-z0-9.]+)?',t): versions.add(t)
+          print('all package-like',sorted(pkgs))
+          print('versions',sorted(versions))
+          interesting=[p for p in pkgs if any(w in p for w in ['medusa','seeker','guardian','mbi','signal','test'])]
+          print('interesting',interesting)
+          package='unknown - see audit'
+          if interesting:
+              pref=[p for p in interesting if 'test' in p or 'side' in p]
+              package=(pref or sorted(interesting,key=len,reverse=True))[0]
+          # Update plan + welcome package text
+          for fn in ['signal-tracker/radar-test6-delivery-verification-plan.md','index.html']:
+              p=root/fn; t=p.read_text()
+              t=t.replace('see manifest candidates',package)
+              t=t.replace('Package see manifest candidates','Package '+package)
+              p.write_text(t)
+          # Audit every file in downloads + welcome download links
+          lines=['# Download audit (mbi-live-test, test only)','',f'Test7b package: `{package}`','', '| File | Bytes | SHA-256 |','|---|---:|---|']
+          for p in sorted((root/'downloads').rglob('*')):
+              if p.is_file():
+                  s,h=info(p); lines.append(f"| `{p.as_posix()}` | {s:,} | `{h}` |"); print(p,s,h)
+          h=(root/'index.html').read_text()
+          links=re.findall(r'href="([^"]+)"[^>]*>([^<]*(?:DOWNLOAD|Download)[^<]*)</a>',h)
+          lines+=['','## Welcome download buttons','']
+          for href,label in links:
+              lines.append(f"- {label.strip()} -> `{href}`"); print(label.strip(),href)
+          (root/'signal-tracker/download-audit.md').write_text("\n".join(lines)+"\n")
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "MBI Live Test"
+          git config user.email "actions@github.com"
+          rm -f .github/workflows/download-audit.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "Test only: download audit sizes/hashes, test7b package recorded" || echo nothing
+          git push
