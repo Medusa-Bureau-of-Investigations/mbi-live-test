@@ -16,7 +16,7 @@
 <script type="module">
 const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
 try{
- localStorage.setItem('mg-hologram-v2','0');document.documentElement.dataset.mgHologram='off';history.replaceState(null,'','/mbi-live-test/start-here/');
+ localStorage.setItem('mg-hologram-v2','0');sessionStorage.setItem('mg-welcome','1');sessionStorage.setItem('mg-booted','1');document.documentElement.dataset.mgHologram='off';history.replaceState(null,'','/mbi-live-test/start-here/');
  const css=await (await fetch('/mbi-live-test/assets/index-Djmfv4Jw.css')).text();
  const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
  let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();
