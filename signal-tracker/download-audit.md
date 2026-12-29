@@ -1,0 +1,30 @@
+# Download audit (mbi-live-test, test only)
+
+Test7b package: `org.projecttranquility.mbiscanner.test7`
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `downloads/MBI-Signal-Seeker-test6.apk` | 5,966,915 | `9e5ad7743586b849ed6ee94e97413c126b0f0956b0f735ac38149985710aacd4` |
+| `downloads/MBI-Signal-Seeker-test7.apk` | 5,966,915 | `4d8ec63558b3645e74059e63fc10460803488e7d02589382a6f70595637d5ef5` |
+| `downloads/MBI-Signal-Seeker-test7b.apk` | 5,966,915 | `ea45b83173a433e7aac55ac0f426b4e1222220193c3f1e7ec16a626558429457` |
+| `downloads/MBI-Signal-Seeker.apk` | 5,954,623 | `3b908b3e0b150b6bdc9851c6c01ff769a715bafef4879b32ad9f71aa887bda92` |
+| `downloads/Medusa-Guardian.apk` | 189,448 | `a96f1e708e3973b654b80c6f837a76412f989da7cef345b9bfb5b094bf55bb8f` |
+| `downloads/apple-access.txt` | 685 | `1250c381574e927680653c8dbd4e06444586450f04b2daf9bccd0c69bada730d` |
+| `downloads/mbi-android-scanner-source.zip` | 2,978,661 | `b99ac0fc86f38c126601f1084726a61d1043b71a150957d4a5d5288d005a8975` |
+| `downloads/mbi-android-scanner.zip` | 5,688,046 | `53871ae19b665d7a1d7fcc9f9ba7ebc0b049ae1e59e8ad97636507e941440d3e` |
+| `downloads/mbi-windows-scanner.zip` | 85,131 | `3b218b51ee52037c12cebc34863fe589422bffd6cd091c037464ff0d23ca4bba` |
+| `downloads/signal-log.html` | 8,238 | `118ddb91fb488610f676a06f2fd5a32b481e50f3a2126a92c3642a11b0968abc` |
+
+## Welcome download buttons
+
+- DOWNLOAD APPLE SEEKER HTML -> `/mbi-live-test/apple-seeker.html?v=native1`
+- DOWNLOAD APPLE ACCESS TXT -> `/mbi-live-test/downloads/apple-access.txt?v=native1`
+- DOWNLOAD SIGNAL LOG -> `/mbi-live-test/downloads/signal-log.html?v=native1`
+- DOWNLOAD ANDROID SIGNAL SEEKER APK (READY TO INSTALL) -> `/mbi-live-test/downloads/MBI-Signal-Seeker.apk?v=native1`
+- DOWNLOAD MEDUSA GUARDIAN APK (READY TO INSTALL) -> `/mbi-live-test/downloads/Medusa-Guardian.apk?v=native1`
+- DOWNLOAD ANDROID SCANNER ZIP (READY APK INSIDE) -> `/mbi-live-test/downloads/mbi-android-scanner.zip?v=native1`
+- DOWNLOAD WINDOWS SCANNER ZIP (PYTHON PACKAGE) -> `/mbi-live-test/downloads/mbi-windows-scanner.zip?v=native1`
+- Download Android Scanner Source ZIP (developer project, old v1.0 APKs - not for installing) -> `/mbi-live-test/downloads/mbi-android-scanner-source.zip?v=native1`
+- DOWNLOAD RADAR TEST7B SIDE-BY-SIDE NO UNINSTALL -> `downloads/MBI-Signal-Seeker-test7b.apk`
+- DOWNLOAD RADAR TEST7 APK (DEBUG TEST - UNINSTALL OLD APP FIRST) -> `downloads/MBI-Signal-Seeker-test7.apk`
+- DOWNLOAD RADAR TEST6 APK (DEBUG TEST - UNINSTALL OLD APP FIRST) -> `downloads/MBI-Signal-Seeker-test6.apk`
