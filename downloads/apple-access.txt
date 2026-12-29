@@ -1,0 +1,7 @@
+MBI CITIZENSLAW01 APPLE AND ANY PHONE DOWNLOAD
+
+Apple: Safari Share Add to Home Screen installs live Medusa web app. No App Store, no account.
+Live: https://medusa-bureau-of-investigations.github.io/project-tranquility/
+Apple page: https://medusa-bureau-of-investigations.github.io/project-tranquility/apple.html
+Signal Log live: https://medusa-bureau-of-investigations.github.io/project-tranquility/downloads/signal-log.html
+Android APK is Android only. Apple uses live web app, same public record.
