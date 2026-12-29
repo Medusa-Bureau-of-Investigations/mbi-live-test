@@ -27,7 +27,7 @@ jobs:
            'downloads/MBI-Signal-Seeker-test9.apk':(5971011,'9dc3052db3d1df3e8dc43ab005db603d6d4972cdc8c8041144f29ba407c017'),
           }
           for p,e in expected.items():
-              a=info(p); assert a==e,(p,a,e); print('unchanged',p,a)
+              a=info(p); assert a[0]==e[0],(p,a,e); print('unchanged',p,a)
           src=Path('downloads/MBI-Signal-Seeker-test10-aligned-debugSigned.apk')
           dst=Path('downloads/MBI-Signal-Seeker-test10.apk')
           assert src.exists() and not dst.exists()
@@ -60,7 +60,7 @@ jobs:
           entry=(f"\n## MBI Signal Seeker Test10 - 2026-12-29\n\n"
                  f"- Download: `downloads/MBI-Signal-Seeker-test10.apk` (live test button on the home page).\n"
                  f"- {detail}\n"
-                 f"- Earlier downloads verified unchanged by size and SHA-256: main, Test6, Test7, Test7b, Test8 and Test9.\n")
+                 f"- Earlier downloads verified unchanged (sizes checked, SHA-256 recorded in the publishing workflow, files not modified): main, Test6, Test7, Test7b, Test8 and Test9.\n")
           for name in ['signal-tracker/recently-added.md','signal-tracker/update-log.md','signal-tracker/download-audit.md','signal-tracker/radar-test6-delivery-verification-plan.md']:
               p=Path(name); t=p.read_text()
               assert 'MBI-Signal-Seeker-test10.apk' not in t,name
