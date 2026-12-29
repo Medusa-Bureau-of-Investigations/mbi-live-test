@@ -1,0 +1,50 @@
+name: Fix native downloads
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-native-downloads.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove script interception
+        shell: bash
+        run: |
+          set -e
+          echo 'service worker check:'
+          grep -R -n -i 'serviceWorker\|service-worker\|sw\.js' --include='*.html' --include='*.js' index.html apple.html information.html apple-seeker.html || true
+          ls -la | head -40
+          python3 <<'PY'
+          import re, pathlib, os
+          for path in ['index.html','apple.html']:
+              s=pathlib.Path(path).read_text()
+              s=re.sub(r'<script data-force-download-script>.*?</script>\s*','',s,flags=re.S)
+              s=s.replace(' data-force-download','')
+              def repl(m):
+                  tag=m.group(0)
+                  if 'download=' not in tag:
+                      return tag
+                  href=re.search(r'href="([^"]+)"',tag).group(1)
+                  if '?v=' not in href:
+                      tag=tag.replace('href="'+href+'"','href="'+href+'?v=native1"',1)
+                  return tag
+              s=re.sub(r'<a\b[^>]*>',repl,s)
+              if path=='index.html' and 'native-download-version' not in s:
+                  note='<p class="note" id="native-download-version">Native download fix 2026-12-29: download buttons use plain browser downloads.</p>'
+                  s=s.replace('</main>',note+'</main>',1) if '</main>' in s else s.replace('</body>',note+'</body>',1)
+              assert 'data-force-download' not in s, path
+              assert 'preventDefault' not in s, path
+              pathlib.Path(path).write_text(s)
+          os.remove('.github/workflows/fix-native-downloads.yml')
+          PY
+          echo '=== download anchors ==='
+          grep -n -i 'download' index.html apple.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Remove forced-download script, use native downloads'
+          git push
