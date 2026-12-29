@@ -5,3 +5,5 @@ Live: https://medusa-bureau-of-investigations.github.io/project-tranquility/
 Apple page: https://medusa-bureau-of-investigations.github.io/project-tranquility/apple.html
 Signal Log live: https://medusa-bureau-of-investigations.github.io/project-tranquility/downloads/signal-log.html
 Android APK is Android only. Apple uses live web app, same public record.
+
+PC: open live site in browser, install app from address bar if shown, or download signal-log.html and open it in browser. Windows browser zip is on Medusa Browser page when available.
