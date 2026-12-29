@@ -1,5 +1,10 @@
 # Recently added - MBI live test
 
+## 2026-12-29 - Grok plan
+
+- File: `plans/GROKBOT_COPY_PASTE_MBI_Seeker_Shopping_Banking_Tap_2026-12-29.txt`
+
+
 ## MBI Signal Seeker Test10 - 2026-12-29
 
 - Download: `downloads/MBI-Signal-Seeker-test10.apk` (live test button on the home page).
