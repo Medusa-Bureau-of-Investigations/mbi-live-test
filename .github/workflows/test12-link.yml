@@ -1,0 +1,65 @@
+name: test12-link
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test12-link.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Test12 APK and update live-test links and logs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil, datetime
+          src=Path('downloads/MBI-Signal-Seeker-test12-aligned-debugSigned.apk')
+          dst=Path('downloads/MBI-Signal-Seeker-test12.apk')
+          assert src.is_file(), 'Test12 source APK missing'
+          assert src.stat().st_size==5975107, src.stat().st_size
+          shutil.copyfile(src,dst)
+          sha=hashlib.sha256(dst.read_bytes()).hexdigest()
+          size=dst.stat().st_size
+          earlier={'MBI-Signal-Seeker-test6.apk':5968871,'MBI-Signal-Seeker-test7.apk':5968871,'MBI-Signal-Seeker-test8.apk':5968871,'MBI-Signal-Seeker-test9.apk':5968871,'MBI-Signal-Seeker-test10.apk':5975107,'MBI-Signal-Seeker-test11.apk':5975107}
+          for name,expected in earlier.items():
+              p=Path('downloads')/name
+              assert p.is_file() and p.stat().st_size==expected, (name,p.stat().st_size if p.exists() else None)
+          assert hashlib.sha256(Path('downloads/MBI-Signal-Seeker-test11.apk').read_bytes()).hexdigest()=='c113bf95a4cf270fde109cb7f6732e2e654e42f8202cb4a30a69ea9223df1473'
+          index=Path('index.html')
+          html=index.read_text()
+          replacements=[
+              ('MBI-Signal-Seeker-test11.apk','MBI-Signal-Seeker-test12.apk'),
+              ('(Test 11)','(Test 12)'),
+              ('download="MBI-Signal-Seeker-test11.apk"','download="MBI-Signal-Seeker-test12.apk"'),
+              ('DOWNLOAD SIGNAL SEEKER — TEST 11','DOWNLOAD SIGNAL SEEKER — TEST 12'),
+          ]
+          for old,new in replacements:
+              assert old in html, old
+              html=html.replace(old,new)
+          assert 'MBI-Signal-Seeker-test12.apk' in html
+          assert 'TEST 12' in html
+          index.write_text(html)
+          today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          log=Path('signal-tracker/update-log.md')
+          text=log.read_text()
+          entry=f"""\n## {today} — Signal Seeker Test12 published on live test site\n\n- Added `downloads/MBI-Signal-Seeker-test12-aligned-debugSigned.apk` and published copy `downloads/MBI-Signal-Seeker-test12.apk`.\n- Updated the live-test Signal Seeker download button in `index.html` to Test12.\n- Test12 APK size: `{size}` bytes.\n- Test12 APK SHA-256: `{sha}`.\n- Earlier Test6–Test11 APK files verified unchanged by size, with Test11 also verified by SHA-256.\n"""
+          if 'Signal Seeker Test12 published' not in text:
+              log.write_text(text.rstrip()+'\n'+entry)
+          changes=Path('signal-tracker/CHANGES.md')
+          ctext=changes.read_text()
+          centry=f"""\n## {today} — Test12 live-test download\n\n- Published `MBI-Signal-Seeker-test12.apk` ({size} bytes, SHA-256 `{sha}`) and pointed the live-test download button to it.\n- Earlier Test6–Test11 APKs verified unchanged.\n"""
+          if 'Test12 live-test download' not in ctext:
+              changes.write_text(ctext.rstrip()+'\n'+centry)
+          print('TEST12_SIZE',size)
+          print('TEST12_SHA256',sha)
+          print('EARLIER_UNCHANGED_OK')
+          PY
+          rm .github/workflows/test12-link.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add downloads/MBI-Signal-Seeker-test12.apk index.html signal-tracker/update-log.md signal-tracker/CHANGES.md .github/workflows/test12-link.yml
+          git commit -m 'Publish Test12 Signal Seeker on live test site'
+          git push
