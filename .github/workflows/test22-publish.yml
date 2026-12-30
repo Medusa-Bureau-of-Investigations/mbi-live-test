@@ -1,0 +1,36 @@
+name: Publish Test22 Download
+on:
+  push:
+    paths:
+      - '.github/workflows/test22-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Test22 and update live buttons
+        run: |
+          set -e
+          cp downloads/MBI-Signal-Seeker-test22-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test22.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['index.html','seeker.html','investigation.html']:
+              p=Path(name)
+              if not p.exists():
+                  continue
+              s=p.read_text()
+              s=s.replace('MBI-Signal-Seeker-test21.apk','MBI-Signal-Seeker-test22.apk')
+              s=s.replace('MBI-Signal-Seeker-test21-aligned-debugSigned.apk','MBI-Signal-Seeker-test22.apk')
+              s=s.replace('Test21','Test22')
+              s=s.replace('TEST21','TEST22')
+              s=s.replace('test21','test22')
+              p.write_text(s)
+          PY
+          rm -f .github/workflows/test22-publish.yml
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add downloads/MBI-Signal-Seeker-test22.apk index.html seeker.html investigation.html .github/workflows/test22-publish.yml
+          git commit -m 'Publish Test22 download button'
+          git push
