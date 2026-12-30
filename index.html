@@ -41,6 +41,39 @@ a.button:focus,a.button:hover{background:#fff200;outline:3px solid #fff;outline-
 <a class="button" href="/mbi-live-test/information.html">INFORMATION</a>
 </nav>
 <p style="text-align:center;margin:16px 0 8px"><a href="downloads/MBI-Signal-Seeker-test22.apk" download style="display:inline-block;padding:14px 22px;border:1px solid #00e5ff;border-radius:999px;color:#00e5ff;font-weight:700;text-decoration:none">Download Android Test22 APK</a></p>
+<p style="text-align:center;margin:16px 0 8px"><a href="#" id="download-test23" style="display:inline-block;padding:14px 22px;border:1px solid #00e5ff;border-radius:999px;color:#00e5ff;font-weight:700;text-decoration:none">Download Android Test23 APK</a></p>
+<script>
+document.getElementById('download-test23').addEventListener('click', async function (event) {
+  event.preventDefault();
+  var button = this;
+  var label = button.textContent;
+  button.textContent = 'Preparing Test23 download...';
+  try {
+    var parts = [];
+    for (var i = 1; i <= 8; i++) {
+      var name = 'test23-parts/part0' + i + '.b64';
+      var response = await fetch(name);
+      if (!response.ok) throw new Error(name + ' ' + response.status);
+      parts.push((await response.text()).replace(/\s/g, ''));
+    }
+    var binary = atob(parts.join(''));
+    var bytes = new Uint8Array(binary.length);
+    for (var j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
+    var blob = new Blob([bytes], {type: 'application/vnd.android.package-archive'});
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'MBI-Signal-Seeker-test23.apk';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
+    button.textContent = label;
+  } catch (error) {
+    button.textContent = label;
+    alert('Test23 download failed: ' + error.message);
+  }
+});
+</script>
       <p style="text-align:center;margin:18px 0 6px"><a href="downloads/MBI-Signal-Seeker-test16.apk" download style="display:inline-block;background:#39ff88;color:#03130a;font-weight:800;padding:14px 22px;border:2px solid #d8ff3e;border-radius:999px;text-decoration:none">Download MBI Signal Seeker Test16 - NEWEST (button logs, no uninstall old)</a></p><p style="text-align:center;margin:0 0 18px">Newest live test build with button logs. Installs side-by-side; do not uninstall earlier builds. File size: 5,979,203 bytes. SHA-256: 41c5a5424eb8d8d641f3d9a5833dbd2d4de26b0f1c7eeaabd7bae826a645c4e9</p>
 <p class="small">No account needed. PUBLIC LIVE TEST · Exact baseline before broken radar · CITIZENSLAW01</p>
 <div class="card"><a class="button" href="downloads/MBI-Signal-Seeker-test15.apk" download>Download MBI Signal Seeker Test15 (button logs)</a><p>Live test build with button logs. File size: 5,975,107 bytes. SHA-256: 2f785165ce1f50e3e207a343845c83bb49c2bd3df1628e59a7eaf1b1dccc0545</p></div>
