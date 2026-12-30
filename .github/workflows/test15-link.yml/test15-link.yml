@@ -1,0 +1,63 @@
+name: Publish Test15 download button
+on:
+  push:
+    paths:
+      - '.github/workflows/test15-link.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Test15 and preserve earlier builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk
+          find downloads -maxdepth 1 -type f -name '*.apk' ! -name '*test15*' -print0 | sort -z | xargs -0 sha256sum > /tmp/earlier-before.txt
+          cat /tmp/earlier-before.txt
+          cp downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
+          cmp downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
+          test "$(stat -c%s downloads/MBI-Signal-Seeker-test15.apk)" = "5975107"
+          SHA=$(sha256sum downloads/MBI-Signal-Seeker-test15.apk | cut -d' ' -f1)
+          echo "Test15 SHA-256: $SHA"
+          export SHA
+          python3 - <<'PY'
+          import os, pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          assert 'MBI-Signal-Seeker-test15.apk' not in s, 'Test15 button already present'
+          old = 'Signal Seeker Test13 is the newest available build below. Test13 and earlier remain available unchanged.'
+          new = 'Signal Seeker Test15 is the newest available build below. Test14 and earlier remain available unchanged.'
+          assert s.count(old) == 1, 'newest-build heading not found exactly once'
+          s = s.replace(old, new)
+          marker = '<p><a class="button secondary" href="downloads/MBI-Signal-Seeker-test14.apk" download>'
+          assert s.count(marker) == 1, 'Test14 button marker not found exactly once'
+          sha = os.environ['SHA']
+          button = '<p><a class="button" href="downloads/MBI-Signal-Seeker-test15.apk" download>Download MBI Signal Seeker Test15 APK</a></p>\n<p class="muted">Test15 file size: 5,975,107 bytes. SHA-256: ' + sha + '</p>\n'
+          s = s.replace(marker, button + marker)
+          assert s.index('MBI-Signal-Seeker-test15.apk') < s.index('MBI-Signal-Seeker-test14.apk'), 'Test15 is not above Test14'
+          p.write_text(s)
+          q = pathlib.Path('signal-tracker/index.html')
+          t = q.read_text()
+          assert 'MBI-Signal-Seeker-test15.apk' not in t, 'tracker already points to Test15'
+          assert 'MBI-Signal-Seeker-test14.apk' in t, 'tracker Test14 link not found'
+          t = t.replace('MBI-Signal-Seeker-test14.apk', 'MBI-Signal-Seeker-test15.apk')
+          assert 'MBI-Signal-Seeker-test14.apk' not in t
+          q.write_text(t)
+          print('Inserted Test15 button above Test14 and updated signal tracker')
+          PY
+          find downloads -maxdepth 1 -type f -name '*.apk' ! -name '*test15*' -print0 | sort -z | xargs -0 sha256sum > /tmp/earlier-after.txt
+          diff -u /tmp/earlier-before.txt /tmp/earlier-after.txt
+          echo 'Earlier APK digests unchanged'
+          grep -n 'Test15\|test15' index.html signal-tracker/index.html
+          ls -l downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
+          sha256sum downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
+          rm .github/workflows/test15-link.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html signal-tracker/index.html downloads/MBI-Signal-Seeker-test15.apk .github/workflows/test15-link.yml
+          git status --short
+          git commit -m 'Publish Test15 download button'
+          git push
