@@ -31,6 +31,6 @@ jobs:
           rm -f .github/workflows/test22-publish.yml
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add downloads/MBI-Signal-Seeker-test22.apk index.html seeker.html investigation.html .github/workflows/test22-publish.yml
+          git add downloads/MBI-Signal-Seeker-test22.apk index.html .github/workflows/test22-publish.yml
           git commit -m 'Publish Test22 download button'
           git push
