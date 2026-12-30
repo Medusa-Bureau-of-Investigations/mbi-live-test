@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-bottom:200px}
 body{margin:0;background:#050f16;color:#e8f4f2;font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
  background-image:repeating-linear-gradient(0deg,rgba(148,197,210,.018) 0 1px,transparent 1px 4px),radial-gradient(900px 500px at 50% -80px,rgba(16,52,72,.22),transparent 65%),linear-gradient(180deg,#081620,#050f16 40%,#030a0f);
  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh}
 button{font:inherit;cursor:pointer;min-height:36px}
-.wrap{max-width:980px;margin:0 auto;padding:14px 14px calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* VIDEO GUIDE bar */
 .video{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:linear-gradient(180deg,#0d1830,#0a1426);border:1px solid #1c2a44;border-radius:6px;padding:14px 16px;color:#dbeafe;margin-bottom:22px}
 .video .clap{flex:0 0 auto;width:52px;height:52px;border:1px solid #8a7a3a;border-radius:12px;display:grid;place-items:center;font-size:26px;background:#0b1f1a}
@@ -66,21 +66,21 @@ button{font:inherit;cursor:pointer;min-height:36px}
 .exit small{display:block;font-weight:500;font-size:12.5px;color:#fecdd3}
 /* Detail / splits view — original website card UI, unchanged design */
 [hidden]{display:none!important}
-.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.topbar{display:flex;gap:8px;row-gap:8px;flex-wrap:wrap;align-items:center;position:static;margin:6px 0 16px;clear:both}
 .back{background:none;border:none;color:#5eead4;border-radius:999px;padding:6px 2px;min-height:34px;font-weight:600;font-size:16px}
 .navpill{background:rgba(6,24,26,.72);border:1px solid rgba(94,234,212,.45);color:#99f6e4;border-radius:999px;padding:6px 14px;min-height:34px;font-weight:600;font-size:14px}
-.detailTitle{color:#f3ecd9;font-size:22px;line-height:1.3;margin:4px 0 4px;font-weight:700}
-.detailSub{color:#c7d8e6;font-size:15.5px;margin:0 0 14px;line-height:1.45}
-.onpage{width:100%;text-align:left;background:#07181a;border:1px solid #1d2f2c;border-radius:12px;color:#e7c476;font-weight:700;font-size:16px;padding:10px 14px;min-height:34px;margin-bottom:14px}
-.onpageNav{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}
-.card{background:linear-gradient(180deg,#0a1518,#060f12);border:1px solid #1d2f33;border-left:4px solid #e7c476;border-radius:14px;padding:16px 18px 15px;margin-bottom:14px}
+.detailTitle{color:#f3ecd9;font-size:22px;line-height:1.3;margin:10px 0 6px;font-weight:700;clear:both}
+.detailSub{color:#c7d8e6;font-size:15.5px;margin:0 0 16px;line-height:1.45}
+.onpage{display:block;width:100%;text-align:left;background:#07181a;border:1px solid #1d2f2c;border-radius:12px;color:#e7c476;font-weight:700;font-size:16px;line-height:1.35;padding:12px 16px;min-height:34px;margin:4px 0 16px;clear:both}
+.onpageNav{display:flex;gap:8px;row-gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.card{background:linear-gradient(180deg,#0a1518,#060f12);border:1px solid #1d2f33;border-left:4px solid #e7c476;border-radius:14px;padding:18px 18px 16px;margin-bottom:16px;scroll-margin-top:18px;scroll-margin-bottom:200px}
 .cardHead{width:100%;display:flex;align-items:flex-start;gap:12px;background:none;border:none;color:#f3ecd9;text-align:left;padding:0;min-height:34px}
 .cardHead h3{margin:0;font-size:20px;line-height:1.3;font-weight:700;flex:1;color:#f3ecd9}
 .cardHead .fold{color:#e7c476;font-size:14px;padding-top:5px;transition:transform .25s}
 .card.closed .cardHead .fold{transform:rotate(-90deg)}
 .card.closed .cardBody{display:none}
 .card h3.cardTitle{margin:0;font-size:20px;line-height:1.3;font-weight:700;color:#f3ecd9}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.pills{display:flex;gap:8px;row-gap:8px;flex-wrap:wrap;margin:14px 0 10px}
 .pill{border:1px solid rgba(94,234,212,.55);color:#99f6e4;border-radius:999px;padding:3px 11px;font-weight:600;font-size:13px;line-height:1.35}
 .pill.gold{border-color:rgba(231,196,118,.65);color:#fde68a}
 .pill.violet{border-color:rgba(196,181,253,.65);color:#ddd6fe}
@@ -92,7 +92,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
 .listen.speaking{border-color:#4ade80;color:#bbf7d0;background:rgba(5,46,34,.55)}
 .stop{background:rgba(6,24,26,.72);border:1px solid rgba(253,164,175,.65);color:#fecdd3;border-radius:999px;padding:6px 14px;min-height:34px;font-weight:700;font-size:13.5px;letter-spacing:.08em}
 @media(max-width:560px){
- .wrap{padding:10px 0 calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .wrap{padding:10px 0 calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .video{border-left:none;border-right:none;border-radius:0;padding:12px;margin-bottom:20px;gap:10px}
  .video .clap{width:38px;height:38px;font-size:19px;border-radius:10px}
  .video h2{font-size:.9rem}
@@ -130,6 +130,8 @@ button{font:inherit;cursor:pointer;min-height:36px}
  .disclaimer p{font-size:.78rem;line-height:1.35}
  .exit{padding:6px 14px;font-size:.84rem}
  .exit small{font-size:.6rem}
+ html{scroll-padding-bottom:250px}
+ .card{scroll-margin-bottom:250px}
  #rulesView,#detailView{padding:0 12px}
  #videoCard{margin:0 12px 18px}
 }
@@ -144,16 +146,16 @@ button{font:inherit;cursor:pointer;min-height:36px}
   <button class="video" id="videoBtn" aria-expanded="false">
     <span class="clap" aria-hidden="true">🎬</span>
     <span><h2>VIDEO GUIDE</h2>
-    <p>A short video tour of the site, narrated by Ava.<br>About 1½ minutes.</p></span>
+    <p>A short video tour of the site.<br>About 1½ minutes.</p></span>
     <span class="car" aria-hidden="true">▾</span>
   </button>
   <div class="card" id="videoCard" hidden>
     <div class="cardBody">
       <h3 class="cardTitle">Video Guide</h3>
-      <div class="pills"><span class="pill">Narrated by Ava</span><span class="pill gold">About 1½ minutes</span></div>
-      <p class="body">A short video tour of the site, narrated by Ava. About 1½ minutes. Press LISTEN and Ava reads this guide aloud.</p>
+      <div class="pills"><span class="pill">Test voice in this test</span><span class="pill gold">About 1½ minutes</span></div>
+      <p class="body">A short video tour of the site. About 1½ minutes. In this test, LISTEN uses an automated test voice, not Ava.</p>
       <div class="listenRow">
-        <button class="listen" data-speak="A short video tour of the site, narrated by Ava. About one and a half minutes. This is THE PEOPLE. Our statement, how to reach officials, the people's voting room, and how donations work. Inside you will find: We do not consent. Voice of the People. Contact officials. Donations. And Rules, Guides and Tips.">▶ LISTEN</button>
+        <button class="listen" data-speak="A short video tour of the site. About one and a half minutes. This is THE PEOPLE. Our statement, how to reach officials, the people's voting room, and how donations work. Inside you will find: We do not consent. Voice of the People. Contact officials. Donations. And Rules, Guides and Tips, under Medusa Bureau of Investigations Citizens Law Zero One.">▶ LISTEN · TEST VOICE</button>
         <button class="stop" data-stop>■ STOP</button>
       </div>
     </div>
@@ -228,7 +230,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
         <li>We will make it happen even if it takes 100 years.</li>
       </ul>
       <div class="listenRow">
-        <button class="listen" data-speak-card="card-rules">▶ LISTEN</button>
+        <button class="listen" data-speak-card="card-rules">▶ LISTEN · TEST VOICE</button>
         <button class="stop" data-stop>■ STOP</button>
       </div>
     </div>
@@ -248,7 +250,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
         <li>Awaken unaware corrupt confused hurt lost.</li>
       </ul>
       <div class="listenRow">
-        <button class="listen" data-speak-card="card-guides">▶ LISTEN</button>
+        <button class="listen" data-speak-card="card-guides">▶ LISTEN · TEST VOICE</button>
         <button class="stop" data-stop>■ STOP</button>
       </div>
     </div>
@@ -268,7 +270,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
         <li>Smoother programs, less bugs, less overload.</li>
       </ul>
       <div class="listenRow">
-        <button class="listen" data-speak-card="card-tips">▶ LISTEN</button>
+        <button class="listen" data-speak-card="card-tips">▶ LISTEN · TEST VOICE</button>
         <button class="stop" data-stop>■ STOP</button>
       </div>
     </div>
@@ -285,7 +287,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
     <div class="pills"><span class="pill">THE PEOPLE</span><span class="pill gold" id="detailPill"></span></div>
     <p class="body" id="detailBody"></p>
     <div class="listenRow">
-      <button class="listen" id="detailListen">▶ LISTEN</button>
+      <button class="listen" id="detailListen">▶ LISTEN · TEST VOICE</button>
       <button class="stop" data-stop>■ STOP</button>
     </div>
   </article>
@@ -351,27 +353,32 @@ document.querySelectorAll('[data-goto]').forEach(function(b){
   card.scrollIntoView({behavior:'smooth',block:'start'});
  });
 });
-/* Ava LISTEN — website voice style via speech synthesis */
+/* LISTEN test voice (automated sound, not Ava) — main implant must use the website Ava voice only */
+function spokenText(t){return String(t)
+ .replace(/𝕄𝔹𝕀|\bM\.?B\.?I\.?\b/gi,'Medusa Bureau of Investigations')
+ .replace(/CITIZENS\s*LAW\s*0\s*1/gi,'Citizens Law Zero One')
+ .replace(/CITIZENSLAW01/gi,'Citizens Law Zero One');}
 var currentBtn=null;
 function pickVoice(){
  var vs=window.speechSynthesis?speechSynthesis.getVoices():[];
- var pref=['Google UK English Female','Microsoft Zira','Samantha','Karen','Moira','Tessa','Fiona','Female','Ava'];
+ var pref=['Google UK English Female','Microsoft Aria','Microsoft Jenny','Microsoft Zira','Samantha','Karen','Moira','Tessa','Fiona','Serena','Female'];
  for(var i=0;i<pref.length;i++){for(var j=0;j<vs.length;j++){if(vs[j].name.indexOf(pref[i])>-1)return vs[j];}}
- for(var k=0;k<vs.length;k++){if(/^en/i.test(vs[k].lang))return vs[k];}
+ for(var k=0;k<vs.length;k++){if(/^en/i.test(vs[k].lang)&&/female|zira|aria|jenny|samantha|karen|moira|tessa|fiona|serena/i.test(vs[k].name))return vs[k];}
+ for(var m=0;m<vs.length;m++){if(/^en/i.test(vs[m].lang))return vs[m];}
  return vs[0]||null;
 }
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=pickVoice;
 function stopSpeak(){
  if(window.speechSynthesis)speechSynthesis.cancel();
- if(currentBtn){currentBtn.classList.remove('speaking');currentBtn.textContent='▶ LISTEN';currentBtn=null;}
+ if(currentBtn){currentBtn.classList.remove('speaking');currentBtn.textContent='▶ LISTEN · TEST VOICE';currentBtn=null;}
 }
 function speak(text,btn){
  if(!window.speechSynthesis)return;
  stopSpeak();
- var u=new SpeechSynthesisUtterance(text);
+ var u=new SpeechSynthesisUtterance(spokenText(text));
  var v=pickVoice();if(v)u.voice=v;
- u.lang=(v&&v.lang)||'en-CA';u.rate=0.95;u.pitch=1.05;
- currentBtn=btn;btn.classList.add('speaking');btn.textContent='♪ LISTENING…';
+ u.lang=(v&&v.lang)||'en-CA';u.rate=1;u.pitch=1;
+ currentBtn=btn;btn.classList.add('speaking');btn.textContent='♪ LISTENING · TEST VOICE…';
  u.onend=u.onerror=function(){if(currentBtn===btn)stopSpeak();};
  speechSynthesis.speak(u);
 }
@@ -380,7 +387,7 @@ document.addEventListener('click',function(e){
  if(lb){
   var text=lb.getAttribute('data-speak');
   if(!text){var card=document.getElementById(lb.getAttribute('data-speak-card'));
-   var items=[card.querySelector('h3').textContent];
+   var items=['Medusa Bureau of Investigations Citizens Law Zero One',card.querySelector('h3').textContent];
    card.querySelectorAll('li').forEach(function(li){items.push(li.textContent);});
    text=items.join('. ');}
   speak(text,lb);return;
