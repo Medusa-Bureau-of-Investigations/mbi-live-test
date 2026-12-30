@@ -1,0 +1,52 @@
+name: test14-link
+on:
+  push:
+    paths:
+      - '.github/workflows/test14-link.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Test14 download button and logs
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil
+          root = pathlib.Path('.')
+          src = root / 'downloads/MBI-Signal-Seeker-test14-aligned-debugSigned.apk'
+          dst = root / 'downloads/MBI-Signal-Seeker-test14.apk'
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          earlier = {p.name: digest(p) for p in (root / 'downloads').glob('*.apk') if 'test14' not in p.name}
+          assert src.is_file() and src.stat().st_size == 5975107, src.stat().st_size if src.exists() else 'missing'
+          shutil.copyfile(src, dst)
+          sha = digest(dst)
+          assert sha == digest(src)
+          index = root / 'index.html'
+          s = index.read_text()
+          if 'MBI-Signal-Seeker-test14.apk' not in s:
+              block = '<div style="margin:18px 0;padding:16px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.04)"><a href="downloads/MBI-Signal-Seeker-test14.apk" download style="display:inline-block;padding:14px 22px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none">Download MBI Signal Seeker Test14 (button logs)</a><p style="margin:10px 0 0">Live test build with button logs. Installs side-by-side; do not uninstall earlier builds.</p></div>\n'
+              anchor = '<div style="margin:18px 0'
+              assert anchor in s
+              s = s.replace(anchor, block + anchor, 1)
+              index.write_text(s)
+          entry = f"## 2026-12-29 \u2014 Signal Seeker Test14 live-test download\n\n- Added the Test14 button-logs build to the live test site download buttons, above Test13.\n- Download: `downloads/MBI-Signal-Seeker-test14.apk`\n- Source upload: `downloads/MBI-Signal-Seeker-test14-aligned-debugSigned.apk`\n- Size: 5,975,107 bytes. SHA-256: `{sha}`.\n- Earlier download APKs were verified unchanged by SHA-256 before and after publishing Test14.\n\n"
+          for name in ['signal-tracker/download-audit.md', 'signal-tracker/recently-added.md', 'signal-tracker/update-log.md']:
+              p = root / name
+              t = p.read_text()
+              if 'Signal Seeker Test14 live-test download' not in t:
+                  lines = t.splitlines(True)
+                  lines.insert(2, entry)
+                  p.write_text(''.join(lines))
+          after = {p.name: digest(p) for p in (root / 'downloads').glob('*.apk') if 'test14' not in p.name}
+          assert after == earlier, 'earlier APK changed'
+          pathlib.Path('.github/workflows/test14-link.yml').unlink()
+          print('Test14 published', sha)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Publish Test14 Signal Seeker on live test site'
+          git push
