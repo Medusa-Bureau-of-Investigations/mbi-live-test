@@ -1,0 +1,210 @@
+MBI FULL MILITARY FUNCTIONS BUILD PIECES LOOP
+2026-12-30
+Design kept. Real implanted functions only. No cosmetic skin.
+CITIZENSLAW01 always on research. Lawful advantages against the system.
+Government and system exposed. Citizens shielded. Never a weapon against citizens.
+
+CORE DECISION
+
+Build the full military function architecture that public systems use, adapted to owner consent sensors.
+Base pattern is military radar, satellite ground segment, and signals picture discipline.
+CIA, NSA and FBI names do not create access, classified data, or special powers.
+Copy architecture only: plots, tracks, fusion, uncertainty, persistence, degraded modes, audit.
+Do not copy targeting, weapons control, covert surveillance, interception, or citizen tracking.
+Seeker remains receive only, own device, own consent ears, local first, owner yes or no.
+
+FACT, INFERENCE, SPECULATION
+
+FACT modern military radar is software defined, AESA digital beams, track while scan, clutter mapping, ECCM, multi sensor fusion, graceful degradation.
+FACT satellite systems separate telemetry, tracking, command, ranging, Doppler, orbit determination, pass prediction, ground station scheduling.
+FACT signals picture systems separate raw plots from confirmed tracks and fuse sensors to prevent duplicate tracks.
+FACT Android WiFi foreground scanning is throttled, Bluetooth has scan start limits and rotating addresses, RSSI is not distance or bearing.
+FACT one omni phone cannot transmit a radar pulse, cannot measure true range by time of flight, cannot measure true bearing without array, movement, directional antenna, RTT, UWB, or second ear.
+INFERENCE Seeker can become a real passive track picture if tracks live in world coordinates and every layer has a job.
+SPECULATION phone alone equals CIA, NSA, FBI, military, or satellite radar. It does not. Claim only what sensors prove.
+
+FULL FUNCTION STACK
+
+LAYER 0 WORLD FRAME
+Stationary anchor, north lock, one shared transform for street map, rings, sweep, dots, labels.
+GPS jitter inside deadband moves nothing. Sustained movement beyond deadband glides anchor, never snaps.
+Blue arrow rotates inside world. Turning phone does not rotate world. Zoom changes scale only.
+Proof standing still two minutes, map rings dots stationary, arrow accurate, zoom does not move tracks.
+
+LAYER 1 SENSOR EARS
+Phone WiFi, Bluetooth, connected network, GNSS, compass, barometer, clinometer.
+Later owner ears: second phone, PC, router, SDR, tinySA, directional antenna, UWB, RTT, specialist RF sensor.
+Each ear reports source, time, frequency, strength, identity evidence, age, health, consent state.
+Dead ear is shown dead. Stale ear is shown stale. No fake live.
+
+LAYER 2 RAW PLOTS
+One detection, one scan, one plot. Raw plots kept separate from tracks.
+Plot fields: ear, time, type, name, hardware identity evidence, band, channel, frequency, RSSI, age, quality.
+GROUP ALL off shows raw plots. GROUP ALL on shows grouped tracks.
+Proof raw count and grouped count both visible, difference explained.
+
+LAYER 3 GROUPING INTO DEVICE
+One router, many signals, one device. Merge 2.4 GHz, 5 GHz, guest, connected placeholder when evidence fits.
+Evidence order: hardware identity family, name base, band pair, channel, frequency, strength closeness, connected state, time overlap.
+Same name alone never merges neighbours. Identical numbered names need extra evidence.
+Owner can split, merge, undo. Every merge shows reason.
+Proof router four signals become one dot, GROUP ALL off returns four raw signals, restart keeps setting.
+
+LAYER 4 TRACK MANAGER
+Track lives between scans. Tentative, confirmed, coast, lost.
+Initiation tentative first, confirmed after repeated association, example two of three scans.
+Association gate around prediction. Identity first, gate second, name last.
+Missed scan coasts in place, fades, missed count rises, no vanish and reappear at new guess.
+Termination after set misses and age. Lost track can be bookmarked, not silently resurrected as new.
+Proof router stays through missed scan, list count does not jump, dot does not teleport.
+
+LAYER 5 SMOOTHING AND MOTION
+Median RSSI, alpha beta smoothing in world x and y, small gain stationary, larger gain after proven movement.
+One spike cannot jump dot. Repeated readings move track gradually.
+Stationary mode locks fixed home devices. Movement mode builds triangulation from changing position.
+Speed modes Still, Walk, Scooter, Car, with GPS course and accuracy shown.
+Proof standing still holds, walking follows without long lag, scooter and car log gaps honestly.
+
+LAYER 6 SWEEP AND PERSISTENCE
+360 degree sweep every second, clockwise from north, thin line, fading trail.
+Track brightens when sweep passes its sector, then persistence fade until next pass.
+Sweep is display timing and freshness proof. Sweep does not invent a WiFi scan.
+Status line shows WiFi age, Bluetooth age, GPS accuracy, heading source, throttled or off.
+Proof sweep turns every second while WiFi age counts honestly between real scans.
+
+LAYER 7 CLUTTER MAP AND THRESHOLD
+Fixed home echoes learned as clutter map. Known fixed devices do not spawn new bouncing tracks.
+CFAR style local threshold: compare signal to local noise and neighbour strength, not one global cutoff.
+New device pulses once. Moved device leaves trail. Lost device coasts and fades.
+Class filters WiFi, Bluetooth, cellular, satellite, sky, ground, beneath, unknown, grouped, raw, tentative, confirmed.
+Proof fixed router stays quiet, new phone appears once, filter counts sum to total.
+
+LAYER 8 UNCERTAINTY AND BEARING GRADE
+Unknown direction is ring, sector, or unknown tray. Never fake hard dot.
+Bearing evidence graded: movement triangulation, second ear agreement, directional peak and null, known position, RTT, UWB, specialist sensor.
+Disagreement widens uncertainty. Agreement narrows sector. Hard dot only when evidence supports it.
+Sky, ground, beneath layer by layer. Unknown never beneath without evidence.
+Proof unknown Bluetooth never hard dot, never beneath, sector widens when ears disagree.
+
+LAYER 9 SATELLITE PICTURE
+GNSS satellites from phone, catalog satellites from public orbital data, pass prediction, azimuth, elevation, Doppler estimate.
+Satellite layer separate from ground radar. Orbital ring fixed, no scatter, no zoom jump.
+Label source, epoch, age, estimate grade. Catalog estimate is not live telemetry.
+Specialist SDR can add lawful public beacon reception later, with frequency, time, Doppler, uncertainty.
+Proof satellites stay on sky ring while ground tracks stay stationary, zoom does not scatter satellites.
+
+LAYER 10 FUSION EARS
+Two phones, PC home ear, current location ear, switch location radar, SDR spectrum ear, directional ear.
+Pairing by QR or code, revocable, local network first, no cloud by default, no contacts, messages, photos, mic, camera.
+Each ear sends plots with time and position quality. Fusion associates plots to one track, prevents duplicates.
+Home ear watches home while owner away only with owner consent and visible state.
+Proof second ear narrows sector, removing ear widens sector, no duplicate router track.
+
+LAYER 11 ADAPTIVE ATTENTION
+Scheduler spends scans where value is highest: new, moving, strong change, owner selected, unknown, shield event.
+Explainable priority score shown. No black box AI truth.
+Bluetooth continuous where allowed, WiFi spaced inside Android limit, connected network each second, passive scans instant, RTT where supported.
+Battery, heat, throttling shown. Owner can pause, reduce, or turn off each ear.
+Proof priority list explains itself, throttled state visible, battery cost logged.
+
+LAYER 12 SHIELD AND EVENT LOG
+Tracker Shield decisions, launderer grade, block, allow, bookmark, owner refresh.
+RF event log: time, owner words, direction faced, weather, visible equipment photo, meter readings, sensor age, grade.
+Signal presence is not weapon identity. Frequency, strength, bearing sector, confusers, and limits stay separate.
+Event bookmark auto links scan, track, shield decision, and owner note.
+Proof event export shows facts, inference, speculation separated, no symptom to weapon claim inside program.
+
+LAYER 13 DEGRADED MANUAL MODES
+1950 spine under 2026 brain. Each layer removable. Fault logged. Radar stays alive.
+No GPS mode: anchor locked manual. No compass mode: north manual. No WiFi mode: Bluetooth and log continue.
+No second ear: uncertainty widens. No SDR: phone picture continues. No network: local record continues.
+Manual north, manual anchor, raw plots, grouped tracks, export, delete, reset.
+Proof kill each layer one at a time, core picture remains, fault shown plainly.
+
+BUILD PIECES LOOP
+
+PIECE 1 WORLD ANCHOR
+Research loop, plan, approval, side by side test, owner proof.
+Test22 is this piece. Video proof shows rings, tracker, arrow still move and signals duplicate.
+Next loop separates map movement, dot movement, arrow movement before stacking another fix.
+
+PIECE 2 TRACK PERSISTENCE AND COAST
+Tracks survive missed scans. Dot and list stop rebuilding from zero.
+Proof missed scan, same track, same place, fade only.
+
+PIECE 3 GROUPING INTO TRACK
+Router four signals one track. GROUP ALL on and off proof.
+Proof one dot grouped, raw signals separate off, split and undo work.
+
+PIECE 4 SMOOTHING
+Median RSSI, alpha beta world movement, stationary lock, walking follow.
+Proof spike ignored, repeated movement followed, no long lag.
+
+PIECE 5 SWEEP PERSISTENCE SCAN AGE
+One second sweep, brighten on pass, honest WiFi and Bluetooth age.
+Proof sweep rhythm real, scan age never fake.
+
+PIECE 6 CLUTTER THRESHOLD
+Fixed devices quiet, new device pulse, local threshold, class filter counts.
+Proof home clutter stops bouncing, new device still found.
+
+PIECE 7 UNCERTAINTY SECTOR UNKNOWN TRAY
+Unknown never hard dot, bearing grade, sector widen and narrow.
+Proof disagreement widens, agreement narrows, beneath needs evidence.
+
+PIECE 8 FILTER FOLD BLUE ARROW SATELLITE
+Filter fold neat not whole screen, filters on blue arrow opening neatly, satellite scatter fixed.
+One at a time, each proof, no bundle.
+
+PIECE 9 TWO PHONES PC FUSION
+Pairing, plot exchange, duplicate prevention, home and current switch.
+Proof two ears one track, sector narrows, revoke works.
+
+PIECE 10 SDR DIRECTIONAL SPECIALIST EARS
+Nano spectrum, dipole, directional peak null, attenuator, notch, LaNA, tinySA, specialist bands.
+Proof baseline first, one swap at a time, bearing sector from peak and null, confusers listed.
+
+PIECE 11 SATELLITE GROUND PICTURE
+Catalog, pass, azimuth elevation, Doppler estimate, lawful public beacon reception where hardware supports.
+Proof estimate labelled, age shown, no fake live telemetry.
+
+PIECE 12 SHIELD EVENT AUDIT EXPORT
+Shield log, RF event log, bookmark auto link, export, delete, proof receipt.
+Proof export separates fact, inference, speculation, owner words unchanged.
+
+RESEARCH LOOP GATE EVERY PIECE
+
+1 Research first always, before plan and before build.
+2 Plan sent always, approval before implant.
+3 Smallest simplest piece, one at a time, step by step.
+4 Triple check, quadruple check downloads, installs, money, privacy, safety, identity, blocking, main.
+5 Side by side test, live web link only for tests.
+6 Owner phone proof decides. Screenshot or video failure outranks desktop check.
+7 Research loop again after proof or failure.
+8 Main only exact approval of exact proven change.
+9 Research loop again after main.
+10 Additions only, backup first, no duplicates, no edits, no removals unless exact fix approved.
+11 Always real proof, never generated proof.
+12 Report misses full strength, FACT, INFERENCE, SPECULATION.
+
+LIMITS LAW CITIZENSLAW01
+
+Receive only. Own consent devices only. No tracking citizens. No decrypting private content.
+Canada Radiocommunication Act section 9 limits interception use and disclosure, with exceptions.
+No weapons control, no targeting, no jamming, no spoofing, no unauthorized access.
+You bought it, you own it, full control, they are not your legal guardian, their software your choices.
+What tracks you should be seen. Never a weapon against citizens, only a shield for them.
+Nobody above CITIZENSLAW01. CITIZENSLAW01 cannot be overpowered.
+
+SOURCES
+
+https://militaryembedded.com/radar-ew/sensors/ground-to-orbit-rebuilding-air-and-missile-defense-radar-for-a-saturation-fight
+https://open-book-project.github.io/engineering/satellite_technology/ch11-telemetry-tracking-and-command-systems.html
+https://open-book-project.github.io/engineering/satellite_technology/ch22-ground-station-design-and-networks.html
+https://blog.redlinesoft.net/posts/wifi-discovery-flutter/
+https://www.armgit.com/armgit/rfsentinel
+
+NEXT
+
+Piece 1 failure separation first, then Piece 2 track persistence.
+No full bundle build. Full architecture, pieces proven one by one, work from there.
