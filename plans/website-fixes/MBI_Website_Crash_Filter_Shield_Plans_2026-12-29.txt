@@ -1,0 +1,143 @@
+MBI FIX PLANS - 2026-12-29
+TEST ONLY. NO IMPLANT. NO MAIN WEBSITE CHANGE. NO MAIN APK CHANGE.
+
+PART 1 - WEBSITE ON THE RECORD CRASH
+
+REPORTED
+Unexpected error. NotFoundError failed to execute removeChild on Node.
+The node to be removed is not a child of this node.
+Asset index-C89l_kIo.js, build v18-0-70-live.
+Owner circled On the Record D3 under Records.
+
+DIAGNOSIS, GRADED
+FACT: The removeChild calls in the bundle are React internals, not app code
+calling removeChild directly. React throws this exact error when the real
+DOM no longer matches the tree React thinks it owns, usually because code
+outside React moved, wrapped, inserted or removed nodes inside the React
+tree, then React tries to unmount or re-render that part.
+
+FACT: This bundle does exactly that, in three places, all driven by a
+MutationObserver watching the whole page body:
+1. Section folder wrapper. It takes existing page headings and the content
+   after them, moves those live nodes into a brand new details element it
+   created itself, and puts a second separate React root inside for the
+   listen button. The moved nodes are still owned by the main React tree.
+   When the route changes or that section unmounts, React looks for those
+   nodes under their original parent, does not find them there, and throws
+   removeChild. This is the strongest match for the crash.
+2. Fold-back rows. It inserts its own row elements inside open details,
+   record items and flip cards, and removes them again when closed.
+   Inserting foreign children inside React-managed parents is the same
+   class of fault.
+3. On-this-page box. It builds and removes its own box inside the page
+   container. Same class, lower risk because it is one known box.
+
+INFERENCE: On the Record is a long record page with many headings and
+record items, so it gets the most wrapping and fold-back injection, which
+is why the crash shows there first. The same crash can happen on any long
+page, on route change, closing a fold, or opening a card, not only there.
+
+INFERENCE: Browser translation or an extension can cause the same error
+in any React site. That stays a second possibility to rule out in testing,
+but the site own DOM moving is sufficient to explain it without any
+extension. Do not blame the owner browser first.
+
+SPECULATION: Stale service worker cache mixing old and new bundle pieces.
+Possible, unproven. Test with hard refresh and cache clear in test only.
+
+WHAT NOT TO DO
+Do not patch the minified bundle by hand as the fix.
+Do not wrap removeChild in try and catch to hide it. That leaves a broken
+tree and worse silent faults.
+Do not remove the fold, listen or on-this-page features. Owner design stays.
+Fix the ownership, keep the features.
+
+SMALL FIX PLAN, TEST FIRST, ONE PIECE AT A TIME
+Piece A, proof in test only: in the live-test copy, turn off only the
+section folder wrapper. Open On the Record, open and close folds, leave
+the page, come back, repeat ten times. If crash stops, cause is proven.
+If crash remains, turn fold-back rows off next, then on-this-page box.
+One switch at a time so the guilty piece is named by proof, not guess.
+
+Piece B, real fix in source, not bundle: render the section folds in
+React itself. The details, summary, teaser and listen button become
+normal React components with state. No moving live nodes. No second React
+root inside a moved node. Same look, same words, same close behaviour.
+
+Piece C, fold-back rows and on-this-page box the same way: React renders
+them, React removes them. MutationObserver no longer edits the page.
+If an observer is still needed for measuring, it reads only, never writes.
+
+Piece D, guard rail: error boundary keeps the friendly error page, and
+adds a plain reload button and a copy error details button for feedback.
+No personal information in the error details.
+
+ACCEPTANCE, TRIPLE CHECK
+Check 1, crash route: On the Record open, every fold open and close,
+record cards open and close, back, forward, reload, ten rounds, no error.
+Check 2, neighbours: Case files, Evidence pack, Timeline, Sources, FOIA,
+hub folders, flip cards, listen buttons, close buttons all still work.
+Check 3, reverse audit: search the built bundle for node moving inside
+the React tree, replaceWith, appendChild of existing page nodes, foreign
+row insertion. Zero left, or each remaining one named and justified.
+Phone proof by owner on live test before any main website implant.
+Main website only with exact approval of the proven fix.
+
+PART 2 - SEEKER FILTER FOLD DOWN, SMALL PLAN
+
+NOW
+Filter panel is a full panel in FullRadar. It takes screen space over the
+radar. Layer row and blue arrow settings row already sit above it and
+stay visible when filters collapse. That order stays.
+
+PLAN, NEXT TEST AFTER TEST13 PHONE PROOF
+1. One clear button row: FILTER, with open or closed arrow and a plain
+   count of active filters, for example FILTER - 3 ON.
+2. Tap opens the same filter controls as a fold down under the button,
+   scrollable, never taller than about two thirds of the screen.
+3. Tap again, or the close row inside, folds it away. Radar stays visible
+   behind and below. No full screen takeover.
+4. Every filter keeps its current behaviour and saved choice. Nothing
+   renamed without owner approval. Each filter gets a one line plain
+   description under it, same rule as blue arrow settings.
+5. Layer row and blue arrow row stay above and always visible.
+6. Start folded on open, unless owner picks start open. Owner decision.
+
+TRIPLE CHECK
+Check 1: open, close, reopen, choices unchanged, counts match dots.
+Check 2: layers, blue arrow popup, shield, calibration, zoom, follow,
+satellites unchanged.
+Check 3: reverse diff against previous test, only filter fold code and
+labels changed. Phone proof before anything main.
+
+PART 3 - SHIELD WARNING IN SHIELD LOG, SMALL PLAN
+
+OWNER WORDING NEED, PLAIN VERSION FOR APPROVAL
+Shield may stop some web pages from loading, or settings inside them
+from working. If that happens, turn Shield off for a moment, open the
+page, then turn Shield back on, or leave it off until you finish.
+
+WHERE IT GOES
+1. Top of the shield log and proof panel, always visible, not buried.
+2. Same line in the shield what-it-blocks text, so both places agree.
+3. Short version on the shield on and off status line is optional.
+   Owner picks. Do not add it everywhere without approval.
+
+HONEST LIMIT BESIDE IT
+Turning Shield off stops tracker blocking while it is off. Pages loading
+again with Shield off is proof the shield list blocked something that
+page needed. It is not proof the page is safe.
+
+TRIPLE CHECK
+Check 1: warning readable at large text size, elderly friendly, no wall.
+Check 2: shield on, off, proof rows, block and allow buttons unchanged.
+Check 3: wording shown to owner exact before implant. Ask before
+changing owner wording, every time.
+
+ORDER
+1. Test13 phone proof.
+2. Website crash Piece A proof in live test.
+3. Filter fold and shield warning in one small test, or two separate
+   tests if owner wants one change at a time. Separate is safer.
+4. Website Piece B and C source fix in test, phone proof, then approval.
+Ancient Records stays parked until fixes are done.
