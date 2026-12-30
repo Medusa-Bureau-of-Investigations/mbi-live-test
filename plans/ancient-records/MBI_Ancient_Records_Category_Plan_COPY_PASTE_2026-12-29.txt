@@ -1,0 +1,257 @@
+MBI ANCIENT RECORDS CATEGORY PLAN
+Research plan only. No implant yet.
+Date: 2026-12-29
+
+PURPOSE
+Ancient Records is a website category for old texts, inscriptions, sites, objects, maps, oral traditions, lost records, disputed dates, forgeries, looting, and claims about deep history.
+The category protects citizens from false certainty in both directions.
+It does not declare a claim true because it is old, popular, official, forbidden, or exciting.
+It does not declare a claim false because it is strange, unpopular, or outside a textbook.
+Every entry shows what survives, where it came from, how it was dated, who translated or interpreted it, what is missing, and what would change the grade.
+
+CORE RULE
+Documented record separate from belief.
+Owner position printed beside evidence grade, never upgraded into fact by layout, headline, image, or repetition.
+Pattern is not proof.
+Count first and count true.
+Unknown stays unknown.
+
+EVIDENCE GRADES
+FACT: Direct surviving record, secure context, checkable source, method stated, uncertainty stated.
+STRONG INFERENCE: Several independent lines agree, but one link still depends on interpretation.
+INFERENCE: Reasonable reading from incomplete evidence. Other readings remain open.
+SPECULATION: Possible story without enough surviving evidence to test it properly.
+ALLEGED: A claim made by a named source, not yet proven.
+UNDER INVESTIGATION: Evidence is being checked, records conflict, or key material is missing.
+DISPUTED: Qualified sources disagree on date, translation, provenance, or meaning.
+FORGERY RISK: Provenance gaps, market appearance, material mismatch, copied errors, or other warning signs.
+PROVEN FORGERY: Material, textual, or provenance evidence establishes modern manufacture or false attribution.
+LOST RECORD: A record is referenced by later sources but does not survive for direct checking.
+
+DANGER LABELS
+Use existing D1 to D5 style only where danger is real and explained.
+D1: Low danger, ordinary historical interest.
+D2: Misleading date, translation, or provenance can distort public understanding.
+D3: Forgery, looting, market fraud, or stolen heritage risk.
+D4: Sacred, funerary, Indigenous, human-remains, or community-harm sensitivity.
+D5: Active looting, trafficking, site destruction, or danger to people.
+Danger label is not evidence grade. Keep both visible and separate.
+
+CATEGORY SECTIONS
+1. Texts and Manuscripts
+Scrolls, tablets, codices, papyri, parchment, bark, palm leaf, metal plates, carved books, fragments, copies, translations.
+Each entry separates original material date, writing date, copy date, translation date, and publication date.
+Old material does not prove old writing. New writing can sit on old leather, papyrus, stone, or metal.
+
+2. Inscriptions and Carvings
+Stone, metal, bone, shell, pottery, seals, coins, boundary markers, tomb text, temple text, graffiti.
+Record exact location type without exposing vulnerable site coordinates.
+Show photograph, drawing, transliteration, translation, and disputed readings separately.
+
+3. Sites and Structures
+Settlements, temples, tombs, roads, harbours, mines, quarries, earthworks, alignments, underwater sites.
+Separate construction date, occupation date, repair date, abandonment date, rediscovery date.
+Rock age is not building age. Reused timber or stone can be older than the structure.
+
+4. Objects and Artefacts
+Tools, weapons, vessels, jewellery, statues, coins, seals, instruments, containers, human-made remains.
+Record find context first. An object without context loses much of its dating value.
+Market objects receive forgery and looting checks before celebration.
+
+5. Maps and Place Records
+Ancient maps, itineraries, boundary lists, star charts, flood records, eclipse records, king lists, tax lists, census fragments.
+Separate what the record says from modern map matching.
+A similar coastline, name, or shape is inference, not proof of identity.
+
+6. Oral Tradition and Memory
+Stories carried by families, nations, temples, guilds, sailors, farmers, and Indigenous peoples.
+Record who carries the tradition, language, recording date, permission, and variation between tellers.
+Oral tradition is evidence of memory and meaning. Date and event claims still need grading.
+
+7. Lost, Hidden, and Destroyed Records
+Burned libraries, missing archives, sealed rooms, buried deposits, sunken sites, private collections, wartime theft.
+Separate documented loss from rumoured survival.
+No treasure-hunting instructions. No vulnerable coordinates. No encouragement to dig, dive, buy, or trespass.
+
+8. Forgery, Looting, and Market Watch
+Fake inscriptions, planted objects, copied texts, false provenance, looted antiquities, auction warnings.
+Show warning signs, tests performed, tests refused, seller claims, and independent findings.
+Never help buy, sell, authenticate for market profit, or move stolen heritage.
+
+9. Dating Laboratory
+Plain explanations of stratigraphy, typology, radiocarbon, tree rings, luminescence, archaeomagnetic dating, uranium-series, potassium-argon, obsidian hydration, amino acid racemisation, electron spin resonance, genetic clocks, astronomical anchors, coins, inscriptions, and written chronologies.
+Every method page states what material it dates, what event it dates, range, error, contamination risk, and what it cannot prove.
+
+10. Translation Desk
+Original language, script, transliteration, literal translation, readable translation, translator name, edition, disputed words.
+One changed word can change the whole claim. Show alternatives where scholars disagree.
+Machine translation labelled machine translation, never presented as scholarly edition.
+
+11. Timeline With Uncertainty
+Events shown as ranges, not fake single years, unless exact dating is proven.
+Timeline bands show earliest possible, latest possible, preferred range, and evidence grade.
+Conflicting chronologies shown side by side, not silently merged.
+
+12. What Would Change Our Mind
+Every major entry ends with concrete findings that would raise or lower the grade.
+Examples: sealed context, independent laboratory replication, earlier manuscript witness, secure provenance chain, excavation report, material test, corrected translation, proven modern tool marks.
+
+ENTRY TEMPLATE
+Title:
+Category:
+Region:
+Culture or language:
+Claim in one sentence:
+Owner position, if stated:
+Evidence grade:
+Danger label:
+What survives:
+Where found:
+Find context:
+Current holder, if public and safe:
+Provenance chain:
+Material:
+Material date:
+Writing or construction date:
+Copy or repair date:
+Translation or interpretation date:
+Dating methods:
+Date range and uncertainty:
+Primary sources:
+Secondary sources:
+Independent checks:
+Disagreements:
+Missing evidence:
+Forgery or looting warnings:
+Community or sacred sensitivity:
+What would raise the grade:
+What would lower the grade:
+Plain conclusion:
+Last checked:
+Correction history:
+
+SOURCE RULES
+Primary source first: excavation report, museum record, manuscript image, inscription photograph, laboratory report, archive catalogue.
+Secondary source second: peer-reviewed study, scholarly edition, museum guide, university page.
+Popular source last: book, video, podcast, social post, tourism page.
+AI summary never counts as source.
+Search result snippet never counts as source.
+Screenshot without source link, date, and context is a lead, not proof.
+Dead links archived in notes with access date where lawful.
+Copyright respected: short quotation, summary, link, no wholesale copying.
+
+PROVENANCE RULES
+Chain of custody from find spot to present holder.
+Gaps named as gaps.
+Sudden market appearance raises forgery and looting risk.
+Old collection label is a claim, not proof.
+Export papers checked for date, object match, issuing authority, and alteration signs.
+Sacred, funerary, Indigenous, and human-remains material requires community sensitivity and lawful authority.
+No purchase advice. No valuation for sale. No private collector promotion.
+
+DATING RULES
+Stratigraphy gives order before years.
+Radiocarbon dates once-living material, usually to about 50,000 years, with calibration and probability range.
+Tree rings can give exact year where sequence and wood survive.
+Luminescence dates last light or heat exposure of suitable material, with wider error.
+Coins and inscriptions can give earliest possible date for a sealed layer, not automatic exact date.
+King lists and chronicles need anchors and copy history.
+Astronomical records can anchor calendars when identification is secure.
+Residual older material and intrusive younger material can distort single dates.
+Independent methods agreeing raises confidence. One striking number alone does not.
+
+TRANSLATION RULES
+Show original term where meaning matters.
+Name translator and edition.
+Mark restored letters, missing letters, and editorial guesses.
+Separate literal meaning, idiom, later religious reading, and modern political use.
+Do not hide disputed readings to make a cleaner headline.
+
+IMAGE RULES
+Real photograph labelled photograph, with holder, licence or permission status, date, and context.
+Drawing labelled drawing.
+Reconstruction labelled reconstruction.
+AI image labelled generated, never used as proof, never styled as excavated evidence.
+No invented dates, labels, catalogue numbers, seals, or provenance marks.
+Zoom check before publication for fake text and wrong counts.
+Exact counts honoured where owner specifies them.
+
+WEBSITE DESIGN PLAN, NOT IMPLANTED
+Category landing page with large readable cards.
+Filters: grade, danger, region, period range, material, record type, disputed only, forgery risk only, lost record only.
+Search exact words, names, places, scripts, and claim terms.
+Each card shows grade, danger, date range, one-sentence claim, and last checked.
+Entry page starts with plain conclusion, then evidence, then disagreement, then sources.
+Back button inside each page.
+Text-size options.
+Quick Exit visible.
+No wall of information. Short boxes, spaced sections, elderly-friendly navigation.
+Downloadable one-page evidence sheet for major entries.
+Correction button through feedback, with no personal or sensitive information requested.
+
+RESEARCH WORKFLOW
+Step 1: State claim exactly.
+Step 2: Find surviving record.
+Step 3: Trace provenance.
+Step 4: Separate material, writing, copy, translation, and interpretation dates.
+Step 5: Check dating method and uncertainty.
+Step 6: Read primary source.
+Step 7: Read strongest supporting source.
+Step 8: Read strongest opposing source.
+Step 9: Count independent lines, not repeated copies of one claim.
+Step 10: Grade FACT, INFERENCE, SPECULATION, ALLEGED, DISPUTED, or FORGERY RISK.
+Step 11: State what would change the grade.
+Step 12: Triple check names, dates, counts, links, images, and wording.
+Step 13: Publish only after owner approval.
+Step 14: Observe, correct openly, keep correction history.
+
+QUADRUPLE CHECK
+Research check: sources primary, current, and independent.
+Logic check: conclusion follows evidence, pattern not treated as proof.
+Design check: grade and danger visible before dramatic image or headline.
+Safety check: no vulnerable coordinates, no looting help, no sacred harm, no personal data.
+Reverse check: read entry backwards from conclusion to claim and remove any sentence evidence cannot carry.
+
+STARTER ENTRY QUEUE, RESEARCH ONLY
+Dead Sea Scrolls fragments and market forgeries.
+Gospel of Jesus Wife forgery case.
+James Ossuary inscription dispute.
+Jehoash Tablet dispute.
+Ivory Pomegranate inscription dispute.
+Museum of the Bible fragment forgery findings.
+Thera eruption date disagreement.
+Gobekli Tepe construction and burial dating.
+Stone monument dating brackets and reused material.
+Underwater heritage looting and in-situ protection.
+King lists and astronomical anchors.
+Lost library claims separated from documented losses.
+Ancient map matching claims and coastline inference limits.
+Oral flood traditions graded by carrier, recording, and independent evidence.
+
+OPEN OWNER DECISIONS
+Category name: Ancient Records, Ancient Records Desk, or Records of the Ancients.
+First ten entries.
+Whether disputed entries appear on landing page or behind a clearly labelled disputed filter.
+Whether owner position box appears on every entry or only where owner has stated a position.
+Image policy for sacred and funerary material.
+Whether downloadable evidence sheets start at launch or later.
+
+NO IMPLANT RULE
+This plan does not change the live website.
+No page, card, menu, search index, or category is added until owner approves exact scope, first entries, wording, and design example.
+Research first. Plan with owner. Small piece. Triple check. Implant only after proof.
+
+SOURCES CONSULTED FOR THIS PLAN
+How Do We Date the Ancient World: https://www.theancientdharma.com/article-dating-the-ancient-world.php
+Dating the past: http://chathonu.com/learn/lesson-anthropology-archaeology-2.html
+How archaeologists actually date stone monuments: https://arcanum.thefeyseam.ca/topic/how-archaeology-dates-stone-sites
+How Archaeologists Date Ancient Finds: https://www.uccsai.org/how-archaeologists-date-finds/
+Forgery, Provenance, and the Antiquities Market: https://www.bereanarchive.org/unpublished-ai/forgery-provenance-and-the-antiquities-market/
+Assessing the Authenticity of Medieval Religious Manuscripts: https://thehistoryprofessor.com/article/assessing-the-authenticity-of-medieval-religious-manuscripts/
+UNESCO Convention on the Protection of the Underwater Cultural Heritage: https://www.unesco.org/en/legal-affairs/convention-protection-underwater-cultural-heritage
+UNESCO Emergency Preparedness and Response under the 2001 Convention: https://www.unesco.org/en/underwater-heritage/emergency-preparedness
+
+FINAL RULE
+Information and awareness are a human right.
+Ancient Records serves that right with evidence, dignity, correction, and proof.
+Do more under relevant and realistic circumstances.
