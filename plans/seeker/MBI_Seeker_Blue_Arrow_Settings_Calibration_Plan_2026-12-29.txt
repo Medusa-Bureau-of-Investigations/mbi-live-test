@@ -1,0 +1,149 @@
+MBI SEEKER BLUE ARROW SETTINGS POPUP AND NORTH SOUTH FLIP
+Research plan only. No build yet. Small piece first.
+Date: 2026-12-29
+
+WHAT THE OWNER ASKED
+- The 360 view scan arrow on the compass/map should be clickable.
+- Clicking the blue arrow opens a settings popup.
+- All calibration settings live in that popup, in a very noticeable spot.
+- Every setting has a stated description so people understand what it does.
+- Signals show south when they are north. Find why before fixing.
+- Design matches what is already built. Small basic piece, one step at a time,
+  reverse back, fix what was missed, triple check with details.
+
+WHAT THE 360 SCAN IS, PLAIN WORDS
+- Turn slowly in a full circle holding the phone.
+- The app samples signal strength at each heading, 16 sectors.
+- Strongest sector estimates direction. Your body shields signal from behind,
+  so the strongest heading stands out.
+- Estimate only. Walls, metal and reflections bend radio. Unknown stays unknown.
+
+CODE AUDIT, TEST12, FACTS FROM THE BUILT APP
+- Compass heading comes from rotation vector, or gravity plus magnet fallback.
+- When the phone tilts past about 60 degrees from flat, the code remaps axes
+  AXIS_X and AXIS_Z before reading azimuth.
+- That remap is the Android camera-forward convention: heading becomes where
+  the back of the phone faces, not where the top edge points.
+- Flat, heading is top edge. Upright, heading is camera forward. Both can be
+  right, but switching between them mid-sweep can swing recorded sectors.
+- No declination correction anywhere. Heading is magnetic north.
+- Satellites are placed by true north azimuth. Ground sweep dots use magnetic.
+  Two norths on one map, difference is local declination, usually under
+  about 15 degrees. That bends placement, it does not flip north to south.
+- Existing calibration controls sit in the proof panel: BOUNCE, SPEED,
+  BT UNKNOWN, RESET CAL. They are buried, not on the arrow.
+- Existing text already says compass accuracy low, wave phone in figure-8,
+  and sweep estimate only, N means magnetic north.
+
+NORTH SOUTH FLIP, CAUSES RANKED, GRADE EACH
+1. INFERENCE, strongest: pose switch during sweep. Sweep text says hold phone
+   flat, but people naturally hold it upright to read the screen. Crossing the
+   tilt threshold changes what heading means, top edge versus camera forward.
+   A sector recorded one way and drawn the other can land opposite.
+2. INFERENCE: heading-up map reading. If the map rotates with heading, north
+   is not screen-up. A signal ahead can sit low on screen and read as south
+   even when bearing math is right. Needs a fixed N marker proof on screen.
+3. INFERENCE: magnetic interference. Car, scooter, magnets, steel, speakers
+   can bend a phone compass badly, sometimes near 180 degrees indoors.
+   Figure-8 calibration and accuracy readout exist but are not prominent.
+4. FACT, small effect only: declination missing. Magnetic versus true north
+   shifts dots by local declination, never a full flip.
+5. SPECULATION until phone proof: a sign error in cone or dot drawing.
+   Code audit found heading used in plot drawing, but no proven sign flip.
+   Do not change drawing signs on a guess. Prove with known bearing first.
+
+PROOF BEFORE ANY FIX, OWNER PHONE TEST, 2 MINUTES
+- Outdoors, away from car and metal. Figure-8 first.
+- Face a known north landmark or street direction. Screenshot heading number.
+- Hold flat, note heading. Hold upright, same facing, note heading.
+  Flat and upright should agree within about 15 degrees.
+- Start 360 sweep on one strong known signal, phone flat whole turn.
+  Note where dot lands versus real direction.
+- Repeat upright whole turn. Compare.
+- Result decides cause: flat right and upright flipped means pose switch.
+  Both flipped means drawing sign or interference. Both right means the
+  earlier flip was interference or map reading.
+
+BLUE ARROW POPUP, SMALL PIECE DESIGN
+- Blue arrow stays where it is on compass/map, bigger tap target, label
+  SETTINGS under it so nobody has to guess. Very noticeable spot.
+- Tap opens popup over the map, same dark design, large text, back/close
+  button inside the popup, elderly friendly, no wall of text.
+- Popup title: COMPASS AND CALIBRATION SETTINGS
+- Top readout, always visible: HEADING number and direction, MAGNETIC or
+  TRUE label, accuracy GOOD or LOW, phone pose FLAT or UPRIGHT.
+- Each setting: name, on/off or choice buttons, one plain description line,
+  honest limit line. Owner yes/no decides, CITIZENSLAW01.
+
+SETTINGS INSIDE, EACH WITH DESCRIPTION
+1. FIGURE-8 CALIBRATE
+   Description: Wave the phone in a figure-8 to reset the compass sensors.
+   Do this outdoors away from metal when accuracy says LOW.
+   Limit: fixes sensor drift, cannot fix strong metal nearby.
+2. NORTH REFERENCE, MAGNETIC or TRUE
+   Description: Magnetic is what the compass chip reads. True matches maps
+   and satellites, corrected by declination for your location.
+   Limit: true needs a GPS fix. No fix, shows MAGNETIC ONLY, no invented
+   correction.
+3. DECLINATION READOUT
+   Description: The angle between magnetic north and true north where you
+   stand. True heading equals magnetic heading plus declination.
+   Limit: model estimate, small error normal.
+4. POSE LOCK, FLAT or UPRIGHT or AUTO
+   Description: Flat means heading is the top edge, like a compass.
+   Upright means heading is where the back of the phone faces, like a camera.
+   Auto switches by tilt and shows which one is active.
+   Limit: mixing poses during one sweep bends results. Lock one pose per sweep.
+5. BOUNCE LEVEL, LOW MED HIGH MAX, existing setting moved here
+   Description: How much the app smooths jumpy heading and dots. Higher is
+   steadier, slower to react. Lower reacts fast, jumps more.
+6. SPEED MODE, AUTO STILL SCOOTER CAR, existing setting moved here
+   Description: Tells the app how fast you move so dots do not lag or jump.
+   Auto guesses from GPS speed.
+7. BT UNKNOWN LOCK, existing setting moved here
+   Description: Bluetooth with no proven direction stays UNKNOWN. The app
+   never invents front or behind from signal strength alone.
+8. 360 SWEEP HELP
+   Description: Hold one pose, turn slowly full circle, strongest sector
+   estimates direction. Body shielding helps.
+   Limit: estimate only, reflections can fool it.
+9. RESET CALIBRATION
+   Description: Clears saved calibration choices back to defaults.
+   Limit: deletes nothing else, no signals, no bookmarks, no shield data.
+10. RESET DIRECTIONS, existing control linked here
+    Description: Clears learned sweep directions so dots relearn clean.
+    Limit: signals stay, only direction memory clears.
+
+BUILD ORDER, SMALL PIECES, APPROVAL EACH
+Piece 1: blue arrow tap target plus popup shell with heading readout and
+descriptions, existing BOUNCE SPEED BT UNKNOWN RESET CAL moved in unchanged.
+No heading math touched. Side-by-side test only.
+Piece 2: pose readout FLAT or UPRIGHT plus pose lock, after phone proof
+shows which pose the owner actually sweeps in.
+Piece 3: declination readout and true north option, GPS fix required,
+magnetic fallback labelled.
+Piece 4: only if proof shows drawing sign error, fix that one sign, nothing
+else in the same piece.
+
+ACCEPTANCE PROOF EACH PIECE
+- Arrow tap opens popup every time, close returns to same map state.
+- Every setting description readable, buttons real, choice saved and shown.
+- Known north test flat and upright, heading agrees within about 15 degrees.
+- Known signal sweep lands in correct half of map, north signal never south.
+- Satellites stay fixed ring on zoom, layers still count true, unknown never
+  beneath, shield and calibration regression pass.
+- Reverse audit diff small, missed items fixed, triple check before upload.
+
+OPEN OWNER DECISIONS
+- Sweep pose preference: flat like compass, or upright reading screen.
+- North default: magnetic honest chip reading, or true to match map.
+- Popup label wording: SETTINGS, or CALIBRATION SETTINGS.
+
+SOURCES
+- Android SensorManager remapCoordinateSystem and getOrientation conventions,
+  AXIS_X AXIS_Z camera-forward example.
+- Android GeomagneticField, declination east positive, true equals magnetic
+  plus declination.
+- Test12 code audit, Compass and FullRadar, 2026-12-29.
+
+Do more under relevant and realistic circumstances.

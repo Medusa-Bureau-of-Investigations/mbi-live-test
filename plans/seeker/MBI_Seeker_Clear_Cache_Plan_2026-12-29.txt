@@ -1,0 +1,24 @@
+MBI SEEKER CLEAR CACHE PLAN
+2026-12-29
+Plan only, no implant yet.
+
+FACT
+Android lets an app clear its own cache.
+Android does not let a normal app clear every other app cache.
+Settings can clear cache app by app.
+
+OWNER CHOICE ROUTES
+1. Seeker button clears Seeker cache only. Safe, no special permission.
+2. Seeker opens Settings app list and guides owner app by app. Owner taps Clear cache each time.
+3. Accessibility helper, only if owner turns it on in Settings. It can tap through Settings screens. Risky broad permission, must be off by default, visible while running, stop button, never clear data, never clear Seeker records, logs, shield proof or bookmarks.
+4. Own phone system later. Full owner control only there.
+
+NEVER
+Clear app data without separate exact warning.
+Touch personal files, photos, messages or accounts.
+Hide what was cleared. Show count and size before and after.
+
+SMALLEST FIRST
+Piece 1: Clear Seeker Cache button in blue arrow settings, description plain, confirm tap, result line.
+Piece 2: Open Settings guide list.
+Piece 3: Accessibility helper only after research, plan approval and triple check.
