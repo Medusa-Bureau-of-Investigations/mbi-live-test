@@ -1,0 +1,88 @@
+MBI MILITARY RADAR STATIONARY PLAN
+2026-12-30
+Research only. No implant. No main change.
+
+OWNER REPORT
+Arrow remains good. Dots still bounce. One router gives about four signals and they should group into one dot. Everything needs to be stationary. Radar feels like a background layer line on the map, not part of the map and not a true radar. Idea: auto scanner like military, 360 sweep every second for new scans, based on real radar functions.
+
+CORE CHANGE
+Stop rebuilding dots from each scan.
+Build tracks that live in world coordinates.
+Map, rings, sweep and dots all read from the same world frame.
+That is the change that breaks the loop.
+
+WHAT MILITARY RADAR REALLY DOES
+FACT: Plan Position Indicator, PPI, is a polar display. Centre is radar. Distance from centre is range. Angle around circle is bearing. Sweep line turns with antenna. Phosphor persistence keeps blips visible until sweep passes again. Range rings help estimate distance.
+FACT: Modern radar separates plots from tracks. A plot is one detection in one scan. A track is confirmed identity linked scan to scan.
+FACT: Track-while-scan initiation usually needs several scans, association inside a gate around prediction, smoothing by alpha-beta or Kalman filter, coast on prediction when a plot is missing, termination after repeated misses.
+FACT: Clutter map keeps fixed echoes from starting false tracks. Moving Target Indication compares successive pulses and cancels stationary clutter. CFAR sets detection threshold from local noise so background changes do not flood the operator.
+FACT: Filtering by class reduces clutter, with high-interest objects forced visible. Passive bearing-only tracks are shown differently from full position tracks, with bearing history when selected.
+INFERENCE for Seeker: copy the system architecture, not the weapon. Plots, tracks, gates, persistence, clutter memory, bearing-only honesty.
+SPECULATION to avoid: phone sweep creates true radar range and bearing. It does not. Phone hears beacons. Sweep is display timing and freshness proof only, unless directional antenna or second ear gives real bearing.
+
+PHONE LIMITS, HONEST
+FACT: Android WiFi foreground scan limit is four scans in two minutes per app, background combined one per thirty minutes, unless owner turns off WiFi scan throttling in Developer options for testing. System and other app scans can be picked up passively. Connected network can be measured faster. WiFi RTT ranging can be faster where access point and phone support it.
+FACT: Bluetooth advertisements can arrive much faster, but Android blocks excessive scan starts, addresses rotate, and strength is not distance.
+FACT: RSSI is not range. Walls, body, metal, reflections, antenna orientation and transmit power bend it. One phone, one omni antenna, gives presence and rough strength ring, not true bearing.
+FACT: GPS indoors drifts metres. Compass bends near metal and electronics. If map centre follows raw GPS, whole radar bounces even when signals are still.
+Conclusion: 360 sweep every second is good display and freshness rhythm. It must not pretend a fresh WiFi scan happened every second when Android throttled it. Sweep shows age: bright when sweep passes a track, then fade until next real update. Label last scan age honestly.
+
+STATIONARY WORLD FRAME
+1. World anchor: when owner stands still or GPS accuracy is good, lock anchor latitude and longitude. Do not move anchor for small GPS jitter inside accuracy radius. Move anchor only after sustained movement beyond deadband, then glide map centre slowly, never snap.
+2. North locked: map north stays north. Blue arrow rotates inside world. Dots do not rotate because phone turned. Heading-up mode only if owner selects it, and then whole world rotates together, dots, rings, streets and labels as one.
+3. Range rings anchored to world anchor, not redrawn around jittering GPS point. Ring labels fixed distances. Green circle line quiet, thin, low alpha.
+4. Street map and radar share one transform: world metres to screen pixels, one zoom, one centre, one rotation. No separate background layer maths.
+5. Zoom changes scale only. It must not change estimated world position of a track.
+
+TRACK MODEL, ONE DEVICE ONE TRACK
+Each grouped device becomes one track record kept between scans:
+Track id, grouped signal ids, name, bands seen, first seen, last seen, scan count, missed count, strength history median, estimated world position or unknown, uncertainty radius, bearing evidence grade, state: tentative, confirmed, coast, lost.
+Grouping first: router 2.4 GHz, 5 GHz, guest, connected placeholder and same-device BSSIDs merge into one track before position maths. GROUP ALL on and off setting stays. Off shows raw plots. On shows tracks.
+Initiation: tentative after first plot, confirmed after repeated plots in gate, like military M of N logic. Example confirm after 2 of 3 scans. Tentative dot smaller and faded. Confirmed dot solid.
+Association gate: new plot joins existing track only if identity matches grouped device, or position and strength fit prediction gate. Same name alone never merges neighbours.
+Smoothing: alpha-beta filter per track in world x and y. Small alpha when stationary for steadiness, larger alpha after missed scans or proven movement. Median strength before range ring, never raw single RSSI jump.
+Coast: when scan misses a device, track stays in place, fades, missed count rises. It does not vanish and reappear at a new guessed spot. Terminate only after set misses or age, then fade out.
+Unknown direction: no fake angle. Show strength ring segment or unknown tray, not hard dot at invented bearing. Bearing only from movement triangulation, second ear comparison, directional antenna peak and null, known position, WiFi RTT, or other graded evidence.
+Uncertainty: circle or sector around track sized by evidence. Hard dot centre only when evidence supports it. Label grade FACT, INFERENCE or UNKNOWN beside selected track.
+
+SWEEP DESIGN
+360 sweep every second, clockwise from north, thin bright line with fading trail behind it.
+When sweep passes a track bearing sector, track brightens briefly, then persistence fade until next sweep. This copies phosphor persistence honestly as display freshness, not new detection.
+If bearing unknown, sweep brightens its ring or tray entry when sweep completes full turn, labelled age.
+Scan scheduler under sweep: Bluetooth continuous low latency where allowed, WiFi scans spaced inside Android limit, passive scan results consumed instantly, connected network measured each second, RTT where supported, GNSS and compass smoothed separately.
+Status line honest: last WiFi scan age, last Bluetooth age, GPS accuracy, heading source, throttled or developer throttle off. No fake live claim.
+
+CLUTTER AND STATIONARY MEMORY
+Clutter map for Seeker: fixed home devices learned over time stay stationary, marked known fixed, do not start new bouncing tracks each scan.
+Stationary mode: owner still, phone still, tracks locked, only strength median and age change. Movement mode: owner walks, anchor glides, triangulation evidence builds, tracks update inside gate.
+New, moved, lost highlighting: new track pulses once, moved track shows trail, lost track fades in coast. This is useful awareness without bounce.
+Filter fold and blue arrow settings must be usable, not whole screen takeover. Filters by class like military display: WiFi, Bluetooth, cellular, satellite, sky, ground, beneath, unknown, grouped or raw, tentative or confirmed.
+
+BUILD ORDER, ONE PIECE AT A TIME
+Piece 1, proof only: world anchor lock and shared transform. No dot maths change. Proof: standing still two minutes, rings and map do not bounce, arrow still accurate, zoom does not move dots.
+Piece 2: track persistence and coast. Dots kept between scans, fade on miss, no vanish reappear. Proof: router track stays one place through missed scan.
+Piece 3: grouping into track before position, GROUP ALL setting proof on owner router four signals into one dot, off returns raw.
+Piece 4: alpha-beta smoothing and median strength. Proof: stationary dots hold, walking follows without long lag.
+Piece 5: sweep and persistence fade plus scan age status. Proof: sweep every second, WiFi age honest when throttled.
+Piece 6: uncertainty sector and unknown tray, no fake bearing. Proof: unknown never hard dot, never beneath without evidence.
+Piece 7: filter fold neat, filters on blue arrow, satellite scatter fix, one at a time after radar stationary proof.
+Each piece: research loop, plan shown, approval, side-by-side test, owner phone proof, research loop again, main only exact approval.
+
+PROOF GATE THAT CHANGES THE LOOP
+No new build on guess.
+Before build: name exact failure, exact code path, exact smallest change, reverse diff list.
+After build: triple check, decoded APK read back, live link only for test.
+Owner proof decides: arrow accurate, dots stationary standing still, router one dot, rings quiet, walking follows, layers, shield, filter fold regression.
+If proof fails, screenshot labels and mode, tune that one gate next. Do not stack another fix on unproven fix.
+
+SOURCES
+https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V23-N2-3/23-02-Sunday.pdf
+https://zenodo.org/records/3961101/files/14%2011778.pdf
+https://vectree.io/c/radar
+https://ohmwork.dev/learn/em4/alpha-beta
+https://www.pupin.rs/code/wp-content/uploads/2020/02/RAPID-CVOJ-M11-20150618.pdf
+https://eztoolset.com/what-is-wifi-scan-throttling-ultimate-guide/
+https://github.com/marvinramm/Signalo-Radio-Scanner/
+
+LIMITS AND LAW
+Receive only, own and consent devices, no tracking citizens, no decrypting, no private content. Military architecture copied for display and tracking discipline only, never weapon function. CITIZENSLAW01: owner device, owner choice, tracking seen, shield never weapon.

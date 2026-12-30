@@ -1,0 +1,81 @@
+MBI TWO PHONES AS ONE SEEKER PLAN
+2026-12-29
+Plan and research only. No implant, no purchase, no upload in this step.
+
+PURPOSE IN PLAIN WORDS
+
+Two owner phones can work as one Seeker by acting as two separated ears. Phone One stays with the owner as the main screen, compass, map and decision point. Phone Two is placed away from Phone One, or carried by a trusted person with consent, or fixed in a car, window, bag or second spot, and sends its signal readings back locally. The gain is not magic strength. The gain is comparison. One phone alone hears how strong a signal is here. Two phones hear how strong the same signal is here and there, at nearly the same time, from known positions. That comparison can narrow direction and area far better than one phone guessing from strength alone, and it can expose false dots because a dot must agree with both ears before it is trusted.
+
+This fits CITIZENSLAW01 because both devices are owner devices, the owner chooses yes or no, the link stays local by default, no cloud account is needed, no citizen is tracked, and the program must show what it heard, what it inferred, and what remains unknown. The second phone is not a spy tool. It is an owner sensor placed by choice, visible in the app, removable at any time, and silent when the owner says no.
+
+HOW THE TWO PHONES JOIN
+
+The first road is local Wi-Fi. Both phones join the same owner hotspot or home Wi-Fi, or Phone One creates a hotspot and Phone Two joins it. Seeker then opens a local socket between them after a pairing code or QR shown on one screen and confirmed on the other. This is the simplest reliable road because normal sockets, timestamps and reconnection are well understood, and it works indoors and in a car. The limit is that hotspot use can drain battery, can change mobile data behaviour, and can interfere with Wi-Fi scanning on some phones because the Wi-Fi radio is busy serving or joining the link while also trying to scan. That interference must be measured, not assumed away.
+
+The second road is Wi-Fi Direct, also called Wi-Fi P2P. Android documentation says Wi-Fi Direct lets suitable devices connect directly over Wi-Fi without an intermediate access point, and the WifiP2pManager class handles discovery and connection. This avoids a router and can carry more data than Bluetooth, but support and permissions vary by phone and Android version, discovery can require nearby Wi-Fi or location permission and Location Mode, and the same Wi-Fi radio conflict with scanning still exists. It is a strong candidate for outdoor use where no router exists, provided both phones pass a real pairing test.
+
+The third road is Bluetooth Low Energy for small packets. Bluetooth is good for heartbeat, position, heading and summary readings, and it leaves Wi-Fi freer for scanning. It is weaker for large logs, spectrum waterfalls or fast updates, and Android Bluetooth scanning is throttled in ways that must be respected. Bluetooth also brings its own signal readings, which are useful evidence but must not be confused with the link itself. The plan therefore treats Bluetooth as the control and summary road first, and Wi-Fi as the bulk road when needed.
+
+The fourth road is a cable or later sync. If live link fails, Phone Two records locally with timestamps and the owner imports the file by USB, local file share or QR summary. This is slower but honest, private and very reliable for proof. A research loop build must keep this road because a failed live link must never become fake live data. Delayed data must be labelled delayed, with its real time shown.
+
+TIME, POSITION AND TRUST
+
+Two ears only help if their readings can be compared fairly. Each reading needs device name, scan time, monotonic time, wall time, GPS position if available, GPS accuracy, heading, heading quality, radio type, channel or frequency, signal strength, and a confidence grade. Phone clocks can drift, scan callbacks can arrive late, and Android may batch results. The app must therefore store the scan timestamp from the radio result where available, not only the time the screen drew it. Where raw GNSS is available, GNSS clock fields can help align time, but many phones limit raw measurements, duty cycle the chipset, or report uncertainty that must be shown. Time alignment is graded, never hidden.
+
+Position of Phone Two matters as much as its readings. A fixed second phone with a known spot is stronger than a moving phone with weak GPS. Outdoors, both phones should get a GPS fix before the test, then Phone Two is placed still, screen state and battery state noted, and the owner walks Phone One in a slow arc. Indoors, GPS may be weak, so the owner marks Phone Two on the map by hand, measures the separation in steps or metres, and the app labels that position owner-marked rather than GPS-proven. A wrong second position creates wrong dots with confidence, so the app must show separation distance, position source and age beside every combined result.
+
+Trust between the phones must be explicit. Pairing uses a short code or QR, both screens show the same code, the owner confirms on both, and either phone can revoke. The link encrypts local traffic where the transport allows, stores no cloud copy by default, and sends only Seeker readings the owner approved. No contacts, messages, photos, microphone, camera or account data move through this link. If pairing fails, the app says failed and offers cable or file sync. It does not fall back to a cloud relay silently.
+
+WHAT TWO PHONES CAN PROVE BETTER
+
+For Wi-Fi and Bluetooth signals, two separated strength readings can support a direction sector and an uncertainty area. If Phone Two hears a device much stronger than Phone One, the source is likely closer to Phone Two, subject to walls, body shielding, antenna orientation and transmit power changes. If both hear similar strength, the source may be between them, far away, reflected, or moving. The honest display is a shaded area, a sector, or a ring with unknown direction, not a hard dot. A hard dot is allowed only when repeated readings, known positions, movement of Phone One, and agreement between ears support it, and even then the dot carries an uncertainty radius.
+
+For movement, two phones can separate a moving source from a fixed source better than one phone. A fixed router should keep a stable relationship between the ears when both phones are still. A passing device should rise and fall in a pattern across the ears. A device carried by the owner should stay strong on Phone One and change on Phone Two as the owner walks. These patterns are inference, not proof of identity, and the app must say so.
+
+For false dot control, two phones give a second road. If Phone One places a dot north but Phone Two readings contradict that placement, the dot is downgraded to unknown or sector only. This directly serves the current Seeker problem where the arrow is reported accurate but dots are wrong. The arrow can remain the owner heading reference while dot placement waits for agreement. No dot should outrank the evidence.
+
+For wider frequencies, one phone can carry the USB-C SDR ear while the other phone keeps Wi-Fi and Bluetooth scanning and the map. The Nooelec NESDR Nano 3 USB-C bundle is a receive-only RTL-SDR for roughly 25 MHz to 1700 MHz with USB-C OTG adapters and a Y-cable for auxiliary power, according to the maker page. That range helps with FM, airband, amateur bands, many sensor bands, weather satellites and aircraft ADS-B, subject to antenna and lawful use. It does not hear Wi-Fi or Bluetooth at 2.4 GHz or 5 GHz, so it complements phone radios rather than replacing them. Two phones plus one SDR therefore become three kinds of ear: Phone One for Wi-Fi, Bluetooth, compass and map; Phone Two for separated Wi-Fi and Bluetooth comparison; SDR for lower-frequency spectrum proof. A second SDR later could add separated spectrum comparison, but only after the first SDR road is proven and power and heat are controlled.
+
+LIMITS THAT MUST STAY PRINTED
+
+Signal strength is not distance. RSSI shifts with walls, metal, water, body position, phone case, antenna orientation, interference, channel width, transmit power and reflections. Bluetooth and Wi-Fi addresses can rotate for privacy, so the same physical device may appear as changing identities, and different devices can look similar. Android scan throttling, battery saving, screen-off limits, permission choices and manufacturer background rules can delay or stop readings. GPS indoors can be wrong by many metres. Compass heading can bend near metal, cars, speakers, magnets and charging cables. Two phones reduce some errors and expose others. They do not create exact location from weak evidence.
+
+Closed devices remain closed. A TV, speaker or headphones help only if they expose lawful readings, act as a known signal source, or are placed as a known reference. Connecting to a closed device does not turn it into a Seeker sensor. Any device used must be owner controlled or used with clear consent. No tracking citizens, no private content interception, no decrypting, no using or sharing private radiocommunications. Receive-only awareness, own devices, public broadcast, amateur, aircraft beacon, weather and lawful sensor signals are the safe class.
+
+RESEARCH LOOP BUILD ORDER
+
+The order is plan, research loop, build smallest piece, test, research loop again, push main only after exact approval, then research loop again after main. Additions only for plans and git additions. No duplicates, no edits, no removals in plan additions. New understanding is written as a new dated addition beside the old file. Only additional plans are authorized by a plan addition approval. A plan approval is not a build approval, and a test approval is not a main approval.
+
+Piece One is pairing proof only. Two phones show the same code, connect locally, exchange heartbeat, battery, GPS accuracy, heading and clock offset, and disconnect cleanly. No signal combining yet. Proof is owner phones connecting ten times, failing honestly when permission is denied, and revoking cleanly.
+
+Piece Two is summary sharing. Phone Two sends Wi-Fi and Bluetooth summary counts and strongest readings with timestamps. Phone One shows Phone Two panel beside its own readings, clearly labelled, with age of data. No combined dot yet. Proof is a known router and a known Bluetooth device read by both phones while still, then while Phone One walks away and back.
+
+Piece Three is comparison grading. The app matches likely same signals by radio, channel, name where present, address where stable, timing and strength pattern, and grades match as fact, strong inference, inference, speculation or unknown. Rotating addresses stay unknown unless pattern proof is strong. Proof is known devices matched correctly and unknown devices not forced into matches.
+
+Piece Four is uncertainty display. Combined results draw sector, ring or shaded area first. Hard dots remain off until repeated agreement passes the proof test. Proof is a known source placed in four directions outdoors, then indoors with walls, and the display never claims more than the evidence supports.
+
+Piece Five is SDR ear sharing. One phone hosts the USB-C SDR, logs frequency, strength and time, and shares summaries to the main phone. Proof is a known FM station, a known amateur or weather signal where lawful, and an aircraft ADS-B check where available, with heat and battery noted. No private content use.
+
+Piece Six is car and outdoor mode. Phone Two fixed in car or bag, Phone One moving, speed and heading recorded, readings time aligned, and results graded by separation and GPS quality. Proof is slow walk, scooter or car passenger test only where safe and lawful, never driver interaction while driving.
+
+Each piece stops if the phone proof fails. The failure is observed exactly, researched, graded, fixed smallest, triple checked, tested again, and only then implanted in test. Main receives nothing until the exact proven change is approved. After main, the owner path is observed again because a working test can still fail on the main door, as the download and install failures proved.
+
+LINKS FOR OWNER AND BUILDER
+
+Live test door for Seeker tests is https://medusa-bureau-of-investigations.github.io/mbi-live-test/ and test downloads must be sent as that live web link only.
+
+Android Wi-Fi Direct overview is https://developer.android.com/develop/connectivity/wifi/wifip2p?authuser=4 and the Wi-Fi P2P package reference is https://developer.android.com/reference/android/net/wifi/p2p/package-summary
+
+Android presence calibration, covering UWB, Wi-Fi and Bluetooth proximity calibration context, is https://source.android.com/docs/core/connect/presence-requirements
+
+RSSI limits explained in plain terms are at https://www.offlineprotocol.com/learning/location/what-is-rssi
+
+Nooelec NESDR Nano 3 USB-C OTG bundle maker page is https://www.nooelec.com/store/sdr/sdr-receivers/nesdr-nano-three-usb-c.html
+
+Android raw GNSS measurements paper is https://developer.android.com/static/develop/sensors-and-location/sensors/gnss/downloads/using_gnss_raw_measurements_on_android_devices.pdf
+
+OPEN OWNER DECISIONS
+
+The owner decides which second phone or tablet is the fixed ear, whether Phone Two is usually fixed, carried, in car or in bag, whether Bluetooth summary or Wi-Fi bulk is first after pairing proof, whether SDR rides on Phone One or Phone Two, and what separation distance is normal outdoors. Until those choices are made, this remains a plan addition only.
+
+Do more under relevant and realistic circumstances.

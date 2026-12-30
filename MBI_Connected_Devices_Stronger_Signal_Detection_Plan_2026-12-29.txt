@@ -1,0 +1,92 @@
+MBI CONNECTED DEVICES STRONGER SIGNAL DETECTION PLAN
+2026-12-29
+Addition only. No duplicates, no edits, no removals. Plan only, no implant yet.
+Research loop rule applies before any build: observe, research graded, plan with owner, smallest piece, triple check, test proof, implant approved only, observe again. Push to main only after exact approval, then research loop again.
+
+PURPOSE IN PLAIN WORDS
+
+One phone sees signals from one spot, with one set of antennas, one compass, and one battery. The owner already has other connected devices, and each one sits in a different place with different antennas and different sensors. Used together, with owner consent on every device, they can hear more, miss less, and place a signal with far better proof than one phone guessing from strength alone. This is the steak, not the sauce. The value is the real readings from real places, kept local under owner control. The fancy display is only sauce on top, and sauce without steak proves nothing.
+
+This plan is a shield for the owner, never a weapon against citizens. It uses only devices the owner owns or has clear permission to use, on the owner network or owner hotspot, for the owner awareness and protection. It does not track other people, does not join networks the owner has no right to join, does not break encryption, does not jam, does not spoof, and does not collect personal information about neighbours, visitors, or passers by. Unknown devices seen in the air stay unknown signals with strength and type only, never named people, never followed.
+
+WHAT EACH CONNECTED DEVICE CAN ADD
+
+The phone stays the main Seeker screen and the moving sensor. It brings WiFi scans, Bluetooth scans, cell information where Android allows it, GPS position and satellite sky, compass heading, motion, barometer where present, and the owner eyes and ears in the field. Its limits are known and must stay printed: Android throttles WiFi scans, Bluetooth direction from strength alone is weak, compass bends near metal and magnets, and indoor GPS drifts.
+
+A second phone or tablet left in a fixed place becomes a second ear. Two ears hearing the same signal at two known places can compare strength and timing, and that comparison is the start of real direction and distance proof instead of a guess. A fixed device also watches while the owner walks, so a signal that follows the owner can be separated from a signal that stays in one place. That separation is powerful evidence, graded honestly, because a fixed home signal staying home is normal, while the same unknown signal appearing at home, then on the road, then at a stop is a pattern worth documenting, still not proof of who or why.
+
+A PC or laptop on the owner network can do the heavy work the phone should not. It can store longer logs, draw bigger graphs, compare days, run heavier analysis, and hold backups under owner keys, while the phone stays light and cool. A PC WiFi adapter, especially one with a better antenna than a phone, can hear weaker WiFi and see channels the phone misses. Where the owner lawfully owns the adapter and the network, monitor style listening to the owner own traffic metadata can add channel and strength detail, but this plan does not require it, does not break encryption, and does not read other people content. Metadata about signals is the shield. Content of other people is out of bounds.
+
+A home router the owner controls already knows its own connected clients, channels, signal strengths, and roaming events. With owner login and owner consent, Seeker can read that owner view and compare it with phone scans. That helps separate owner devices from unknown devices, find dead zones, spot a strange client joining the owner network, and prove whether a strong signal is the owner router or something pretending to be it. Router data stays local, passwords never enter chat, memory, or logs, and router access is read only unless the owner gives exact approval for a named change.
+
+A smart watch, earbuds case, Bluetooth speaker, car system, or scooter display can add small pieces where the owner device exposes them lawfully. A watch adds motion, heart context only if owner chooses, and a second Bluetooth ear on the wrist. A car adds position, speed, and a metal body that changes signal strength in known ways that must be calibrated, not guessed. These are helpers, not main sensors, and any piece that needs a cloud account, tracking consent, or personal health sharing stays off unless the owner turns that exact piece on with eyes open.
+
+A dedicated lawful sensor the owner buys later, such as a USB WiFi adapter with a directional antenna, a Bluetooth adapter, or a software defined radio receiver used receive only within the law, can hear bands the phone cannot. Receive only is the line. No transmitting on restricted bands, no jamming, no spoofing, no decoding private communications. A receiver that only listens to signal presence, strength, frequency, and timing for owner awareness fits the shield. Anything beyond that needs legal research first and owner approval, and some of it will stay refused.
+
+HOW STRONGER DETECTION ACTUALLY WORKS
+
+Strength alone from one spot cannot prove direction. The same strength can mean a weak signal close by or a strong signal far away, and walls, metal, water, and the owner body bend it. Two or more known places hearing the same signal change the math. If device A hears it strong and device B hears it weak, the source is likely nearer A than B. If three devices hear it, the overlap of their distance rings narrows the area. That is triangulation in plain words, and it is inference from strength, not a photograph of the source. Walls and reflections can still bend the rings, so the display must show an area with uncertainty, never a fake exact dot. Unknown stays unknown until evidence earns a smaller area.
+
+Timing adds a second road. If devices share a good clock, the tiny difference in when a signal arrives can narrow direction, but phone clocks and scan timing are usually too loose for fine timing proof. Honest grading matters here. Scan timestamps are good for order, pattern, and following over minutes. They are not proof of metre level position. Any future timing claim must show clock error beside it, or it does not ship.
+
+Movement adds a third road. The owner walking a known path while a fixed device stays home gives many hearing places over time. Seeker already needs calibration for walking, scooter, and car speed, and connected devices make that calibration stronger because the fixed ear proves what stayed and what moved. The owner should not need special walks or labour. Automatic logging during normal movement, with bookmarks the owner can tap, is the design. If a method needs the owner to perform for the app, it fails the dignity test and gets redesigned or dropped.
+
+Different antennas add a fourth road. A phone antenna is small and hidden. A router antenna, a PC adapter antenna, and a directional antenna the owner points by hand each hear differently. Comparing them can reveal a signal the phone missed and can test direction by turning the directional antenna and watching strength rise and fall. That turning test is owner controlled, simple, and honest, because the owner sees the change happen. Seeker should guide it in plain words and record the result, not hide it behind a score.
+
+Longer watching adds a fifth road. One scan is a snapshot. Hours of local logs show pattern: when a signal appears, how long it stays, whether it follows, whether it spikes at the same time as a symptom, a noise, a light change, or a device behaving badly. Pattern is not proof, and this plan keeps that line bright. Pattern tells the owner where to look next and what to document. Proof needs a second road, a control test, or a record that survives checking by someone else.
+
+PRIVACY AND CITIZENSLAW01 LOCK
+
+You bought it, you own it, full control. Every connected device joins only by owner choice, with a clear yes for that device, that data, that purpose, and that time. No means no, and the program still works with the phone alone. Yes can be taken back at any time, and taking it back stops collection from that device and offers delete and export of its local records. No device is punished for opting out. No outside source tracks through this system. No cloud by default. Local network or direct owner link first, encrypted where the link supports it, owner keys, and receipts the owner can read.
+
+The system collects signal facts, not people. Default records are time, device role, signal type, channel or band, strength, count, and owner chosen place label such as home, car, or walk, without exact address. Names of nearby networks and device identifiers can identify people and places, so they are treated as sensitive, hashed or shortened by default in shared logs, shown in full only on the owner screen when needed for owner network defence, and never uploaded, sold, or shared without exact owner approval. Faces, voices, messages, browsing, health data, and precise location trails of other people are never collected. The owner own location is owner data, stored local, exportable, deletable, and never required for the basic shield.
+
+Child safety remains the only lockdown class already stated in MBI rules, and it does not expand into general tracking through connected devices. Harm to humanity, hurting people, and child abuse like content are the narrow collection exceptions already recorded, with misread correction, deletion, proof, and no punishment. Connected devices do not widen that door. A stronger ear must not become a wider net over citizens. That is the line that keeps this a shield.
+
+RESEARCH LOOP ORDER FOR BUILDING THIS
+
+First observe the exact owner need and the exact devices available, without assuming models, accounts, or permissions. A plan built on guessed devices will break like the download button broke, one step forward and two steps back. The owner list comes first, in plain names, with what each device is allowed to do and what stays off.
+
+Then research each device road separately and grade it. Fact is what Android, the router maker, or the adapter documentation proves the device can expose. Inference is what strength comparison can likely place, with uncertainty shown. Speculation is any claim of exact position, identity, intent, or hidden capability without a second road. Each road gets its own small plan, because WiFi from a router, Bluetooth from a second phone, and receive only radio from a PC are different physics, different permissions, and different risks. Stacking them into one big build is how crashes and false proof happen.
+
+Then plan with the owner, smallest and simplest first. The first piece should be the one that proves value with the least risk and the least owner labour. A strong candidate for piece one is a second owner phone or tablet as a fixed ear on the same WiFi, sending only time, signal type, strength, and count to the main phone on the local network, with a clear on and off switch on both screens. No cloud, no account, no exact location, no names by default. If the owner has no second phone ready, piece one can be router read only comparison, or PC log and graph help, whichever the owner actually has. The device list decides, not the builder wish.
+
+Then build that one piece in the test version only, side by side, main untouched. Triple check before the owner ever taps it: reverse diff so only the named piece changed, neighbour check so radar, layers, shield, calibration, downloads, and install still work, and wording check so every setting says what it does, what it collects, what it never collects, and how to turn it off. Quadruple check where privacy, identity, blocking, money, safety, or main files are touched. A crash, a wrong direction, a fake dot, or a silent collection is a stop, not a patch pile.
+
+Then test proof on the owner devices, in the owner places, with a known signal the owner controls, such as the owner router or owner hotspot. Known source first, unknown second. If Seeker cannot place the known router in the right area with honest uncertainty, it has no business placing an unknown signal. Owner phone proof decides. Desktop checks and builder confidence do not outrank the owner screen.
+
+Then research loop again on the test result before any wider build. What matched, what bent, what the walls did, what the clock did, what battery and heat did, what the owner found easy or annoying. Fix only what is broken, one piece at a time, and write the new understanding as a dated addition beside the old plan, never editing or removing the old record. Additions only keeps the trail honest.
+
+Only after test proof and exact owner approval does any piece push to main, with backup first, dated logs, and verification after. Then research loop again through the owner path on main, because main is where citizens live and a test success can still fail in the real install, download, or permission road. If main proof fails, the loop returns to observe, and the fix goes through test again. No shortcut around the loop because a piece feels small. Small pieces broke the app before. The loop is the protection.
+
+PIECES IN SENSIBLE ORDER, EACH SEPARATE
+
+Piece one, fixed second ear. Second owner phone or tablet, local link, strength and count only, known router test, uncertainty area display. This proves the core value with devices already owned.
+
+Piece two, router owner view. Read only comparison of owner clients, channels, and strengths, strange client warning, pretend router warning where evidence supports it. Passwords stay out of chat and logs, access revocable.
+
+Piece three, PC heavy help. Local log storage, bigger graphs, day comparison, backup under owner keys, phone stays light. No cloud unless owner chooses a named road later.
+
+Piece four, directional antenna guide. Owner turns a lawful receive antenna, Seeker records strength by heading, plain guidance, honest area narrowing. No transmitting, no jamming.
+
+Piece five, receive only wider bands. Only after legal research, device research, and owner approval, with bands, limits, and never decode rules printed before build. Some bands and uses may stay out entirely.
+
+Piece six, car and scooter fixed ear. Speed and motion calibration with a fixed home ear proving what followed and what stayed. Safety first, no screen labour while moving, automatic logging, review when stopped.
+
+Each piece waits for the piece before it to prove itself, unless the owner directs a different order with eyes open. Skipping ahead to wider bands before the second ear proves triangulation would be sauce before steak.
+
+LIMITS THAT MUST STAY PRINTED
+
+Connected devices make detection stronger, not perfect. Walls, metal, reflections, interference, scan throttling, clock looseness, compass bending, and hidden antennas all bend results. Strength rings give areas, not exact dots. A signal appearing in many places can have innocent reasons, including the owner own devices, carrier equipment, and neighbours normal gear. Documentation and pattern come before accusation. Alleged stays alleged, under investigation stays under investigation, and documented needs a record that can be checked.
+
+Battery, heat, storage, and data use are owner costs and must be shown before a piece turns on, with caps the owner sets. A shield that fries the phone or drains it dead protects nobody. Background watching must be visible, pausable, and honest about what Android or the device maker may stop, delay, or throttle. If the system kills a background ear, Seeker must say the ear went quiet and when, never fake a clean zero.
+
+Security of the link matters. A weak local link could let someone else read signal logs or feed fake readings. Pairing should use owner shown codes or QR style confirmation where available, encrypted transport where supported, device roles the owner names, and instant revoke. Fake reading defence is part of the AI shield already recorded: source, grade, count, second road, and owner approval before learning, sending, deleting, paying, or changing rules. A connected device that starts sending nonsense gets quarantined in the log, not trusted because it was trusted yesterday.
+
+OPEN OWNER DECISIONS BEFORE BUILD
+
+Which devices are actually available and allowed, named by the owner. Which place is the fixed ear home base. Whether piece one is second phone, router view, or PC help, based on what exists. How long logs stay before owner chosen delete or archive. Whether network names show full on owner screen or shortened everywhere. Battery and heat caps. Whether any cloud road is ever allowed, with default no. These decisions belong to the owner, and the builder brings checked options, not pressure.
+
+CLOSING RULE
+
+Stronger signal detection through connected devices is worth adding because it turns guessing into comparison, and comparison into documented pattern with honest uncertainty. It stays MBI only while it stays owner controlled, local first, citizen shielding, additions only in plan and git, no duplicates, no edits, no removals, and research loop before, during, and after every build and every push to main. Steak first, sauce after, proof before claim, owner yes before implant.
