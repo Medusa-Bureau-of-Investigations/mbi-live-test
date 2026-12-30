@@ -64,34 +64,33 @@ button{font:inherit;cursor:pointer;min-height:36px}
 .disclaimer p{margin:0;color:#e2e8f0;font-size:16.5px;line-height:1.4;max-width:720px}
 .exit{margin-left:auto;flex:0 0 auto;background:#2a0f14;border:1.5px solid rgba(253,164,175,.75);color:#fff;border-radius:999px;padding:8px 22px;font-weight:800;line-height:1.15}
 .exit small{display:block;font-weight:500;font-size:12.5px;color:#fecdd3}
-/* Detail / splits view */
+/* Detail / splits view — original website card UI, unchanged design */
 [hidden]{display:none!important}
-.topbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.back{background:linear-gradient(90deg,#34d399,#22d3ee);color:#03252b;border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:17px;box-shadow:0 0 16px rgba(45,212,191,.4)}
-.navpill{background:linear-gradient(90deg,#34d399,#22d3ee);color:#03252b;border:none;border-radius:999px;padding:10px 20px;font-weight:800;font-size:16px}
-.detailTitle{color:#67e8f9;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.18em;font-size:clamp(26px,6vw,38px);margin:6px 0 4px;text-shadow:0 0 14px rgba(103,232,249,.4)}
-.detailSub{color:#c7d8e6;font-size:18px;margin:0 0 16px;line-height:1.45}
-.onpage{width:100%;text-align:left;background:#0a1a1c;border:1px solid #1d2f2c;border-radius:12px;color:#e7c476;font-weight:700;font-size:18px;padding:13px 18px;margin-bottom:18px}
-.onpageNav{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 18px}
-.card{background:linear-gradient(180deg,#0b181c,#071114);border:1px solid #1d2f33;border-left:5px solid #e7c476;border-radius:14px;padding:20px 20px 18px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.cardHead{width:100%;display:flex;align-items:flex-start;gap:12px;background:none;border:none;color:#fff;text-align:left;padding:0}
-.cardHead h3{margin:0;font-size:clamp(21px,5vw,27px);line-height:1.25;font-weight:800;flex:1}
-.cardHead .fold{color:#e7c476;font-size:18px;padding-top:4px;transition:transform .25s}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.back{background:none;border:none;color:#5eead4;border-radius:999px;padding:6px 2px;min-height:34px;font-weight:600;font-size:16px}
+.navpill{background:rgba(6,24,26,.72);border:1px solid rgba(94,234,212,.45);color:#99f6e4;border-radius:999px;padding:6px 14px;min-height:34px;font-weight:600;font-size:14px}
+.detailTitle{color:#f3ecd9;font-size:22px;line-height:1.3;margin:4px 0 4px;font-weight:700}
+.detailSub{color:#c7d8e6;font-size:15.5px;margin:0 0 14px;line-height:1.45}
+.onpage{width:100%;text-align:left;background:#07181a;border:1px solid #1d2f2c;border-radius:12px;color:#e7c476;font-weight:700;font-size:16px;padding:10px 14px;min-height:34px;margin-bottom:14px}
+.onpageNav{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}
+.card{background:linear-gradient(180deg,#0a1518,#060f12);border:1px solid #1d2f33;border-left:4px solid #e7c476;border-radius:14px;padding:16px 18px 15px;margin-bottom:14px}
+.cardHead{width:100%;display:flex;align-items:flex-start;gap:12px;background:none;border:none;color:#f3ecd9;text-align:left;padding:0;min-height:34px}
+.cardHead h3{margin:0;font-size:20px;line-height:1.3;font-weight:700;flex:1;color:#f3ecd9}
+.cardHead .fold{color:#e7c476;font-size:14px;padding-top:5px;transition:transform .25s}
 .card.closed .cardHead .fold{transform:rotate(-90deg)}
 .card.closed .cardBody{display:none}
-.pills{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 4px}
-.pill{border:1.5px solid rgba(94,234,212,.65);color:#99f6e4;border-radius:999px;padding:4px 15px;font-weight:700;font-size:15px}
-.pill.gold{border-color:rgba(231,196,118,.7);color:#fde68a}
-.pill.violet{border-color:rgba(196,181,253,.7);color:#ddd6fe}
-.card ul{margin:12px 0 4px;padding:0;list-style:none}
-.card li{color:#e6efec;font-size:17.5px;line-height:1.5;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid rgba(94,234,212,.08)}
-.card li:last-child{border-bottom:none}
-.card li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;transform:rotate(45deg);border:1.5px solid #5eead4}
-.card p.body{color:#e6efec;font-size:17.5px;line-height:1.55}
-.listenRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.listen{background:linear-gradient(90deg,#34d399,#22d3ee);color:#03252b;border:none;border-radius:999px;padding:9px 22px;font-weight:800;letter-spacing:.06em}
-.listen.speaking{filter:brightness(1.25);box-shadow:0 0 16px rgba(45,212,191,.65)}
-.stop{background:transparent;border:1.5px solid rgba(253,164,175,.8);color:#fecdd3;border-radius:999px;padding:9px 20px;font-weight:800;letter-spacing:.06em}
+.card h3.cardTitle{margin:0;font-size:20px;line-height:1.3;font-weight:700;color:#f3ecd9}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.pill{border:1px solid rgba(94,234,212,.55);color:#99f6e4;border-radius:999px;padding:3px 11px;font-weight:600;font-size:13px;line-height:1.35}
+.pill.gold{border-color:rgba(231,196,118,.65);color:#fde68a}
+.pill.violet{border-color:rgba(196,181,253,.65);color:#ddd6fe}
+.card ul{margin:8px 0 2px;padding:0;list-style:none}
+.card li{color:#dbe7e4;font-size:16px;line-height:1.5;padding:4px 0}
+.card p.body{color:#dbe7e4;font-size:16px;line-height:1.5;margin:10px 0 2px}
+.listenRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.listen{background:rgba(6,24,26,.72);border:1px solid rgba(74,222,128,.65);color:#86efac;border-radius:999px;padding:6px 14px;min-height:34px;font-weight:700;font-size:13.5px;letter-spacing:.08em}
+.listen.speaking{border-color:#4ade80;color:#bbf7d0;background:rgba(5,46,34,.55)}
+.stop{background:rgba(6,24,26,.72);border:1px solid rgba(253,164,175,.65);color:#fecdd3;border-radius:999px;padding:6px 14px;min-height:34px;font-weight:700;font-size:13.5px;letter-spacing:.08em}
 @media(max-width:560px){
  .wrap{padding:10px 0 calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .video{border-left:none;border-right:none;border-radius:0;padding:12px;margin-bottom:20px;gap:10px}
@@ -150,7 +149,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
   </button>
   <div class="card" id="videoCard" hidden>
     <div class="cardBody">
-      <h3 style="margin:0;font-size:23px">Video Guide</h3>
+      <h3 class="cardTitle">Video Guide</h3>
       <div class="pills"><span class="pill">Narrated by Ava</span><span class="pill gold">About 1½ minutes</span></div>
       <p class="body">A short video tour of the site, narrated by Ava. About 1½ minutes. Press LISTEN and Ava reads this guide aloud.</p>
       <div class="listenRow">
@@ -282,7 +281,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
 <section id="detailView" hidden>
   <div class="topbar"><button class="back" data-back>← THE PEOPLE</button></div>
   <article class="card" id="detailCard">
-    <h3 id="detailTitle" style="margin:0;font-size:27px"></h3>
+    <h3 id="detailTitle" class="cardTitle"></h3>
     <div class="pills"><span class="pill">THE PEOPLE</span><span class="pill gold" id="detailPill"></span></div>
     <p class="body" id="detailBody"></p>
     <div class="listenRow">
