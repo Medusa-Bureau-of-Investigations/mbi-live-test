@@ -2,7 +2,7 @@ name: Publish Test15 download button
 on:
   push:
     paths:
-      - '.github/workflows/test15-link.yml'
+      - '.github/workflows/test15-publish.yml'
 permissions:
   contents: write
 jobs:
@@ -54,10 +54,10 @@ jobs:
           grep -n 'Test15\|test15' index.html signal-tracker/index.html
           ls -l downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
           sha256sum downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
-          rm .github/workflows/test15-link.yml
+          rm .github/workflows/test15-publish.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html signal-tracker/index.html downloads/MBI-Signal-Seeker-test15.apk .github/workflows/test15-link.yml
+          git add index.html signal-tracker/index.html downloads/MBI-Signal-Seeker-test15.apk .github/workflows/test15-publish.yml
           git status --short
           git commit -m 'Publish Test15 download button'
           git push
