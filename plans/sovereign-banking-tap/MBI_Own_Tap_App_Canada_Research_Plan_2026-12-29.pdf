@@ -1,0 +1,1506 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 439 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(MBI OWN TAP APP) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Canada Android HCE) Tj T*
+(Issuer Network Licensing) Tj T*
+(Privacy Absolute Limits) Tj T*
+() Tj T*
+(Research first. No build.) Tj T*
+(Quadruple check layer by layer.) Tj T*
+() Tj T*
+(Medusa Bureau of Investigations) Tj T*
+(CITIZENSLAW01 Web S.I Tech) Tj T*
+(2026-12-29) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 1 of 52) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1564 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(CONTENTS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(1. Answer first) Tj T*
+(2. Research method) Tj T*
+(3. CITIZENSLAW01 frame) Tj T*
+(4. What tap actually is) Tj T*
+(5. Android HCE) Tj T*
+(6. Secure element comparison) Tj T*
+(7. Tokenisation) Tj T*
+(8. Issuer is legal centre) Tj T*
+(9. Sponsor bank route) Tj T*
+(10. Becoming issuer direct) Tj T*
+(11. Interac route) Tj T*
+(12. Visa Mastercard route) Tj T*
+(13. Closed loop alternative) Tj T*
+(14. Cash and e-transfer rails) Tj T*
+(15. RPAA Bank of Canada) Tj T*
+(16. FINTRAC AML) Tj T*
+(17. KYC identity tension) Tj T*
+(18. Consumer protection) Tj T*
+(19. PCI DSS) Tj T*
+(20. Scheme certification) Tj T*
+(21. Google Wallet push route) Tj T*
+(22. Own HCE wallet route) Tj T*
+(23. Samsung and OEM wallets) Tj T*
+(24. Architecture layers) Tj T*
+(25. Authorization flow) Tj T*
+(26. Clearing settlement) Tj T*
+(27. Economics) Tj T*
+(28. Privacy touchpoint map) Tj T*
+(29. PIPEDA and provincial privacy) Tj T*
+(30. AI and review honesty) Tj T*
+(31. Tracker shield banking) Tj T*
+(32. Shopping dignity integration) Tj T*
+(33. Security threats) Tj T*
+(34. Offline and speed) Tj T*
+(35. Accessibility and dignity) Tj T*
+(36. Build order A research partners) Tj T*
+(37. Build order B pilot closed) Tj T*
+(38. Build order C Google Wallet) Tj T*
+(39. Build order D own HCE) Tj T*
+(40. Test matrix) Tj T*
+(41. Flaws guards) Tj T*
+(42. Money debt collections) Tj T*
+(43. Donations funding) Tj T*
+(44. Open decisions) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 2 of 52) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 950 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(1. ANSWER FIRST) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Own tap app works in Canada with real money through licensed issuer and payment network.) Tj T*
+(Absolute privacy does not exist on card rails. Issuer, network, acquirer and merchant) Tj T*
+(each see part of payment. Cash remains strongest privacy.) Tj T*
+() Tj T*
+(- FACT tap is built-in device feature, not workaround.) Tj T*
+(- FACT Android HCE exists, payment AIDs require scheme licensing.) Tj T*
+(- INFERENCE prepaid sponsor-bank route fastest lawful road.) Tj T*
+(- SPECULATION secret zero-record tap, no evidence, do not promise.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 3 of 52) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 841 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(2. RESEARCH METHOD) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Research first, plan, approval, build, observe, fix, quadruple check, layer by layer. No) Tj T*
+(build in this document.) Tj T*
+() Tj T*
+(- Primary sources first, vendor claims graded.) Tj T*
+(- Second road recompute costs, limits, privacy touchpoints.) Tj T*
+(- Pattern matching allowed, pattern not proof.) Tj T*
+(- Lawyer and payments professional hard gate before signatures, payments,) Tj T*
+(  registration, first sale.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 4 of 52) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 810 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(3. CITIZENSLAW01 FRAME) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Bought it, own it, full control, tracking seen, their software owner choices, shield) Tj T*
+(never weapon.) Tj T*
+() Tj T*
+(- MBI owns program, citizen owns device and money choices.) Tj T*
+(- Settings on/off yes/no owner decides, no punishment.) Tj T*
+(- Child safety sole lockdown, harm-only tracking, misread deletion proof.) Tj T*
+(- Donations directed purpose, real requests, receipts.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 5 of 52) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 806 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(4. WHAT TAP ACTUALLY IS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Phone emulates contactless EMV card over NFC ISO 14443, terminal drives APDU dialogue,) Tj T*
+(cryptogram proves credential.) Tj T*
+() Tj T*
+(- SELECT PPSE, SELECT AID, GET PROCESSING OPTIONS, READ RECORD, GENERATE AC.) Tj T*
+(- Token DPAN replaces real PAN at merchant.) Tj T*
+(- One-time cryptogram each transaction.) Tj T*
+(- Terminal, acquirer, network, issuer authorization chain.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 6 of 52) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 842 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(5. ANDROID HCE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(HostApduService receives APDUs, AID routing, payment category special rules, default) Tj T*
+(wallet role or foreground preferred.) Tj T*
+() Tj T*
+(- Android 4.4 plus HCE, no secure element required technically.) Tj T*
+(- Payment AIDs require scheme licensing, cannot invent Visa/Mastercard/Interac AID.) Tj T*
+(- Screen state and Secure NFC rules affect emulation.) Tj T*
+(- Rooted or exploited OS risk higher than secure element.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 7 of 52) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 864 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(6. SECURE ELEMENT COMPARISON) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Secure element tamper-resistant hardware stores keys, HCE software memory plus limited-) Tj T*
+(use keys replenished from server.) Tj T*
+() Tj T*
+(- Apple Pay eSE model, Google Pay HCE token model historically.) Tj T*
+(- HCE offline limited by key stock, online authorization typical.) Tj T*
+(- SE deployment controlled platform/OEM/carrier, HCE deployment app controlled.) Tj T*
+(- Network acceptance HCE with EMV tokenisation framework.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 8 of 52) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 805 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(7. TOKENISATION) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(EMVCo payment tokenisation: token requestor, token service provider, issuer approval) Tj T*
+(green/yellow/red path.) Tj T*
+() Tj T*
+(- DPAN device token, domain controls device/merchant/channel.) Tj T*
+(- Limited-use keys, replenishment, lifecycle suspend/delete.) Tj T*
+(- Issuer decides provisioning risk, step-up authentication.) Tj T*
+(- Token still payment instrument, PCI scope remains.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 9 of 52) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 853 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(8. ISSUER IS LEGAL CENTRE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Issuer licensed financial institution opens account/wallet, legally responsible) Tj T*
+(transactions, holds or safeguards funds, settles network.) Tj T*
+() Tj T*
+(- Canada banks federal, credit unions federal/provincial, trust companies rules.) Tj T*
+(- Fintech prepaid typically partnership bank plus third parties.) Tj T*
+(- Program manager app brand does not make MBI a bank.) Tj T*
+(- BIN sponsor lends licence and BIN range.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 10 of 52) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 855 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(9. SPONSOR BANK ROUTE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Fastest road: Canadian sponsor issuer, issuer processor, program manager MBI app,) Tj T*
+(network approval.) Tj T*
+() Tj T*
+(- Examples research only: Digital Commerce Bank, Peoples Trust mentioned sponsor) Tj T*
+(  market.) Tj T*
+(- Verify current appetite, fees, reserves, termination, data rights.) Tj T*
+(- Contract must ban data sale, training, marketing reuse.) Tj T*
+(- Exit plan portability, funds return, token deletion proof.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 11 of 52) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 806 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(10. BECOMING ISSUER DIRECT) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Direct Visa/Mastercard/Interac membership requires licensed FI, capital, supervision,) Tj T*
+(scheme principal membership.) Tj T*
+() Tj T*
+(- Bank licence heavy capital, governance, OSFI supervision.) Tj T*
+(- Credit union route membership and provincial/federal rules.) Tj T*
+(- Trust company prepaid regulations.) Tj T*
+(- Timeline years, not small fix. Professional advice gate.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 12 of 52) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 841 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(11. INTERAC ROUTE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Interac Debit/Flash domestic network, issuer members, contactless limits issuer-set) Tj T*
+(typically 100 to 250 CAD physical, cumulative reset PIN/biometric.) Tj T*
+() Tj T*
+(- Mobile wallet CDCVM device authentication can exceed physical cap issuer dependent.) Tj T*
+(- Interac acceptance Canada strong, cross-border limited.) Tj T*
+(- Membership through FI, not app alone.) Tj T*
+(- Zero liability policy terms read exact.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 13 of 52) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 807 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(12. VISA MASTERCARD ROUTE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Prepaid/debit/credit acceptance worldwide, interchange economics, scheme rules, BIN) Tj T*
+(sponsorship.) Tj T*
+() Tj T*
+(- Prepaid reloadable KYC, fees disclosure Bank Act/prepaid regulations.) Tj T*
+(- Debit co-badge considerations Canada.) Tj T*
+(- Credit requires lending, underwriting, collections law, avoid first.) Tj T*
+(- Network program/design approval, agent registration.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 14 of 52) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 747 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(13. CLOSED LOOP ALTERNATIVE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Own terminals/merchants only gift/closed-loop stored value can avoid card networks,) Tj T*
+(acceptance tiny.) Tj T*
+() Tj T*
+(- Store-branded prepaid provincial gift card rules.) Tj T*
+(- No any-store tap promise.) Tj T*
+(- Useful community pilot, dignity, cash load.) Tj T*
+(- Still consumer, AML, safeguarding analysis.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 15 of 52) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 766 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(14. CASH AND E-TRANSFER RAILS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Cash absolute privacy strongest. Interac e-Transfer account-to-account records at banks,) Tj T*
+(no tap terminal acceptance.) Tj T*
+() Tj T*
+(- Cash load prepaid creates load record.) Tj T*
+(- EFT/e-Transfer funding trace issuer side.) Tj T*
+(- Offline cash reserve separate spending balance.) Tj T*
+(- No invented money, real money only.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 16 of 52) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 981 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(15. RPAA BANK OF CANADA) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Retail Payment Activities Act PSP registration, supervision operational risk, incident,) Tj T*
+(safeguarding end-user funds since Sep 8 2025.) Tj T*
+() Tj T*
+(- Six payment functions incl account, holding funds, initiating,) Tj T*
+(  authorizing/transmitting, clearing/settlement, tokenized instrument/private key) Tj T*
+(  later addition.) Tj T*
+(- Registration before operating new PSP, fee 2500 CAD indexed, PSP Connect.) Tj T*
+(- National security review possible 180 days extend.) Tj T*
+(- Banks/credit unions excluded, program manager analysis required.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 17 of 52) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 854 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(16. FINTRAC AML) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(MSB registration if remitting/transmitting, FX, money orders, virtual currency etc.) Tj T*
+(Stored value/prepaid analysis.) Tj T*
+() Tj T*
+(- Compliance officer, policies, risk assessment, training, effectiveness review.) Tj T*
+(- KYC identity verification methods, records five years class.) Tj T*
+(- STR no threshold, large cash/EFT 10000 reporting classes.) Tj T*
+(- Dec 2026 temporary new MSB pause reported, verify live before relying.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 18 of 52) Tj ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 771 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(17. KYC IDENTITY TENSION) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Reloadable prepaid/banking identity verification conflicts anonymous absolute privacy.) Tj T*
+() Tj T*
+(- Name, address, DOB, ID/credit file/dual process methods.) Tj T*
+(- Sanctions, PEP, fraud screening.) Tj T*
+(- Data minimization, local copies, retention schedule.) Tj T*
+(- Identification protection: collect only legally required, never sell.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 19 of 52) Tj ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 817 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(18. CONSUMER PROTECTION) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Prepaid fees disclosure, maintenance fee limits first 12 months exceptions, liability) Tj T*
+(unauthorized, dispute process.) Tj T*
+() Tj T*
+(- FCAC prepaid research, Bank Act, Trust and Loan Companies Act.) Tj T*
+(- Ontario consumer protection, French language Quebec if offered.) Tj T*
+(- Accessibility, elderly friendly, plain English/French.) Tj T*
+(- No dark patterns, no subscription trap.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 20 of 52) Tj ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 791 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(19. PCI DSS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Anyone store/process/transmit card data or affect CDE security in scope. Tokenisation) Tj T*
+(reduces, never automatically out.) Tj T*
+() Tj T*
+(- Issuer processor/TSP HSM, segmentation, logging 12 months class.) Tj T*
+(- QSA ROC level thresholds scheme dependent.) Tj T*
+(- App must never log PAN, CVV, PIN, cryptogram keys.) Tj T*
+(- Pen test, vulnerability scans, incident plan.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 21 of 52) Tj ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 867 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(20. SCHEME CERTIFICATION) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Network token service approval, EMV contactless kernel, wallet provisioning) Tj T*
+(certification, terminal interoperability.) Tj T*
+() Tj T*
+(- Visa Token Service, Mastercard MDES, Interac token rules.) Tj T*
+(- Google TapAndPay SDK private access, allowlist package/fingerprint, UPP flow.) Tj T*
+(- Apple entitlement if iOS later, EEA HCE exception not Canada general.) Tj T*
+(- Certification weeks to months, test cards, production approval.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 22 of 52) Tj ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 776 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(21. GOOGLE WALLET PUSH ROUTE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Easiest tap: issue prepaid card, push provision into Google Wallet, Google HCE/token) Tj T*
+(handles tap.) Tj T*
+() Tj T*
+(- Owner uses Google account/wallet touchpoint, privacy trade.) Tj T*
+(- Issuer app button, ephemeral keys, TSP payload.) Tj T*
+(- Manual provisioning fallback.) Tj T*
+(- Seeker shield around, NFC moment setting, receipt local.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 23 of 52) Tj ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 47 0 R >>
+endobj
+49 0 obj
+<< /Length 828 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(22. OWN HCE WALLET ROUTE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Hardest control: MBI app default payment role, own HostApduService, issuer/TSP keys,) Tj T*
+(scheme certification.) Tj T*
+() Tj T*
+(- No Google Wallet account needed possibly, Android attestation still.) Tj T*
+(- Play Integrity, device risk, rooted device policy.) Tj T*
+(- Key replenishment server availability, offline key stock.) Tj T*
+(- Support burden terminal failures, OS updates, OEM NFC variance.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 24 of 52) Tj ET
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 49 0 R >>
+endobj
+51 0 obj
+<< /Length 702 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(23. SAMSUNG AND OEM WALLETS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Samsung Wallet Knox/eSE/HCE, OEM partnerships, certification, Canada availability) Tj T*
+(verify.) Tj T*
+() Tj T*
+(- Extra route, not first.) Tj T*
+(- Device fragmentation test matrix.) Tj T*
+(- Owner choice wallet, no forced platform.) Tj T*
+(- Data terms each wallet graded.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 25 of 52) Tj ET
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 51 0 R >>
+endobj
+53 0 obj
+<< /Length 775 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(24. ARCHITECTURE LAYERS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(App, ledger, issuer processor, TSP, HSM, fraud, KYC, support, dispute, safeguarding) Tj T*
+(accounts.) Tj T*
+() Tj T*
+(- Local encrypted receipts, owner keys, export/delete.) Tj T*
+(- Server minimal metadata, regional hosting analysis.) Tj T*
+(- Separation bills/spending/savings/cash reserve.) Tj T*
+(- Master pause, freeze card, token suspend instant.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 26 of 52) Tj ET
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 53 0 R >>
+endobj
+55 0 obj
+<< /Length 785 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(25. AUTHORIZATION FLOW) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Tap, terminal amount, token/cryptogram, acquirer, network, issuer processor, program) Tj T*
+(decision approve/decline partial.) Tj T*
+() Tj T*
+(- Balance, limits, merchant category, velocity, fraud signals.) Tj T*
+(- Stand-in authorization if processor down rules.) Tj T*
+(- Decline reasons plain, no shame.) Tj T*
+(- Receipt amount merchant time token last4 only.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 27 of 52) Tj ET
+endstream
+endobj
+56 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 55 0 R >>
+endobj
+57 0 obj
+<< /Length 785 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(26. CLEARING SETTLEMENT) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Authorization not final money movement, clearing files, settlement net, interchange,) Tj T*
+(fees, chargebacks/disputes.) Tj T*
+() Tj T*
+(- Issuer holds funds, network settles business days.) Tj T*
+(- Preauth holds hotels/fuel, tip adjustment, refunds delay.) Tj T*
+(- Ledger reconciliation daily, exception queue.) Tj T*
+(- Reserve requirements sponsor contract.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 28 of 52) Tj ET
+endstream
+endobj
+58 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 57 0 R >>
+endobj
+59 0 obj
+<< /Length 779 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(27. ECONOMICS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Interchange prepaid/debit, program fees, processor per auth, KYC, support, fraud losses,) Tj T*
+(certification.) Tj T*
+() Tj T*
+(- Interac flat merchant fee class, Visa/MC percentage interchange.) Tj T*
+(- Free program donations directed, no data sale.) Tj T*
+(- Fee transparency owner, no maintenance surprise.) Tj T*
+(- Unit economics second road, break-even users.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 29 of 52) Tj ET
+endstream
+endobj
+60 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 59 0 R >>
+endobj
+61 0 obj
+<< /Length 811 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(28. PRIVACY TOUCHPOINT MAP) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Merchant basket/amount/token, acquirer merchant/time, network routing, issuer) Tj T*
+(identity/balance, wallet platform provisioning/device.) Tj T*
+() Tj T*
+(- Absolute privacy impossible any-store card tap.) Tj T*
+(- Reduce extra: no analytics SDK, no ads ID, no location.) Tj T*
+(- Token per device, rotate where scheme allows.) Tj T*
+(- Cash for private buys, small spending balance.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 30 of 52) Tj ET
+endstream
+endobj
+62 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 61 0 R >>
+endobj
+63 0 obj
+<< /Length 852 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(29. PIPEDA AND PROVINCIAL PRIVACY) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Accountability, consent, purpose limitation, safeguards, access/correction, breach) Tj T*
+(reporting. Quebec Law 25, Alberta/BC PIPA.) Tj T*
+() Tj T*
+(- Processor contracts comparable protection, no resale/cross-client modelling.) Tj T*
+(- Retention legal AML/tax/network overrides deletion, explain exact.) Tj T*
+(- Privacy impact assessment, data map, owner export.) Tj T*
+(- No training on owner, no AI review hidden.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 31 of 52) Tj ET
+endstream
+endobj
+64 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 63 0 R >>
+endobj
+65 0 obj
+<< /Length 778 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(30. AI AND REVIEW HONESTY) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Cloud support/AI chats readable, training toggle not human-review opt-out, classifiers) Tj T*
+(process.) Tj T*
+() Tj T*
+(- Local help first, redacted task cloud only consent.) Tj T*
+(- Fraud models explainable reasons, appeal human.) Tj T*
+(- No secret score, misread deletion proof.) Tj T*
+(- AI shield poisoned data, fake receipts, hidden instructions.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 32 of 52) Tj ET
+endstream
+endobj
+66 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 65 0 R >>
+endobj
+67 0 obj
+<< /Length 771 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(31. TRACKER SHIELD BANKING) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Block analytics, broker, debt collection, skip tracing, marketing SDK; allow exact) Tj T*
+(issuer/payment domains.) Tj T*
+() Tj T*
+(- Fraud/security context review before extreme.) Tj T*
+(- Breakage test login, tap provisioning, alerts, recovery.) Tj T*
+(- Unprotected window loud log exact time.) Tj T*
+(- Suspicion band separate evidence grade.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 33 of 52) Tj ET
+endstream
+endobj
+68 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 67 0 R >>
+endobj
+69 0 obj
+<< /Length 717 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(32. SHOPPING DIGNITY INTEGRATION) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Seeker scam scan, quality match, true delivered cost, price match proof before payment.) Tj T*
+() Tj T*
+(- No auto-buy, owner approval exact total.) Tj T*
+(- Seller/site/product scam grades.) Tj T*
+(- Coupon/affiliate launderer chain shown.) Tj T*
+(- Rated function recomputable inputs.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 34 of 52) Tj ET
+endstream
+endobj
+70 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 69 0 R >>
+endobj
+71 0 obj
+<< /Length 831 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(33. SECURITY THREATS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Relay attack, stolen phone, malware overlay, rooted HCE key extraction, provisioning) Tj T*
+(fraud, SIM swap, social engineering.) Tj T*
+() Tj T*
+(- Device unlock CDCVM, biometric/PIN owner choice.) Tj T*
+(- Velocity/cumulative limits, freeze, token domain controls.) Tj T*
+(- Attestation, secure storage Android Keystore/StrongBox where available.) Tj T*
+(- Incident response, breach notice, funds safeguarding.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 35 of 52) Tj ET
+endstream
+endobj
+72 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 71 0 R >>
+endobj
+73 0 obj
+<< /Length 789 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(34. OFFLINE AND SPEED) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Tap milliseconds, key stock, terminal offline floor limits, transit mode special rules.) Tj T*
+() Tj T*
+(- Scooter/car passenger only testing, never driver distraction.) Tj T*
+(- Any-speed capture signal log separate payment authorization.) Tj T*
+(- Network outage decline honest, cash fallback.) Tj T*
+(- Battery dead tap device dependent, physical card backup option.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 36 of 52) Tj ET
+endstream
+endobj
+74 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 73 0 R >>
+endobj
+75 0 obj
+<< /Length 726 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(35. ACCESSIBILITY AND DIGNITY) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Elderly friendly, big text, plain language, no wall information, back button each page.) Tj T*
+() Tj T*
+(- Balance, freeze, limits, dispute one tap.) Tj T*
+(- No dehumanizing risk labels.) Tj T*
+(- Support human route, French/English.) Tj T*
+(- Child safety sole lockdown, guardian controls lawful.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 37 of 52) Tj ET
+endstream
+endobj
+76 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 75 0 R >>
+endobj
+77 0 obj
+<< /Length 731 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(36. BUILD ORDER A RESEARCH PARTNERS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Step A lawyer, sponsor bank, processor, network, RPAA/FINTRAC opinions written.) Tj T*
+() Tj T*
+(- Questions list, data rights, fees, reserves, exit.) Tj T*
+(- No signatures/payments before professional gate.) Tj T*
+(- Compare three sponsors second road.) Tj T*
+(- Decision receipt owner approval.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 38 of 52) Tj ET
+endstream
+endobj
+78 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 77 0 R >>
+endobj
+79 0 obj
+<< /Length 723 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(37. BUILD ORDER B PILOT CLOSED) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Step B closed-loop or prepaid physical/virtual pilot small group, no own HCE yet.) Tj T*
+() Tj T*
+(- KYC, load cash/e-transfer, spend, refund, dispute proof.) Tj T*
+(- Ledger reconcile, safeguarding audit.) Tj T*
+(- Privacy touchpoint log verified.) Tj T*
+(- Kill criteria fraud, fees, support.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 39 of 52) Tj ET
+endstream
+endobj
+80 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 79 0 R >>
+endobj
+81 0 obj
+<< /Length 698 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(38. BUILD ORDER C GOOGLE WALLET) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Step C push provisioning Google Wallet, Seeker shield, receipt vault.) Tj T*
+() Tj T*
+(- Tap limits, CDCVM, token suspend, device change.) Tj T*
+(- Google data touchpoint disclosed.) Tj T*
+(- Phone proof stores, transit, offline.) Tj T*
+(- Main approval before public.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 40 of 52) Tj ET
+endstream
+endobj
+82 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 81 0 R >>
+endobj
+83 0 obj
+<< /Length 734 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(39. BUILD ORDER D OWN HCE) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Step D own HCE only if scheme/issuer certification path written and economics survive.) Tj T*
+() Tj T*
+(- HostApduService test harness, APDU logs redacted.) Tj T*
+(- OEM matrix Samsung/Pixel/other, NFC antenna variance.) Tj T*
+(- Play Integrity fallback dignity.) Tj T*
+(- Rollback Google Wallet/physical card.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 41 of 52) Tj ET
+endstream
+endobj
+84 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 83 0 R >>
+endobj
+85 0 obj
+<< /Length 735 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(40. TEST MATRIX) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Proof tests authorization, decline, refund, preauth, tip, transit, offline, stolen,) Tj T*
+(freeze, dispute, export/delete.) Tj T*
+() Tj T*
+(- Counts true, false decline, fraud, latency.) Tj T*
+(- Accessibility elderly test.) Tj T*
+(- Tracker blocked/allowed proof.) Tj T*
+(- Satellites/radar regression Seeker untouched.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 42 of 52) Tj ET
+endstream
+endobj
+86 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 85 0 R >>
+endobj
+87 0 obj
+<< /Length 748 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(41. FLAWS GUARDS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Sponsor can terminate, network rules change, issuer freeze lawful orders, platform) Tj T*
+(attestation refuse.) Tj T*
+() Tj T*
+(- Cash reserve, multiple rails, export records.) Tj T*
+(- No absolute privacy claim, no bank claim.) Tj T*
+(- Reserve, insurance, audit.) Tj T*
+(- Founder accountability, succession, shutdown funds return.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 43 of 52) Tj ET
+endstream
+endobj
+88 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 87 0 R >>
+endobj
+89 0 obj
+<< /Length 737 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(42. MONEY DEBT COLLECTIONS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Block collection tracking, no sale debt data, no skip tracing, lawful dispute help.) Tj T*
+() Tj T*
+(- Credit bureau reporting only if product legally requires, disclose.) Tj T*
+(- No credit first version avoids debt trap.) Tj T*
+(- Tax clean receipts, no evasion/structuring.) Tj T*
+(- Professional advice gate.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 44 of 52) Tj ET
+endstream
+endobj
+90 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 89 0 R >>
+endobj
+91 0 obj
+<< /Length 726 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(43. DONATIONS FUNDING) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Donations directed purpose, kindness reason stated, real requests, receipts, no donor) Tj T*
+(tracking sale.) Tj T*
+() Tj T*
+(- Certification/legal costs named request.) Tj T*
+(- No pay-to-privacy, free shield core.) Tj T*
+(- Counts public, donor private.) Tj T*
+(- Grant conditions reviewed CITIZENSLAW01.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 45 of 52) Tj ET
+endstream
+endobj
+92 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 91 0 R >>
+endobj
+93 0 obj
+<< /Length 714 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(44. OPEN DECISIONS) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Owner picks route after research.) Tj T*
+() Tj T*
+(- Prepaid sponsor first or closed-loop pilot?) Tj T*
+(- Google Wallet first or own HCE later?) Tj T*
+(- Interac, Visa, Mastercard priority?) Tj T*
+(- KYC reloadable vs low-limit non-reloadable privacy trade?) Tj T*
+(- Physical backup card yes/no?) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 46 of 52) Tj ET
+endstream
+endobj
+94 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 93 0 R >>
+endobj
+95 0 obj
+<< /Length 816 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(45. SOURCES) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Primary and research sources checked 2026-12-29, live recheck before action.) Tj T*
+() Tj T*
+(- Canada.ca prepaid payment products FCAC.) Tj T*
+(- Bank of Canada RPAA, FINTRAC MSB, PIPEDA OPC.) Tj T*
+(- Android HCE, Google push provisioning, EMVCo tokenisation.) Tj T*
+(- Interac Flash, Visa/Mastercard scheme, PCI DSS.) Tj T*
+(- Sponsor examples DCPayments/Digital Commerce Bank, Peoples Trust market map.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 47 of 52) Tj ET
+endstream
+endobj
+96 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 95 0 R >>
+endobj
+97 0 obj
+<< /Length 747 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(46. CONCLUSION) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Own tap app lawful with issuer/network, privacy reduced tracking not absolute, cash) Tj T*
+(strongest.) Tj T*
+() Tj T*
+(- Research first quadruple check layer by layer.) Tj T*
+(- Owner yes/no, child safety sole lockdown.) Tj T*
+(- Shield people and machines, never weapon.) Tj T*
+(- Do more under relevant and realistic circumstances.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 48 of 52) Tj ET
+endstream
+endobj
+98 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 97 0 R >>
+endobj
+99 0 obj
+<< /Length 663 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(47. APPENDIX CHECK -1) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Quadruple-check appendix: re-verify law, partner, privacy, security, economics before) Tj T*
+(implant.) Tj T*
+() Tj T*
+(- Source date recorded.) Tj T*
+(- Second road count.) Tj T*
+(- Owner approval exact.) Tj T*
+(- Miss reported full strength.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 49 of 52) Tj ET
+endstream
+endobj
+100 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 99 0 R >>
+endobj
+101 0 obj
+<< /Length 662 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(48. APPENDIX CHECK 0) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Quadruple-check appendix: re-verify law, partner, privacy, security, economics before) Tj T*
+(implant.) Tj T*
+() Tj T*
+(- Source date recorded.) Tj T*
+(- Second road count.) Tj T*
+(- Owner approval exact.) Tj T*
+(- Miss reported full strength.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 50 of 52) Tj ET
+endstream
+endobj
+102 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 101 0 R >>
+endobj
+103 0 obj
+<< /Length 662 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(49. APPENDIX CHECK 1) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Quadruple-check appendix: re-verify law, partner, privacy, security, economics before) Tj T*
+(implant.) Tj T*
+() Tj T*
+(- Source date recorded.) Tj T*
+(- Second road count.) Tj T*
+(- Owner approval exact.) Tj T*
+(- Miss reported full strength.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 51 of 52) Tj ET
+endstream
+endobj
+104 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 103 0 R >>
+endobj
+105 0 obj
+<< /Length 662 >>
+stream
+BT /F2 13 Tf 48 760 Td 16 TL
+(50. APPENDIX CHECK 2) Tj T*
+/F1 10 Tf 13 TL
+() Tj T*
+(Quadruple-check appendix: re-verify law, partner, privacy, security, economics before) Tj T*
+(implant.) Tj T*
+() Tj T*
+(- Source date recorded.) Tj T*
+(- Second road count.) Tj T*
+(- Owner approval exact.) Tj T*
+(- Miss reported full strength.) Tj T*
+() Tj T*
+(PROOF REQUIRED) Tj T*
+(Primary source, second road, evidence grade, owner approval exact, partner written) Tj T*
+(terms, privacy touchpoints named, misses at full strength. Absolute privacy not promised) Tj T*
+(on card rails.) Tj T*
+ET
+BT /F1 8 Tf 48 36 Td (MBI Own Tap App Canada Research Plan - page 52 of 52) Tj ET
+endstream
+endobj
+106 0 obj
+<< /Type /Page /Parent 107 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 105 0 R >>
+endobj
+107 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R 58 0 R 60 0 R 62 0 R 64 0 R 66 0 R 68 0 R 70 0 R 72 0 R 74 0 R 76 0 R 78 0 R 80 0 R 82 0 R 84 0 R 86 0 R 88 0 R 90 0 R 92 0 R 94 0 R 96 0 R 98 0 R 100 0 R 102 0 R 104 0 R 106 0 R] /Count 52 >>
+endobj
+108 0 obj
+<< /Type /Catalog /Pages 107 0 R >>
+endobj
+xref
+0 109
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000644 00000 n 
+0000000778 00000 n 
+0000002394 00000 n 
+0000002528 00000 n 
+0000003529 00000 n 
+0000003663 00000 n 
+0000004555 00000 n 
+0000004690 00000 n 
+0000005552 00000 n 
+0000005688 00000 n 
+0000006546 00000 n 
+0000006682 00000 n 
+0000007576 00000 n 
+0000007712 00000 n 
+0000008628 00000 n 
+0000008764 00000 n 
+0000009621 00000 n 
+0000009757 00000 n 
+0000010662 00000 n 
+0000010798 00000 n 
+0000011705 00000 n 
+0000011841 00000 n 
+0000012699 00000 n 
+0000012835 00000 n 
+0000013728 00000 n 
+0000013864 00000 n 
+0000014723 00000 n 
+0000014859 00000 n 
+0000015658 00000 n 
+0000015794 00000 n 
+0000016612 00000 n 
+0000016748 00000 n 
+0000017781 00000 n 
+0000017917 00000 n 
+0000018823 00000 n 
+0000018959 00000 n 
+0000019782 00000 n 
+0000019918 00000 n 
+0000020787 00000 n 
+0000020923 00000 n 
+0000021766 00000 n 
+0000021902 00000 n 
+0000022821 00000 n 
+0000022957 00000 n 
+0000023785 00000 n 
+0000023921 00000 n 
+0000024801 00000 n 
+0000024937 00000 n 
+0000025691 00000 n 
+0000025827 00000 n 
+0000026654 00000 n 
+0000026790 00000 n 
+0000027627 00000 n 
+0000027763 00000 n 
+0000028600 00000 n 
+0000028736 00000 n 
+0000029567 00000 n 
+0000029703 00000 n 
+0000030566 00000 n 
+0000030702 00000 n 
+0000031606 00000 n 
+0000031742 00000 n 
+0000032572 00000 n 
+0000032708 00000 n 
+0000033531 00000 n 
+0000033667 00000 n 
+0000034436 00000 n 
+0000034572 00000 n 
+0000035455 00000 n 
+0000035591 00000 n 
+0000036432 00000 n 
+0000036568 00000 n 
+0000037346 00000 n 
+0000037482 00000 n 
+0000038265 00000 n 
+0000038401 00000 n 
+0000039176 00000 n 
+0000039312 00000 n 
+0000040062 00000 n 
+0000040198 00000 n 
+0000040984 00000 n 
+0000041120 00000 n 
+0000041907 00000 n 
+0000042043 00000 n 
+0000042843 00000 n 
+0000042979 00000 n 
+0000043768 00000 n 
+0000043904 00000 n 
+0000044682 00000 n 
+0000044818 00000 n 
+0000045584 00000 n 
+0000045720 00000 n 
+0000046588 00000 n 
+0000046724 00000 n 
+0000047523 00000 n 
+0000047659 00000 n 
+0000048374 00000 n 
+0000048511 00000 n 
+0000049226 00000 n 
+0000049364 00000 n 
+0000050079 00000 n 
+0000050217 00000 n 
+0000050932 00000 n 
+0000051070 00000 n 
+0000051489 00000 n 
+trailer << /Size 109 /Root 108 0 R >>
+startxref
+51542
+%%EOF

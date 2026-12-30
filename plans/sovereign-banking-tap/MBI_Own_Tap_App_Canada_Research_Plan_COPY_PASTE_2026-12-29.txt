@@ -1,0 +1,590 @@
+OWN TAP APP CANADA ANDROID HCE ISSUER NETWORK LICENSING PRIVACY ABSOLUTE LIMITS
+Medusa Bureau of Investigations CITIZENSLAW01 Web S.I Tech
+Date: 2026-12-29
+Research plan only, no build, no account, no signature, no payment.
+
+1. ANSWER FIRST
+
+Own tap app works in Canada with real money through licensed issuer and payment network.
+Absolute privacy does not exist on card rails. Issuer, network, acquirer and merchant each see
+part of payment. Cash remains strongest privacy.
+
+- FACT tap is built-in device feature, not workaround.
+- FACT Android HCE exists, payment AIDs require scheme licensing.
+- INFERENCE prepaid sponsor-bank route fastest lawful road.
+- SPECULATION secret zero-record tap, no evidence, do not promise.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+2. RESEARCH METHOD
+
+Research first, plan, approval, build, observe, fix, quadruple check, layer by layer. No build
+in this document.
+
+- Primary sources first, vendor claims graded.
+- Second road recompute costs, limits, privacy touchpoints.
+- Pattern matching allowed, pattern not proof.
+- Lawyer and payments professional hard gate before signatures, payments, registration, first
+  sale.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+3. CITIZENSLAW01 FRAME
+
+Bought it, own it, full control, tracking seen, their software owner choices, shield never
+weapon.
+
+- MBI owns program, citizen owns device and money choices.
+- Settings on/off yes/no owner decides, no punishment.
+- Child safety sole lockdown, harm-only tracking, misread deletion proof.
+- Donations directed purpose, real requests, receipts.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+4. WHAT TAP ACTUALLY IS
+
+Phone emulates contactless EMV card over NFC ISO 14443, terminal drives APDU dialogue,
+cryptogram proves credential.
+
+- SELECT PPSE, SELECT AID, GET PROCESSING OPTIONS, READ RECORD, GENERATE AC.
+- Token DPAN replaces real PAN at merchant.
+- One-time cryptogram each transaction.
+- Terminal, acquirer, network, issuer authorization chain.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+5. ANDROID HCE
+
+HostApduService receives APDUs, AID routing, payment category special rules, default wallet role
+or foreground preferred.
+
+- Android 4.4 plus HCE, no secure element required technically.
+- Payment AIDs require scheme licensing, cannot invent Visa/Mastercard/Interac AID.
+- Screen state and Secure NFC rules affect emulation.
+- Rooted or exploited OS risk higher than secure element.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+6. SECURE ELEMENT COMPARISON
+
+Secure element tamper-resistant hardware stores keys, HCE software memory plus limited-use keys
+replenished from server.
+
+- Apple Pay eSE model, Google Pay HCE token model historically.
+- HCE offline limited by key stock, online authorization typical.
+- SE deployment controlled platform/OEM/carrier, HCE deployment app controlled.
+- Network acceptance HCE with EMV tokenisation framework.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+7. TOKENISATION
+
+EMVCo payment tokenisation: token requestor, token service provider, issuer approval
+green/yellow/red path.
+
+- DPAN device token, domain controls device/merchant/channel.
+- Limited-use keys, replenishment, lifecycle suspend/delete.
+- Issuer decides provisioning risk, step-up authentication.
+- Token still payment instrument, PCI scope remains.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+8. ISSUER IS LEGAL CENTRE
+
+Issuer licensed financial institution opens account/wallet, legally responsible transactions,
+holds or safeguards funds, settles network.
+
+- Canada banks federal, credit unions federal/provincial, trust companies rules.
+- Fintech prepaid typically partnership bank plus third parties.
+- Program manager app brand does not make MBI a bank.
+- BIN sponsor lends licence and BIN range.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+9. SPONSOR BANK ROUTE
+
+Fastest road: Canadian sponsor issuer, issuer processor, program manager MBI app, network
+approval.
+
+- Examples research only: Digital Commerce Bank, Peoples Trust mentioned sponsor market.
+- Verify current appetite, fees, reserves, termination, data rights.
+- Contract must ban data sale, training, marketing reuse.
+- Exit plan portability, funds return, token deletion proof.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+10. BECOMING ISSUER DIRECT
+
+Direct Visa/Mastercard/Interac membership requires licensed FI, capital, supervision, scheme
+principal membership.
+
+- Bank licence heavy capital, governance, OSFI supervision.
+- Credit union route membership and provincial/federal rules.
+- Trust company prepaid regulations.
+- Timeline years, not small fix. Professional advice gate.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+11. INTERAC ROUTE
+
+Interac Debit/Flash domestic network, issuer members, contactless limits issuer-set typically
+100 to 250 CAD physical, cumulative reset PIN/biometric.
+
+- Mobile wallet CDCVM device authentication can exceed physical cap issuer dependent.
+- Interac acceptance Canada strong, cross-border limited.
+- Membership through FI, not app alone.
+- Zero liability policy terms read exact.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+12. VISA MASTERCARD ROUTE
+
+Prepaid/debit/credit acceptance worldwide, interchange economics, scheme rules, BIN sponsorship.
+
+- Prepaid reloadable KYC, fees disclosure Bank Act/prepaid regulations.
+- Debit co-badge considerations Canada.
+- Credit requires lending, underwriting, collections law, avoid first.
+- Network program/design approval, agent registration.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+13. CLOSED LOOP ALTERNATIVE
+
+Own terminals/merchants only gift/closed-loop stored value can avoid card networks, acceptance
+tiny.
+
+- Store-branded prepaid provincial gift card rules.
+- No any-store tap promise.
+- Useful community pilot, dignity, cash load.
+- Still consumer, AML, safeguarding analysis.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+14. CASH AND E-TRANSFER RAILS
+
+Cash absolute privacy strongest. Interac e-Transfer account-to-account records at banks, no tap
+terminal acceptance.
+
+- Cash load prepaid creates load record.
+- EFT/e-Transfer funding trace issuer side.
+- Offline cash reserve separate spending balance.
+- No invented money, real money only.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+15. RPAA BANK OF CANADA
+
+Retail Payment Activities Act PSP registration, supervision operational risk, incident,
+safeguarding end-user funds since Sep 8 2025.
+
+- Six payment functions incl account, holding funds, initiating, authorizing/transmitting,
+  clearing/settlement, tokenized instrument/private key later addition.
+- Registration before operating new PSP, fee 2500 CAD indexed, PSP Connect.
+- National security review possible 180 days extend.
+- Banks/credit unions excluded, program manager analysis required.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+16. FINTRAC AML
+
+MSB registration if remitting/transmitting, FX, money orders, virtual currency etc. Stored
+value/prepaid analysis.
+
+- Compliance officer, policies, risk assessment, training, effectiveness review.
+- KYC identity verification methods, records five years class.
+- STR no threshold, large cash/EFT 10000 reporting classes.
+- Dec 2026 temporary new MSB pause reported, verify live before relying.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+17. KYC IDENTITY TENSION
+
+Reloadable prepaid/banking identity verification conflicts anonymous absolute privacy.
+
+- Name, address, DOB, ID/credit file/dual process methods.
+- Sanctions, PEP, fraud screening.
+- Data minimization, local copies, retention schedule.
+- Identification protection: collect only legally required, never sell.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+18. CONSUMER PROTECTION
+
+Prepaid fees disclosure, maintenance fee limits first 12 months exceptions, liability
+unauthorized, dispute process.
+
+- FCAC prepaid research, Bank Act, Trust and Loan Companies Act.
+- Ontario consumer protection, French language Quebec if offered.
+- Accessibility, elderly friendly, plain English/French.
+- No dark patterns, no subscription trap.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+19. PCI DSS
+
+Anyone store/process/transmit card data or affect CDE security in scope. Tokenisation reduces,
+never automatically out.
+
+- Issuer processor/TSP HSM, segmentation, logging 12 months class.
+- QSA ROC level thresholds scheme dependent.
+- App must never log PAN, CVV, PIN, cryptogram keys.
+- Pen test, vulnerability scans, incident plan.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+20. SCHEME CERTIFICATION
+
+Network token service approval, EMV contactless kernel, wallet provisioning certification,
+terminal interoperability.
+
+- Visa Token Service, Mastercard MDES, Interac token rules.
+- Google TapAndPay SDK private access, allowlist package/fingerprint, UPP flow.
+- Apple entitlement if iOS later, EEA HCE exception not Canada general.
+- Certification weeks to months, test cards, production approval.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+21. GOOGLE WALLET PUSH ROUTE
+
+Easiest tap: issue prepaid card, push provision into Google Wallet, Google HCE/token handles
+tap.
+
+- Owner uses Google account/wallet touchpoint, privacy trade.
+- Issuer app button, ephemeral keys, TSP payload.
+- Manual provisioning fallback.
+- Seeker shield around, NFC moment setting, receipt local.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+22. OWN HCE WALLET ROUTE
+
+Hardest control: MBI app default payment role, own HostApduService, issuer/TSP keys, scheme
+certification.
+
+- No Google Wallet account needed possibly, Android attestation still.
+- Play Integrity, device risk, rooted device policy.
+- Key replenishment server availability, offline key stock.
+- Support burden terminal failures, OS updates, OEM NFC variance.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+23. SAMSUNG AND OEM WALLETS
+
+Samsung Wallet Knox/eSE/HCE, OEM partnerships, certification, Canada availability verify.
+
+- Extra route, not first.
+- Device fragmentation test matrix.
+- Owner choice wallet, no forced platform.
+- Data terms each wallet graded.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+24. ARCHITECTURE LAYERS
+
+App, ledger, issuer processor, TSP, HSM, fraud, KYC, support, dispute, safeguarding accounts.
+
+- Local encrypted receipts, owner keys, export/delete.
+- Server minimal metadata, regional hosting analysis.
+- Separation bills/spending/savings/cash reserve.
+- Master pause, freeze card, token suspend instant.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+25. AUTHORIZATION FLOW
+
+Tap, terminal amount, token/cryptogram, acquirer, network, issuer processor, program decision
+approve/decline partial.
+
+- Balance, limits, merchant category, velocity, fraud signals.
+- Stand-in authorization if processor down rules.
+- Decline reasons plain, no shame.
+- Receipt amount merchant time token last4 only.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+26. CLEARING SETTLEMENT
+
+Authorization not final money movement, clearing files, settlement net, interchange, fees,
+chargebacks/disputes.
+
+- Issuer holds funds, network settles business days.
+- Preauth holds hotels/fuel, tip adjustment, refunds delay.
+- Ledger reconciliation daily, exception queue.
+- Reserve requirements sponsor contract.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+27. ECONOMICS
+
+Interchange prepaid/debit, program fees, processor per auth, KYC, support, fraud losses,
+certification.
+
+- Interac flat merchant fee class, Visa/MC percentage interchange.
+- Free program donations directed, no data sale.
+- Fee transparency owner, no maintenance surprise.
+- Unit economics second road, break-even users.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+28. PRIVACY TOUCHPOINT MAP
+
+Merchant basket/amount/token, acquirer merchant/time, network routing, issuer identity/balance,
+wallet platform provisioning/device.
+
+- Absolute privacy impossible any-store card tap.
+- Reduce extra: no analytics SDK, no ads ID, no location.
+- Token per device, rotate where scheme allows.
+- Cash for private buys, small spending balance.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+29. PIPEDA AND PROVINCIAL PRIVACY
+
+Accountability, consent, purpose limitation, safeguards, access/correction, breach reporting.
+Quebec Law 25, Alberta/BC PIPA.
+
+- Processor contracts comparable protection, no resale/cross-client modelling.
+- Retention legal AML/tax/network overrides deletion, explain exact.
+- Privacy impact assessment, data map, owner export.
+- No training on owner, no AI review hidden.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+30. AI AND REVIEW HONESTY
+
+Cloud support/AI chats readable, training toggle not human-review opt-out, classifiers process.
+
+- Local help first, redacted task cloud only consent.
+- Fraud models explainable reasons, appeal human.
+- No secret score, misread deletion proof.
+- AI shield poisoned data, fake receipts, hidden instructions.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+31. TRACKER SHIELD BANKING
+
+Block analytics, broker, debt collection, skip tracing, marketing SDK; allow exact
+issuer/payment domains.
+
+- Fraud/security context review before extreme.
+- Breakage test login, tap provisioning, alerts, recovery.
+- Unprotected window loud log exact time.
+- Suspicion band separate evidence grade.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+32. SHOPPING DIGNITY INTEGRATION
+
+Seeker scam scan, quality match, true delivered cost, price match proof before payment.
+
+- No auto-buy, owner approval exact total.
+- Seller/site/product scam grades.
+- Coupon/affiliate launderer chain shown.
+- Rated function recomputable inputs.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+33. SECURITY THREATS
+
+Relay attack, stolen phone, malware overlay, rooted HCE key extraction, provisioning fraud, SIM
+swap, social engineering.
+
+- Device unlock CDCVM, biometric/PIN owner choice.
+- Velocity/cumulative limits, freeze, token domain controls.
+- Attestation, secure storage Android Keystore/StrongBox where available.
+- Incident response, breach notice, funds safeguarding.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+34. OFFLINE AND SPEED
+
+Tap milliseconds, key stock, terminal offline floor limits, transit mode special rules.
+
+- Scooter/car passenger only testing, never driver distraction.
+- Any-speed capture signal log separate payment authorization.
+- Network outage decline honest, cash fallback.
+- Battery dead tap device dependent, physical card backup option.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+35. ACCESSIBILITY AND DIGNITY
+
+Elderly friendly, big text, plain language, no wall information, back button each page.
+
+- Balance, freeze, limits, dispute one tap.
+- No dehumanizing risk labels.
+- Support human route, French/English.
+- Child safety sole lockdown, guardian controls lawful.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+36. BUILD ORDER A RESEARCH PARTNERS
+
+Step A lawyer, sponsor bank, processor, network, RPAA/FINTRAC opinions written.
+
+- Questions list, data rights, fees, reserves, exit.
+- No signatures/payments before professional gate.
+- Compare three sponsors second road.
+- Decision receipt owner approval.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+37. BUILD ORDER B PILOT CLOSED
+
+Step B closed-loop or prepaid physical/virtual pilot small group, no own HCE yet.
+
+- KYC, load cash/e-transfer, spend, refund, dispute proof.
+- Ledger reconcile, safeguarding audit.
+- Privacy touchpoint log verified.
+- Kill criteria fraud, fees, support.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+38. BUILD ORDER C GOOGLE WALLET
+
+Step C push provisioning Google Wallet, Seeker shield, receipt vault.
+
+- Tap limits, CDCVM, token suspend, device change.
+- Google data touchpoint disclosed.
+- Phone proof stores, transit, offline.
+- Main approval before public.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+39. BUILD ORDER D OWN HCE
+
+Step D own HCE only if scheme/issuer certification path written and economics survive.
+
+- HostApduService test harness, APDU logs redacted.
+- OEM matrix Samsung/Pixel/other, NFC antenna variance.
+- Play Integrity fallback dignity.
+- Rollback Google Wallet/physical card.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+40. TEST MATRIX
+
+Proof tests authorization, decline, refund, preauth, tip, transit, offline, stolen, freeze,
+dispute, export/delete.
+
+- Counts true, false decline, fraud, latency.
+- Accessibility elderly test.
+- Tracker blocked/allowed proof.
+- Satellites/radar regression Seeker untouched.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+41. FLAWS GUARDS
+
+Sponsor can terminate, network rules change, issuer freeze lawful orders, platform attestation
+refuse.
+
+- Cash reserve, multiple rails, export records.
+- No absolute privacy claim, no bank claim.
+- Reserve, insurance, audit.
+- Founder accountability, succession, shutdown funds return.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+42. MONEY DEBT COLLECTIONS
+
+Block collection tracking, no sale debt data, no skip tracing, lawful dispute help.
+
+- Credit bureau reporting only if product legally requires, disclose.
+- No credit first version avoids debt trap.
+- Tax clean receipts, no evasion/structuring.
+- Professional advice gate.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+43. DONATIONS FUNDING
+
+Donations directed purpose, kindness reason stated, real requests, receipts, no donor tracking
+sale.
+
+- Certification/legal costs named request.
+- No pay-to-privacy, free shield core.
+- Counts public, donor private.
+- Grant conditions reviewed CITIZENSLAW01.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+44. OPEN DECISIONS
+
+Owner picks route after research.
+
+- Prepaid sponsor first or closed-loop pilot?
+- Google Wallet first or own HCE later?
+- Interac, Visa, Mastercard priority?
+- KYC reloadable vs low-limit non-reloadable privacy trade?
+- Physical backup card yes/no?
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+45. SOURCES
+
+Primary and research sources checked 2026-12-29, live recheck before action.
+
+- Canada.ca prepaid payment products FCAC.
+- Bank of Canada RPAA, FINTRAC MSB, PIPEDA OPC.
+- Android HCE, Google push provisioning, EMVCo tokenisation.
+- Interac Flash, Visa/Mastercard scheme, PCI DSS.
+- Sponsor examples DCPayments/Digital Commerce Bank, Peoples Trust market map.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+46. CONCLUSION
+
+Own tap app lawful with issuer/network, privacy reduced tracking not absolute, cash strongest.
+
+- Research first quadruple check layer by layer.
+- Owner yes/no, child safety sole lockdown.
+- Shield people and machines, never weapon.
+- Do more under relevant and realistic circumstances.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+47. APPENDIX CHECK -1
+
+Quadruple-check appendix: re-verify law, partner, privacy, security, economics before implant.
+
+- Source date recorded.
+- Second road count.
+- Owner approval exact.
+- Miss reported full strength.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+48. APPENDIX CHECK 0
+
+Quadruple-check appendix: re-verify law, partner, privacy, security, economics before implant.
+
+- Source date recorded.
+- Second road count.
+- Owner approval exact.
+- Miss reported full strength.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+49. APPENDIX CHECK 1
+
+Quadruple-check appendix: re-verify law, partner, privacy, security, economics before implant.
+
+- Source date recorded.
+- Second road count.
+- Owner approval exact.
+- Miss reported full strength.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
+50. APPENDIX CHECK 2
+
+Quadruple-check appendix: re-verify law, partner, privacy, security, economics before implant.
+
+- Source date recorded.
+- Second road count.
+- Owner approval exact.
+- Miss reported full strength.
+
+Proof required: primary source, second road, owner approval, phone/partner proof, misses full strength.
+
