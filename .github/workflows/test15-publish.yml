@@ -24,40 +24,39 @@ jobs:
           echo "Test15 SHA-256: $SHA"
           export SHA
           python3 - <<'PY'
-          import os, pathlib
+          import os, pathlib, re
           p = pathlib.Path('index.html')
           s = p.read_text()
           assert 'MBI-Signal-Seeker-test15.apk' not in s, 'Test15 button already present'
-          old = 'Signal Seeker Test13 is the newest available build below. Test13 and earlier remain available unchanged.'
-          new = 'Signal Seeker Test15 is the newest available build below. Test14 and earlier remain available unchanged.'
-          assert s.count(old) == 1, 'newest-build heading not found exactly once'
-          s = s.replace(old, new)
-          marker = '<p><a class="button secondary" href="downloads/MBI-Signal-Seeker-test14.apk" download>'
-          assert s.count(marker) == 1, 'Test14 button marker not found exactly once'
+          href = 'downloads/MBI-Signal-Seeker-test14.apk'
+          assert s.count(href) == 1, 'Test14 href count is not 1: %s' % s.count(href)
+          i = s.index(href)
+          print('Context before Test14 href:', repr(s[max(0,i-400):i]))
+          a = s.rfind('<a ', 0, i)
+          assert a != -1 and i - a < 300, 'Test14 anchor start not found near href'
+          d = s.rfind('<div', 0, a)
+          start = d if d != -1 and a - d < 300 else a
+          print('Inserting Test15 before:', repr(s[start:start+200]))
           sha = os.environ['SHA']
-          button = '<p><a class="button" href="downloads/MBI-Signal-Seeker-test15.apk" download>Download MBI Signal Seeker Test15 APK</a></p>\n<p class="muted">Test15 file size: 5,975,107 bytes. SHA-256: ' + sha + '</p>\n'
-          s = s.replace(marker, button + marker)
+          block = '<div class="card"><a class="button" href="downloads/MBI-Signal-Seeker-test15.apk" download>Download MBI Signal Seeker Test15 (button logs)</a><p>Live test build with button logs. File size: 5,975,107 bytes. SHA-256: ' + sha + '</p></div>\n'
+          s = s[:start] + block + s[start:]
           assert s.index('MBI-Signal-Seeker-test15.apk') < s.index('MBI-Signal-Seeker-test14.apk'), 'Test15 is not above Test14'
+          assert s.count('MBI-Signal-Seeker-test14.apk') == 1
+          assert s.count('MBI-Signal-Seeker-test13.apk') == 1
           p.write_text(s)
-          q = pathlib.Path('signal-tracker/index.html')
-          t = q.read_text()
-          assert 'MBI-Signal-Seeker-test15.apk' not in t, 'tracker already points to Test15'
-          assert 'MBI-Signal-Seeker-test14.apk' in t, 'tracker Test14 link not found'
-          t = t.replace('MBI-Signal-Seeker-test14.apk', 'MBI-Signal-Seeker-test15.apk')
-          assert 'MBI-Signal-Seeker-test14.apk' not in t
-          q.write_text(t)
-          print('Inserted Test15 button above Test14 and updated signal tracker')
+          print('Inserted Test15 button above Test14')
           PY
           find downloads -maxdepth 1 -type f -name '*.apk' ! -name '*test15*' -print0 | sort -z | xargs -0 sha256sum > /tmp/earlier-after.txt
           diff -u /tmp/earlier-before.txt /tmp/earlier-after.txt
           echo 'Earlier APK digests unchanged'
-          grep -n 'Test15\|test15' index.html signal-tracker/index.html
+          grep -o 'Download MBI Signal Seeker Test1[0-9] (button logs)' index.html || true
+          grep -n 'test15' index.html
           ls -l downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
           sha256sum downloads/MBI-Signal-Seeker-test15-aligned-debugSigned.apk downloads/MBI-Signal-Seeker-test15.apk
           rm .github/workflows/test15-publish.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html signal-tracker/index.html downloads/MBI-Signal-Seeker-test15.apk .github/workflows/test15-publish.yml
+          git add index.html downloads/MBI-Signal-Seeker-test15.apk .github/workflows/test15-publish.yml
           git status --short
           git commit -m 'Publish Test15 download button'
           git push
