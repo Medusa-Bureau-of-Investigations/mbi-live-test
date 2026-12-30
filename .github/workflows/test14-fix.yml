@@ -25,12 +25,11 @@ jobs:
           assert len(block) == 1, block
           lines = [l for l in lines if 'MBI-Signal-Seeker-test14.apk' not in l]
           b = block[0].replace('Installs side-by-side;', f'Size: 5,975,107 bytes. SHA-256: {sha}. Installs side-by-side;')
-          pos = next(i for i, l in enumerate(lines) if 'Test13 Signal Seeker' in l and 'newest' in l)
-          lines[pos] = lines[pos].replace('Test13 Signal Seeker', 'Test14 Signal Seeker')
-          for i in range(pos, min(pos + 4, len(lines))):
-              if 'Test13 is the newest' in lines[i]:
-                  lines[i] = lines[i].replace('Test13 is the newest', 'Test14 is the newest').replace('Test12 and earlier', 'Test13 and earlier')
-          lines.insert(pos + 2, b)
+          pos = next(i for i, l in enumerate(lines) if 'MBI-Signal-Seeker-test13.apk' in l)
+          for i in range(max(0, pos - 6), pos):
+              if 'Test13' in lines[i] and ('newest' in lines[i] or 'Signal Seeker' in lines[i]):
+                  lines[i] = lines[i].replace('Test13 is the newest', 'Test14 is the newest').replace('Test12 and earlier', 'Test13 and earlier').replace('Test13 Signal Seeker', 'Test14 Signal Seeker')
+          lines.insert(pos, b)
           index.write_text(''.join(lines))
           after = {p.name: digest(p) for p in (root / 'downloads').glob('*.apk') if 'test14' not in p.name}
           assert after == earlier
