@@ -1,0 +1,44 @@
+name: test14-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/test14-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move Test14 button above Test13
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+          root = pathlib.Path('.')
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          earlier = {p.name: digest(p) for p in (root / 'downloads').glob('*.apk') if 'test14' not in p.name}
+          sha = digest(root / 'downloads/MBI-Signal-Seeker-test14.apk')
+          index = root / 'index.html'
+          lines = index.read_text().splitlines(True)
+          block = [l for l in lines if 'MBI-Signal-Seeker-test14.apk' in l]
+          assert len(block) == 1, block
+          lines = [l for l in lines if 'MBI-Signal-Seeker-test14.apk' not in l]
+          b = block[0].replace('Installs side-by-side;', f'Size: 5,975,107 bytes. SHA-256: {sha}. Installs side-by-side;')
+          pos = next(i for i, l in enumerate(lines) if 'Test13 Signal Seeker' in l and 'newest' in l)
+          lines[pos] = lines[pos].replace('Test13 Signal Seeker', 'Test14 Signal Seeker')
+          for i in range(pos, min(pos + 4, len(lines))):
+              if 'Test13 is the newest' in lines[i]:
+                  lines[i] = lines[i].replace('Test13 is the newest', 'Test14 is the newest').replace('Test12 and earlier', 'Test13 and earlier')
+          lines.insert(pos + 2, b)
+          index.write_text(''.join(lines))
+          after = {p.name: digest(p) for p in (root / 'downloads').glob('*.apk') if 'test14' not in p.name}
+          assert after == earlier
+          pathlib.Path('.github/workflows/test14-fix.yml').unlink()
+          print('Test14 button moved above Test13', sha)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Fix Test14 button order on live test site'
+          git push
