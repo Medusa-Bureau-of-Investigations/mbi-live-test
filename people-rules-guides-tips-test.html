@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>MBI People Rules Guides Tips Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#050f16;color:#e8f4f2;font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background-image:repeating-linear-gradient(0deg,rgba(148,197,210,.018) 0 1px,transparent 1px 4px),radial-gradient(900px 500px at 50% -80px,rgba(16,52,72,.22),transparent 65%),linear-gradient(180deg,#081620,#050f16 40%,#030a0f);
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh}
+button{font:inherit;cursor:pointer;min-height:36px}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* VIDEO GUIDE bar */
+.video{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:linear-gradient(180deg,#0d1830,#0a1426);border:1px solid #1c2a44;border-radius:6px;padding:14px 16px;color:#dbeafe;margin-bottom:22px}
+.video .clap{flex:0 0 auto;width:52px;height:52px;border:1px solid #8a7a3a;border-radius:12px;display:grid;place-items:center;font-size:26px;background:#0b1f1a}
+.video h2{margin:0;color:#e7c476;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.18em;font-size:19px}
+.video p{margin:3px 0 0;color:#c7d8e6;font-size:17px;line-height:1.35}
+.video .car{margin-left:auto;color:#e7c476;font-size:14px}
+/* Outer folder container */
+.outer{position:relative;border:1.5px solid rgba(45,160,150,.5);border-radius:22px;padding:26px 16px 18px;background:linear-gradient(180deg,rgba(6,24,26,.88),rgba(3,15,17,.94));box-shadow:0 0 18px rgba(20,120,130,.14),inset 0 0 40px rgba(8,60,66,.10)}
+.tab{position:absolute;top:-14px;left:18px;background:#050f16;border:1.5px solid rgba(45,160,150,.5);border-bottom:none;border-radius:12px 18px 0 0;padding:5px 22px 7px;color:#7dd3fc;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;letter-spacing:.22em;font-size:16px}
+.folder{border:1.5px solid rgba(94,200,220,.75);border-radius:16px;padding:18px 18px 14px;background:linear-gradient(180deg,rgba(10,34,33,.82),rgba(6,22,23,.9));box-shadow:inset 0 0 26px rgba(20,90,96,.10)}
+.folder h1{margin:0 0 10px 64px;color:#67e8f9;font-family:"Barlow Semi Condensed",sans-serif;font-size:clamp(24px,5.4vw,34px);letter-spacing:.24em;font-weight:700;text-shadow:0 0 14px rgba(103,232,249,.45)}
+.headrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.roman{flex:0 0 auto;width:44px;height:40px;border:1.5px solid #67e8f9;border-radius:8px;display:grid;place-items:center;color:#a5f3fc;font-family:Georgia,serif;font-size:22px;background:rgba(8,47,73,.5)}
+.important{background:linear-gradient(90deg,#4ade80,#5eead4 55%,#c4b5fd);color:#052e22;font-weight:800;font-size:clamp(16px,4vw,21px);border-radius:999px;padding:8px 20px;box-shadow:0 0 18px rgba(74,222,128,.45)}
+.stamp{margin-left:auto;transform:rotate(-4deg);border:2px solid rgba(74,222,128,.75);color:#86efac;border-radius:6px;padding:5px 14px;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;letter-spacing:.2em;font-size:clamp(13px,3.4vw,19px);background:rgba(5,46,34,.35)}
+.caret{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(103,232,249,.7);background:transparent;color:#a5f3fc;font-size:15px}
+.caret span{display:inline-block;transition:transform .25s}
+.caret[aria-expanded="false"] span{transform:rotate(180deg)}
+.files{display:inline-block;margin:10px 0 0 56px;border:1.5px solid rgba(125,211,252,.55);color:#bae6fd;border-radius:999px;padding:3px 16px;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;letter-spacing:.18em;font-size:15px}
+.blurb{color:#d7e6e2;font-size:clamp(17px,4.2vw,21px);line-height:1.45;margin:16px 2px 10px}
+.blurb.repeat{margin:18px 4px 16px}
+.meander{display:block;width:100%;height:20px;margin-top:8px;opacity:.9}
+/* Tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;text-align:left;border:none;color:#fff;min-height:158px;padding:30px 20px 18px 22px;
+ background:linear-gradient(155deg,#122136 0%,#0d1c2e 55%,#0a1626 100%);
+ clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);
+ transition:filter .15s}
+.tile:hover,.tile:focus-visible{filter:brightness(1.35);outline:none}
+.tile::before{content:"";position:absolute;top:0;left:12%;right:12%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,transparent)}
+.tile::after{content:"";position:absolute;right:16px;bottom:14px;width:20px;height:20px;border-right:2px solid rgba(103,232,249,.65);border-bottom:2px solid rgba(103,232,249,.65)}
+.tile .dia{position:absolute;top:14px;left:50%;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;border:1.5px solid rgba(165,243,252,.75)}
+.tile .num{position:absolute;top:12px;right:22px;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:rgba(165,243,252,.55)}
+.tile .row{display:flex;gap:14px;align-items:flex-start}
+.tile .ico{font-size:34px;line-height:1.15;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(34,211,238,.35))}
+.tile h3{margin:0;font-size:clamp(20px,5vw,27px);line-height:1.18;font-weight:800}
+.tile p{margin:7px 0 0;color:#74b3a2;font-size:clamp(15px,3.8vw,19px);line-height:1.3}
+.tile p.law{white-space:nowrap}
+.tile br.mbr{display:none}
+.collapseRow{display:flex;justify-content:flex-end;margin-top:16px}
+.collapsePill{width:104px;height:46px;border-radius:999px;border:1.5px solid rgba(231,196,118,.6);background:rgba(20,26,18,.6);color:#e7c476;font-size:15px}
+/* Disclaimer */
+.disclaimer{position:fixed;left:0;right:0;bottom:0;z-index:60;border-top:1px solid rgba(201,164,92,.45);background:linear-gradient(180deg,rgba(16,24,22,.97),rgba(8,13,13,.98));box-shadow:0 -8px 28px rgba(0,0,0,.55);padding:12px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:16px;align-items:center}
+.disclaimer .bang{color:#e7c476;font-weight:800;font-size:20px}
+.disclaimer h2{margin:0 0 5px;color:#e7c476;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.2em;font-size:18px}
+.disclaimer p{margin:0;color:#e2e8f0;font-size:16.5px;line-height:1.4;max-width:720px}
+.exit{margin-left:auto;flex:0 0 auto;background:#2a0f14;border:1.5px solid rgba(253,164,175,.75);color:#fff;border-radius:999px;padding:8px 22px;font-weight:800;line-height:1.15}
+.exit small{display:block;font-weight:500;font-size:12.5px;color:#fecdd3}
+/* Detail / splits view */
+[hidden]{display:none!important}
+.topbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.back{background:linear-gradient(90deg,#34d399,#22d3ee);color:#03252b;border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:17px;box-shadow:0 0 16px rgba(45,212,191,.4)}
+.navpill{background:linear-gradient(90deg,#34d399,#22d3ee);color:#03252b;border:none;border-radius:999px;padding:10px 20px;font-weight:800;font-size:16px}
+.detailTitle{color:#67e8f9;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.18em;font-size:clamp(26px,6vw,38px);margin:6px 0 4px;text-shadow:0 0 14px rgba(103,232,249,.4)}
+.detailSub{color:#c7d8e6;font-size:18px;margin:0 0 16px;line-height:1.45}
+.onpage{width:100%;text-align:left;background:#0a1a1c;border:1px solid #1d2f2c;border-radius:12px;color:#e7c476;font-weight:700;font-size:18px;padding:13px 18px;margin-bottom:18px}
+.onpageNav{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 18px}
+.card{background:linear-gradient(180deg,#0b181c,#071114);border:1px solid #1d2f33;border-left:5px solid #e7c476;border-radius:14px;padding:20px 20px 18px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cardHead{width:100%;display:flex;align-items:flex-start;gap:12px;background:none;border:none;color:#fff;text-align:left;padding:0}
+.cardHead h3{margin:0;font-size:clamp(21px,5vw,27px);line-height:1.25;font-weight:800;flex:1}
+.cardHead .fold{color:#e7c476;font-size:18px;padding-top:4px;transition:transform .25s}
+.card.closed .cardHead .fold{transform:rotate(-90deg)}
+.card.closed .cardBody{display:none}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 4px}
+.pill{border:1.5px solid rgba(94,234,212,.65);color:#99f6e4;border-radius:999px;padding:4px 15px;font-weight:700;font-size:15px}
+.pill.gold{border-color:rgba(231,196,118,.7);color:#fde68a}
+.pill.violet{border-color:rgba(196,181,253,.7);color:#ddd6fe}
+.card ul{margin:12px 0 4px;padding:0;list-style:none}
+.card li{color:#e6efec;font-size:17.5px;line-height:1.5;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid rgba(94,234,212,.08)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;transform:rotate(45deg);border:1.5px solid #5eead4}
+.card p.body{color:#e6efec;font-size:17.5px;line-height:1.55}
+.listenRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.listen{background:linear-gradient(90deg,#34d399,#22d3ee);color:#03252b;border:none;border-radius:999px;padding:9px 22px;font-weight:800;letter-spacing:.06em}
+.listen.speaking{filter:brightness(1.25);box-shadow:0 0 16px rgba(45,212,191,.65)}
+.stop{background:transparent;border:1.5px solid rgba(253,164,175,.8);color:#fecdd3;border-radius:999px;padding:9px 20px;font-weight:800;letter-spacing:.06em}
+@media(max-width:560px){
+ .wrap{padding:10px 0 calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .video{border-left:none;border-right:none;border-radius:0;padding:12px;margin-bottom:20px;gap:10px}
+ .video .clap{width:38px;height:38px;font-size:19px;border-radius:10px}
+ .video h2{font-size:.9rem}
+ .video p{font-size:.8rem}
+ .outer{margin:0 12px;padding:20px 12px 14px;border-radius:18px}
+ .tab{left:10px;top:-13px;font-size:.78rem;padding:5px 16px 6px}
+ .folder{padding:14px 14px 12px;border-radius:14px}
+ .folder h1{margin:0 0 8px 36px;font-size:1.02rem;letter-spacing:.26em}
+ .headrow{flex-wrap:nowrap;gap:5px}
+ .roman{width:28px;height:28px;font-size:15px;border-radius:7px}
+ .important{font-size:clamp(.7rem,3.2vw,.82rem);padding:6px clamp(7px,2.6vw,13px);white-space:nowrap}
+ .stamp{margin-left:auto;font-size:clamp(.55rem,2.5vw,.68rem);padding:4px 6px;letter-spacing:.14em;white-space:nowrap}
+ .caret{width:30px;height:30px;min-height:30px;font-size:10px}
+ .files{margin:8px 0 0 36px;font-size:.68rem;padding:2px 12px}
+ .blurb{font-size:.84rem;line-height:1.45;margin:12px 2px 8px}
+ .blurb.repeat{margin:14px 2px 12px}
+ .meander{height:16px}
+ .tiles{gap:10px}
+ .tile{display:flex;align-items:center;min-height:92px;padding:10px 12px;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%)}
+ .tile .row{gap:10px;align-items:center;width:100%}
+ .tile .ico{font-size:1.55rem;width:1.55rem;text-align:center}
+ .tile .num{font-size:.6rem;top:6px;right:13px}
+ .tile .dia{left:62px;top:2px;transform:rotate(45deg);width:7px;height:7px}
+ .tile::before{top:5px;left:13px;right:auto;width:15px;height:2px;background:#22d3ee;opacity:.85}
+ .tile::after{right:9px;bottom:8px;width:14px;height:14px}
+ .tile h3{font-size:.86rem;font-weight:700;line-height:1.25}
+ .tile p{font-size:.72rem;margin-top:4px}
+ .tile p.law{font-size:.58rem;letter-spacing:-.01em}
+ .tile br.mbr{display:inline}
+ .collapseRow{margin-top:12px}
+ .collapsePill{width:64px;height:30px;min-height:30px;font-size:11px}
+ .disclaimer{flex-wrap:nowrap;gap:10px;padding:11px 12px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));align-items:center}
+ .disclaimer .bang{font-size:1rem;flex:0 0 auto}
+ .disclaimer h2{font-size:.8rem;margin-bottom:2px}
+ .disclaimer p{font-size:.78rem;line-height:1.35}
+ .exit{padding:6px 14px;font-size:.84rem}
+ .exit small{font-size:.6rem}
+ #rulesView,#detailView{padding:0 12px}
+ #videoCard{margin:0 12px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ============ HOME : THE PEOPLE ============ -->
+<section id="homeView">
+  <button class="video" id="videoBtn" aria-expanded="false">
+    <span class="clap" aria-hidden="true">🎬</span>
+    <span><h2>VIDEO GUIDE</h2>
+    <p>A short video tour of the site, narrated by Ava.<br>About 1½ minutes.</p></span>
+    <span class="car" aria-hidden="true">▾</span>
+  </button>
+  <div class="card" id="videoCard" hidden>
+    <div class="cardBody">
+      <h3 style="margin:0;font-size:23px">Video Guide</h3>
+      <div class="pills"><span class="pill">Narrated by Ava</span><span class="pill gold">About 1½ minutes</span></div>
+      <p class="body">A short video tour of the site, narrated by Ava. About 1½ minutes. Press LISTEN and Ava reads this guide aloud.</p>
+      <div class="listenRow">
+        <button class="listen" data-speak="A short video tour of the site, narrated by Ava. About one and a half minutes. This is THE PEOPLE. Our statement, how to reach officials, the people's voting room, and how donations work. Inside you will find: We do not consent. Voice of the People. Contact officials. Donations. And Rules, Guides and Tips.">▶ LISTEN</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="outer">
+    <div class="tab">MBI · FILE 01</div>
+    <div class="folder">
+      <h1>THE PEOPLE</h1>
+      <div class="headrow">
+        <span class="roman" aria-hidden="true">I</span>
+        <span class="important">Important for you</span>
+        <span class="stamp">THE PEOPLE</span>
+        <button class="caret" id="caretBtn" aria-expanded="true" aria-label="Fold or unfold THE PEOPLE files"><span>▲</span></button>
+      </div>
+      <span class="files">5 FILES</span>
+      <p class="blurb">Our statement, how to reach officials, the people's voting room, and how donations work.</p>
+      <svg class="meander" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 720 20">
+        <defs><pattern id="gk" width="36" height="20" patternUnits="userSpaceOnUse">
+          <path d="M2 18 V4 H26 V14 H12 V9 H19" fill="none" stroke="#c9a45c" stroke-width="2.4"/>
+        </pattern></defs>
+        <rect width="720" height="20" fill="url(#gk)"/>
+      </svg>
+    </div>
+
+    <div id="tilesWrap">
+      <p class="blurb repeat">Our statement, how to reach officials, the people's voting room, and how donations work.</p>
+      <div class="tiles">
+        <button class="tile" data-open="consent" aria-label="We do not consent — The people's statement"><span class="dia"></span><span class="num">01</span><span class="row"><span class="ico">✊</span><span><h3>We do not <br class="mbr">consent</h3><p>The people's <br class="mbr">statement</p></span></span></button>
+        <button class="tile" data-open="voice" aria-label="Voice of the People — Voting room"><span class="dia"></span><span class="num">02</span><span class="row"><span class="ico">🗳️</span><span><h3>Voice of the <br class="mbr">People</h3><p>Voting room</p></span></span></button>
+        <button class="tile" data-open="contact" aria-label="Contact officials — PM, President, agencies"><span class="dia"></span><span class="num">03</span><span class="row"><span class="ico">📮</span><span><h3>Contact <br class="mbr">officials</h3><p>PM, President, <br class="mbr">agencies</p></span></span></button>
+        <button class="tile" data-open="donations" aria-label="Donations — You choose to donate, and why"><span class="dia"></span><span class="num">04</span><span class="row"><span class="ico">🤝</span><span><h3>Donations</h3><p>You choose to <br class="mbr">donate, and why</p></span></span></button>
+        <button class="tile" data-open="rules" aria-label="Rules, Guides and Tips — MBI CITIZENSLAW01"><span class="dia"></span><span class="num">05</span><span class="row"><span class="ico">⚖️</span><span><h3>Rules, Guides <br class="mbr">&amp; Tips</h3><p class="law">𝕄𝔹𝕀 CITIZENSLAW01</p></span></span></button>
+      </div>
+      <div class="collapseRow"><button class="collapsePill" id="collapseBtn" aria-label="Fold THE PEOPLE files">▲</button></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ RULES / GUIDES / TIPS SPLITS ============ -->
+<section id="rulesView" hidden>
+  <div class="topbar">
+    <button class="back" data-back>← THE PEOPLE</button>
+    <button class="navpill" data-goto="card-rules">⚖ Rules</button>
+    <button class="navpill" data-goto="card-guides">◇ Guides</button>
+    <button class="navpill" data-goto="card-tips">✦ Tips</button>
+  </div>
+  <h2 class="detailTitle">RULES, GUIDES &amp; TIPS</h2>
+  <p class="detailSub">𝕄𝔹𝕀 CITIZENSLAW01 — under THE PEOPLE. Each split is a foldable card. Tap a card title to fold or unfold it.</p>
+  <button class="onpage" id="onpageBtn" aria-expanded="false">On this page (3) ▾</button>
+  <div class="onpageNav" id="onpageNav" hidden>
+    <button class="navpill" data-goto="card-rules">1. Rules</button>
+    <button class="navpill" data-goto="card-guides">2. Guides</button>
+    <button class="navpill" data-goto="card-tips">3. Tips</button>
+  </div>
+
+  <article class="card" id="card-rules">
+    <button class="cardHead" aria-expanded="true"><h3>Rules</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">Rules</span></div>
+      <ul>
+        <li>CITIZENSLAW01 nobody above, founder bound.</li>
+        <li>Owner bought, owner control, tracking seen, consent yes no.</li>
+        <li>Shield never weapon, no transform control ever.</li>
+        <li>We do not transform or control ever. We make good changes all the time.</li>
+        <li>Research loop, blueprint, proof, additions only.</li>
+        <li>Honesty first, exact rating, no catering. Do not cater around emotions or feelings. If wrong, say the fact. Never lie, never water down, never fib.</li>
+        <li>Energy cap Priority 1, host ahead program below.</li>
+        <li>Local data, track trackers, collect neither zip nor SSI.</li>
+        <li>LIFE inside untouched, observers outside bound.</li>
+        <li>We will make it happen even if it takes 100 years.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="card-rules">▶ LISTEN</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" id="card-guides">
+    <button class="cardHead" aria-expanded="true"><h3>Guides</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">Guides</span></div>
+      <ul>
+        <li>Documented alleged under investigation.</li>
+        <li>All future abilities are possible just not yet, but one day to be, like a paper airplane to a plane to a jet to a spaceship.</li>
+        <li>Sometimes we need to pick between the bad and worst choice for the better but less of a bad outcome. Picking bad between worse is hard but bad is obviously the better option.</li>
+        <li>We do not know commercially of any working device.</li>
+        <li>But nonetheless they work on it all under classification.</li>
+        <li>Mental health through information awareness.</li>
+        <li>Awaken unaware corrupt confused hurt lost.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="card-guides">▶ LISTEN</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" id="card-tips">
+    <button class="cardHead" aria-expanded="true"><h3>Tips</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">Tips</span></div>
+      <ul>
+        <li>Lines statistics, one device one line.</li>
+        <li>Host ahead, program cap below host. This makes everything run smoother, less bugs.</li>
+        <li>Track trackers local, collect neither zip nor SSI.</li>
+        <li>Creator worth support, owner unblocks ads.</li>
+        <li>Fix container, never puppeteer life.</li>
+        <li>Small piece, owner proof, main exact approval.</li>
+        <li>Smoother programs, less bugs, less overload.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="card-tips">▶ LISTEN</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <div class="topbar"><button class="back" data-back>← Back to THE PEOPLE</button></div>
+</section>
+
+<!-- ============ SINGLE TILE DETAIL ============ -->
+<section id="detailView" hidden>
+  <div class="topbar"><button class="back" data-back>← THE PEOPLE</button></div>
+  <article class="card" id="detailCard">
+    <h3 id="detailTitle" style="margin:0;font-size:27px"></h3>
+    <div class="pills"><span class="pill">THE PEOPLE</span><span class="pill gold" id="detailPill"></span></div>
+    <p class="body" id="detailBody"></p>
+    <div class="listenRow">
+      <button class="listen" id="detailListen">▶ LISTEN</button>
+      <button class="stop" data-stop>■ STOP</button>
+    </div>
+  </article>
+  <div class="topbar"><button class="back" data-back>← Back to THE PEOPLE</button></div>
+</section>
+
+  <footer class="disclaimer">
+    <span class="bang" aria-hidden="true">[!]</span>
+    <div><h2>DISCLAIMER</h2>
+    <p>The information on this site is for educational purposes. Always consult qualified professionals. We are not responsible for misuse of information.</p></div>
+    <button class="exit" id="exitBtn">Exit<small>Quick exit</small></button>
+  </footer>
+</main>
+<script>
+(function(){
+"use strict";
+var home=document.getElementById('homeView'),rules=document.getElementById('rulesView'),detail=document.getElementById('detailView');
+function show(v){[home,rules,detail].forEach(function(s){s.hidden=s!==v;});window.scrollTo(0,0);}
+var DETAILS={
+ consent:{t:'We do not consent',p:"The people's statement",b:"The people's statement. Our statement, how to reach officials, the people's voting room, and how donations work."},
+ voice:{t:'Voice of the People',p:'Voting room',b:"Voice of the People. The people's voting room."},
+ contact:{t:'Contact officials',p:'PM, President, agencies',b:'Contact officials. PM, President, agencies. How to reach officials.'},
+ donations:{t:'Donations',p:'You choose to donate, and why',b:'Donations. You choose to donate, and why. How donations work.'}
+};
+document.querySelectorAll('[data-open]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  stopSpeak();
+  var k=btn.getAttribute('data-open');
+  if(k==='rules'){show(rules);return;}
+  var d=DETAILS[k];
+  document.getElementById('detailTitle').textContent=d.t;
+  document.getElementById('detailPill').textContent=d.p;
+  document.getElementById('detailBody').textContent=d.b;
+  document.getElementById('detailListen').setAttribute('data-speak',d.t+'. '+d.p+'. '+d.b);
+  show(detail);
+ });
+});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){stopSpeak();show(home);});});
+/* Fold / unfold THE PEOPLE tiles */
+var tilesWrap=document.getElementById('tilesWrap'),caret=document.getElementById('caretBtn');
+function setFold(open){tilesWrap.hidden=!open;caret.setAttribute('aria-expanded',String(open));}
+caret.addEventListener('click',function(){setFold(tilesWrap.hidden);});
+document.getElementById('collapseBtn').addEventListener('click',function(){setFold(false);caret.scrollIntoView({block:'center'});});
+/* Video guide fold */
+var vb=document.getElementById('videoBtn'),vc=document.getElementById('videoCard');
+vb.addEventListener('click',function(){vc.hidden=!vc.hidden;vb.setAttribute('aria-expanded',String(!vc.hidden));if(vc.hidden)stopSpeak();});
+/* On this page */
+var ob=document.getElementById('onpageBtn'),on=document.getElementById('onpageNav');
+ob.addEventListener('click',function(){on.hidden=!on.hidden;ob.setAttribute('aria-expanded',String(!on.hidden));});
+/* Foldable split cards */
+document.querySelectorAll('.cardHead').forEach(function(h){
+ h.addEventListener('click',function(){
+  var card=h.closest('.card');card.classList.toggle('closed');
+  h.setAttribute('aria-expanded',String(!card.classList.contains('closed')));
+ });
+});
+/* Easy navigation to a split */
+document.querySelectorAll('[data-goto]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var card=document.getElementById(b.getAttribute('data-goto'));
+  card.classList.remove('closed');
+  card.querySelector('.cardHead').setAttribute('aria-expanded','true');
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+});
+/* Ava LISTEN — website voice style via speech synthesis */
+var currentBtn=null;
+function pickVoice(){
+ var vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+ var pref=['Google UK English Female','Microsoft Zira','Samantha','Karen','Moira','Tessa','Fiona','Female','Ava'];
+ for(var i=0;i<pref.length;i++){for(var j=0;j<vs.length;j++){if(vs[j].name.indexOf(pref[i])>-1)return vs[j];}}
+ for(var k=0;k<vs.length;k++){if(/^en/i.test(vs[k].lang))return vs[k];}
+ return vs[0]||null;
+}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=pickVoice;
+function stopSpeak(){
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(currentBtn){currentBtn.classList.remove('speaking');currentBtn.textContent='▶ LISTEN';currentBtn=null;}
+}
+function speak(text,btn){
+ if(!window.speechSynthesis)return;
+ stopSpeak();
+ var u=new SpeechSynthesisUtterance(text);
+ var v=pickVoice();if(v)u.voice=v;
+ u.lang=(v&&v.lang)||'en-CA';u.rate=0.95;u.pitch=1.05;
+ currentBtn=btn;btn.classList.add('speaking');btn.textContent='♪ LISTENING…';
+ u.onend=u.onerror=function(){if(currentBtn===btn)stopSpeak();};
+ speechSynthesis.speak(u);
+}
+document.addEventListener('click',function(e){
+ var lb=e.target.closest('[data-speak],[data-speak-card]');
+ if(lb){
+  var text=lb.getAttribute('data-speak');
+  if(!text){var card=document.getElementById(lb.getAttribute('data-speak-card'));
+   var items=[card.querySelector('h3').textContent];
+   card.querySelectorAll('li').forEach(function(li){items.push(li.textContent);});
+   text=items.join('. ');}
+  speak(text,lb);return;
+ }
+ if(e.target.closest('[data-stop]'))stopSpeak();
+});
+document.getElementById('exitBtn').addEventListener('click',function(){stopSpeak();window.location.href='https://www.google.com';});
+})();
+</script>
+</body>
+</html>
