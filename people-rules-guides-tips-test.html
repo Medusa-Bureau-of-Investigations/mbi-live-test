@@ -706,6 +706,20 @@ button{font:inherit;cursor:pointer;min-height:36px}
     <h3 id="detailTitle" class="cardTitle"></h3>
     <div class="pills"><span class="pill">THE PEOPLE</span><span class="pill gold" id="detailPill"></span></div>
     <p class="body" id="detailBody"></p>
+    <div id="consentRestored" hidden>
+      <p class="body">We do not consent. Going against our human rights and dignity is unlawful, especially when we are not criminals.</p>
+      <p class="body">You might not like us, but that does not give you the right to access our information.</p>
+      <p class="body">That is why you push so hard for the digital world to become paperless, tracking literally everything we do, while we cannot track everything you do. You choose what you want us to know. How is that fair? It is not.</p>
+      <p class="body">The government works for the people. The other way around is the slavery of civilization.</p>
+      <p class="body">We do not consent to mass surveillance, to data tracking, or to our data being sold.</p>
+      <p class="body">The government breaks more laws than the average family and the average individual.</p>
+      <p class="body">You are the ones who need to earn trust and respect, and to be more transparent about what you do.</p>
+      <p class="body">Doing things without the permission of the people is inhumane and, again, unlawful.</p>
+      <p class="body">— Medusa Bureau of Investigations</p>
+      <hr>
+      <p class="body">In other words: get a warrant, and present it to us where your tracking and surveillance is visible to us, and state any suspicions you have. We do not consent to unlawful surveillance, data tracking or the selling of our data.</p>
+      <p class="body">— Medusa Bureau of Investigations 🔎</p>
+    </div>
     <div class="listenRow">
       <button class="listen" id="detailListen">▶ LISTEN · TEST VOICE</button>
       <button class="stop" data-stop>■ STOP</button>
@@ -748,6 +762,12 @@ document.querySelectorAll('[data-open]').forEach(function(btn){
   document.getElementById('detailPill').textContent=d.p;
   document.getElementById('detailBody').textContent=d.b;
   document.getElementById('detailListen').setAttribute('data-speak',d.t+'. '+d.p+'. '+d.b);
+  var restoredConsent=document.getElementById('consentRestored');
+  restoredConsent.hidden=k!=='consent';
+  if(k==='consent'){
+   var consentText=Array.from(restoredConsent.querySelectorAll('p')).map(function(p){return p.textContent;}).join('\n\n');
+   document.getElementById('detailListen').setAttribute('data-speak',d.t+'. '+d.p+'. '+d.b+'\n\n'+consentText);
+  }
   show(detail);
  });
 });
