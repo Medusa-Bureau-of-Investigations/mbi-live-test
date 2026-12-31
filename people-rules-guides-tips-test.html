@@ -144,6 +144,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
 [data-open="citizens-law"] span, [data-open="citizens-law"] h3 { min-width:0; max-width:100%; overflow-wrap:anywhere; }
 @media(max-width:560px){ #citizensLawView{padding:0 12px;} }
 </style>
+<style>a.navpill,a.back{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:100%}</style>
 </head>
 <body>
 <main class="wrap">
@@ -720,6 +721,9 @@ button{font:inherit;cursor:pointer;min-height:36px}
       <p class="body">In other words: get a warrant, and present it to us where your tracking and surveillance is visible to us, and state any suspicions you have. We do not consent to unlawful surveillance, data tracking or the selling of our data.</p>
       <p class="body">— Medusa Bureau of Investigations 🔎</p>
     </div>
+<div class="listenRow" data-detail-link="voice" hidden><a class="navpill" href="/mbi-live-test/voice-of-the-people/">Voice of the People</a></div>
+<div class="listenRow" data-detail-link="contact" hidden><a class="navpill" href="/mbi-live-test/contact-officials/">Contact officials</a></div>
+<div class="listenRow" data-detail-link="donations" hidden><a class="navpill" href="/mbi-live-test/donate/">Donations</a></div>
     <div class="listenRow">
       <button class="listen" id="detailListen">▶ LISTEN · TEST VOICE</button>
       <button class="stop" data-stop>■ STOP</button>
@@ -762,6 +766,7 @@ document.querySelectorAll('[data-open]').forEach(function(btn){
   document.getElementById('detailPill').textContent=d.p;
   document.getElementById('detailBody').textContent=d.b;
   document.getElementById('detailListen').setAttribute('data-speak',d.t+'. '+d.p+'. '+d.b);
+  document.querySelectorAll('[data-detail-link]').forEach(function(el){el.hidden=el.getAttribute('data-detail-link')!==k;});
   var restoredConsent=document.getElementById('consentRestored');
   restoredConsent.hidden=k!=='consent';
   if(k==='consent'){
