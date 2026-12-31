@@ -13,10 +13,11 @@
 <div class="top"><a href="/mbi-live-test/">BACK TO TEST WELCOME</a><a class="exit" href="https://www.google.com">QUICK EXIT</a><span>PUBLIC LIVE TEST · Exact baseline before broken radar · CITIZENSLAW01</span></div>
 <div id="root"></div>
 <div id="fallback"><h1>MBI Live Test Full Website</h1><p>Loading the exact baseline full website inside the public test version. If it does not appear, use these readable test pages:</p><p><a href="/mbi-live-test/information.html">Information</a> · <a href="/mbi-live-test/apple-seeker.html">Apple Live Signal Seeker</a> · <a href="/mbi-live-test/downloads/signal-log.html">Signal Log</a> · <a href="/mbi-live-test/">Test Welcome and Downloads</a></p></div>
+<script>try{var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var v=localStorage.getItem('mg-hologram-v2');document.documentElement.setAttribute('data-mg-holo',!reduce&&v!=='0'?'on':'off');}catch(e){}</script>
 <script type="module">
 const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
 try{
- localStorage.setItem('mg-hologram-v2','0');sessionStorage.setItem('mg-welcome','1');sessionStorage.setItem('mg-booted','1');document.documentElement.dataset.mgHologram='off';history.replaceState(null,'','/mbi-live-test/start-here/');
+ history.replaceState(null,'','/mbi-live-test/start-here/');
  const css=await (await fetch('/mbi-live-test/assets/index-Djmfv4Jw.css')).text();
  const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
  let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();

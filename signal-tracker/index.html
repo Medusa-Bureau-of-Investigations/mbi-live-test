@@ -12,10 +12,11 @@
 <body>
 <div id="root"></div>
 <div id="fallback"><h1>Signal Seeker — MBI Live Test</h1><p>Loading the exact baseline Signal Seeker inside the public test version. If it does not appear, use these readable test pages:</p><p><a href="/mbi-live-test/">Test Welcome and Downloads</a> · <a href="/mbi-live-test/apple-seeker.html">Apple Live Signal Seeker</a> · <a href="/mbi-live-test/full-website/">Full Website</a></p></div>
+<script>try{var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var v=localStorage.getItem('mg-hologram-v2');document.documentElement.setAttribute('data-mg-holo',!reduce&&v!=='0'?'on':'off');}catch(e){}</script>
 <script type="module">
 const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
 try{
- localStorage.setItem('mg-hologram-v2','0');sessionStorage.setItem('mg-welcome','1');sessionStorage.setItem('mg-booted','1');document.documentElement.dataset.mgHologram='off';history.replaceState(null,'','/mbi-live-test/signal-tracker/');
+ history.replaceState(null,'','/mbi-live-test/signal-tracker/');
  const css=await (await fetch('/mbi-live-test/assets/index-Djmfv4Jw.css')).text();
  const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
  let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();

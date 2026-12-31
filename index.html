@@ -1,88 +1,94 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MBI Live Test Welcome</title>
-<meta name="description" content="MBI public live test welcome screen. Exact baseline before broken radar update. CITIZENSLAW01.">
-<meta name="theme-color" content="#07130c">
-<link rel="icon" href="/mbi-live-test/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="/mbi-live-test/icons/apple-touch-icon.png">
-<link rel="manifest" href="/mbi-live-test/manifest.webmanifest">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#07130c;color:#f4fff6;line-height:1.4}
-main{max-width:680px;margin:0 auto;padding:14px 14px 28px;text-align:center}
-.top{display:flex;justify-content:flex-end}.exit{background:#d40000;color:#fff;border:2px solid #fff;border-radius:9px;padding:8px 12px;font-size:14px;font-weight:800;text-decoration:none}
-.brand{font-size:13px;letter-spacing:.07em;font-weight:700;color:#b7ffc8;margin-top:8px}.mark{font-size:24px;margin:2px 0}h1{font-size:28px;margin:4px 0}
-.test{display:inline-block;background:#fff200;color:#111;font-weight:800;padding:5px 10px;border-radius:999px;margin:6px 0;font-size:14px}
-p{font-size:16px;margin:7px auto;max-width:600px}.note{font-size:15px;background:#102418;border:1px solid #39ff88;border-radius:10px;padding:10px;margin:10px auto;max-width:600px}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:600px;margin:14px auto 0}
-a.button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 7px;border-radius:10px;background:#39ff88;color:#06130a;border:2px solid #fff200;font-size:13px;line-height:1.2;font-weight:800;text-decoration:none;text-align:center;box-shadow:0 0 8px rgba(57,255,136,.45)}
-a.button:focus,a.button:hover{background:#fff200;outline:3px solid #fff;outline-offset:2px}.small{font-size:13px;color:#d8ffe2}
-</style>
-</head>
-<body><main>
-<div class="top"><a class="exit" href="https://www.google.com">QUICK EXIT</a></div>
-<div class="brand">MEDUSA BUREAU OF INVESTIGATIONS</div><div class="mark">𝕄𝔹𝕀</div><div class="brand">CITIZENSLAW01 · Web S.I Tech</div>
-<h1>Welcome</h1><div class="test">PUBLIC LIVE TEST</div>
-<p>Exact baseline before broken radar update. Build v18-0-70-live. The main website is untouched.</p>
-<div class="note"><strong>Apple iPhone or iPad:</strong> open this page in Safari, tap Share, then tap Add to Home Screen.<br><strong>iPhone:</strong> use Apple live. <strong>Android:</strong> use APK. <strong>Windows:</strong> use Windows ZIP.</div>
-<nav class="buttons" aria-label="MBI live test downloads and links">
-<a class="button" href="/mbi-live-test/full-website/">ENTER FULL WEBSITE</a>
-<a class="button" href="/mbi-live-test/apple-seeker.html">APPLE LIVE SIGNAL SEEKER</a>
-<a class="button" href="/mbi-live-test/apple-seeker.html?v=native1" download="apple-seeker.html">DOWNLOAD APPLE SEEKER HTML</a>
-<a class="button" href="/mbi-live-test/downloads/apple-access.txt?v=native1" download="apple-access.txt">DOWNLOAD APPLE ACCESS TXT</a>
-<a class="button" href="/mbi-live-test/downloads/signal-log.html">OPEN SIGNAL LOG</a>
-<a class="button" href="/mbi-live-test/downloads/signal-log.html?v=native1" download="signal-log.html">DOWNLOAD SIGNAL LOG</a>
-<a class="button" href="/mbi-live-test/downloads/MBI-Signal-Seeker.apk?v=native1" download="MBI-Signal-Seeker.apk">DOWNLOAD ANDROID SIGNAL SEEKER APK - MAIN (READY TO INSTALL)</a>
-<a class="button" href="/mbi-live-test/downloads/Medusa-Guardian.apk?v=native1" download="Medusa-Guardian.apk">DOWNLOAD MEDUSA GUARDIAN APK (READY TO INSTALL)</a>
-<a class="button" href="/mbi-live-test/downloads/mbi-android-scanner.zip?v=native1" download="mbi-android-scanner.zip">DOWNLOAD ANDROID SCANNER ZIP (READY APK INSIDE)</a>
-<a class="button" href="/mbi-live-test/downloads/mbi-windows-scanner.zip?v=native1" download="mbi-windows-scanner.zip">DOWNLOAD WINDOWS SCANNER ZIP (PYTHON PACKAGE)</a>
-<a class="button" href="/mbi-live-test/information.html">INFORMATION</a>
-</nav>
-<p style="text-align:center;margin:16px 0 8px"><a href="downloads/MBI-Signal-Seeker-test22.apk" download style="display:inline-block;padding:14px 22px;border:1px solid #00e5ff;border-radius:999px;color:#00e5ff;font-weight:700;text-decoration:none">Download Android Test22 APK</a></p>
-<p style="text-align:center;margin:16px 0 8px"><a href="#" id="download-test23" style="display:inline-block;padding:14px 22px;border:1px solid #00e5ff;border-radius:999px;color:#00e5ff;font-weight:700;text-decoration:none">Download Android Test23 APK</a></p>
-<script>
-document.getElementById('download-test23').addEventListener('click', async function (event) {
-  event.preventDefault();
-  var button = this;
-  var label = button.textContent;
-  button.textContent = 'Preparing Test23 download...';
-  try {
-    var parts = [];
-    for (var i = 1; i <= 8; i++) {
-      var name = 'test23-parts/part0' + i + '.b64';
-      var response = await fetch(name);
-      if (!response.ok) throw new Error(name + ' ' + response.status);
-      parts.push((await response.text()).replace(/\s/g, ''));
-    }
-    var binary = atob(parts.join(''));
-    var bytes = new Uint8Array(binary.length);
-    for (var j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
-    var blob = new Blob([bytes], {type: 'application/vnd.android.package-archive'});
-    var link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'MBI-Signal-Seeker-test23.apk';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
-    button.textContent = label;
-  } catch (error) {
-    button.textContent = label;
-    alert('Test23 download failed: ' + error.message);
-  }
-});
-</script>
-      <p style="text-align:center;margin:18px 0 6px"><a href="downloads/MBI-Signal-Seeker-test16.apk" download style="display:inline-block;background:#39ff88;color:#03130a;font-weight:800;padding:14px 22px;border:2px solid #d8ff3e;border-radius:999px;text-decoration:none">Download MBI Signal Seeker Test16 - NEWEST (button logs, no uninstall old)</a></p><p style="text-align:center;margin:0 0 18px">Newest live test build with button logs. Installs side-by-side; do not uninstall earlier builds. File size: 5,979,203 bytes. SHA-256: 41c5a5424eb8d8d641f3d9a5833dbd2d4de26b0f1c7eeaabd7bae826a645c4e9</p>
-<p class="small">No account needed. PUBLIC LIVE TEST · Exact baseline before broken radar · CITIZENSLAW01</p>
-<div class="card"><a class="button" href="downloads/MBI-Signal-Seeker-test15.apk" download>Download MBI Signal Seeker Test15 (button logs)</a><p>Live test build with button logs. File size: 5,975,107 bytes. SHA-256: 2f785165ce1f50e3e207a343845c83bb49c2bd3df1628e59a7eaf1b1dccc0545</p></div>
-<div style="margin:18px 0;padding:16px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.04)"><a href="downloads/MBI-Signal-Seeker-test14.apk" download style="display:inline-block;padding:14px 22px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none">Download MBI Signal Seeker Test14 (button logs)</a><p style="margin:10px 0 0">Live test build with button logs. Size: 5,975,107 bytes. SHA-256: cdd5d4289ac32e8580b45b16376def2076f7dc683d0aa68f169730af7bb77358. Installs side-by-side; do not uninstall earlier builds.</p></div>
-<p class="note">Android install: for the newest live test, use Test22 above; it installs side-by-side, so do not uninstall earlier builds. The MAIN APK in the top buttons is the separate main build. The Android Scanner ZIP now contains that same ready APK (not source or debug). If Android says App not installed, uninstall the older or conflicting MBI Signal Seeker first, then install the direct APK. Do not install the old v1.0 debug APK from the source bundle. Windows ZIP is a Python package (needs Python 3), not an EXE. <a href="/mbi-live-test/downloads/mbi-android-scanner-source.zip?v=native1" download="mbi-android-scanner-source.zip">Download Android Scanner Source ZIP (developer project, old v1.0 APKs - not for installing)</a></p><p class="note" id="native-download-version">Native download fix 2026-12-29: download buttons use plain browser downloads.</p><div style="background:#0b1f17;border:2px solid #16a34a;border-radius:18px;padding:22px;margin:28px auto;max-width:760px;text-align:center"><h2 style="color:#bbf7d0;margin:0 0 10px">MBI Signal Seeker — Test13</h2><p style="color:#d1fae5;margin:0 0 16px">Earlier live test build. Test16 above is the newest; earlier builds remain available below, unchanged.</p><a href="downloads/MBI-Signal-Seeker-test13.apk" download style="display:inline-block;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;padding:16px 28px;border-radius:999px">Download Test13 APK</a><p style="color:#a7f3d0;margin:14px 0 0;font-size:14px">Size: 5,975,107 bytes · SHA-256: 5262ac68414db4f0ff9043dbac09c32ab0cd7b62dda164d2d81f1de5130cb3f7</p></div>
-<div style="margin:18px 0;padding:16px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(0,0,0,.35)">
-        <a href="downloads/MBI-Signal-Seeker-test12.apk" download style="display:inline-block;padding:14px 22px;border-radius:999px;background:#e8c873;color:#111;font-weight:800;text-decoration:none">📲 DOWNLOAD RADAR TEST12 - MBI Signal Seeker Test12 (5.7 MB)</a>
-        <p style="margin:10px 0 0">Live test build. Installs side-by-side; do not uninstall earlier builds. Grant the permissions it asks for, then use the in-app live test and radar screens.</p>
-      </div>
-      <div style="margin:18px 0;padding:16px;border:2px solid #39ff88;border-radius:10px;background:#07140c"><a href="downloads/MBI-Signal-Seeker-test11.apk" download style="display:block;text-align:center;background:#39ff88;color:#000;font-weight:800;font-size:1.15rem;padding:14px;border-radius:8px;text-decoration:none">📲 DOWNLOAD RADAR TEST11 - MBI Signal Seeker Test11 (5.7 MB)</a><p style="margin:10px 0 0">Live test build. Installs side-by-side; do not uninstall earlier builds. Grant the permissions it asks for, then use the in-app live test and radar screens.</p></div>
-<div style="max-width:720px;margin:18px auto;padding:0 14px;text-align:center"><a style="display:block;max-width:680px;margin:10px auto;padding:18px 12px;background:#39ff88;color:#04150a;border:3px solid #d8ffd3;border-radius:14px;font-weight:900;font-size:1.05em;text-decoration:none;font-family:Arial,sans-serif" href="downloads/MBI-Signal-Seeker-test10.apk" download="MBI-Signal-Seeker-test10.apk">DOWNLOAD RADAR TEST10 SIDE-BY-SIDE NO UNINSTALL</a><p style="line-height:1.5">RADAR TEST10: Test10 live test build. Size: 5,975,107 bytes. SHA-256: 6843de61c4b467880686f0bfa552831eccc03c68275e6be90e8607eda9c88404. Package: org.projecttranquility.mbiscanner.test10. Installs side-by-side; do not uninstall the main app or earlier tests. Grant the permissions it requests for testing.</p></div>
-<div style="max-width:720px;margin:18px auto;padding:0 14px;text-align:center"><a style="display:block;max-width:680px;margin:10px auto;padding:18px 12px;background:#39ff88;color:#04150a;border:3px solid #d8ff3d;border-radius:14px;font-weight:900;font-size:1.05em;text-align:center;text-decoration:none;font-family:Arial,sans-serif" href="downloads/MBI-Signal-Seeker-test9.apk" download="MBI-Signal-Seeker-test9.apk">DOWNLOAD RADAR TEST9 SIDE-BY-SIDE NO UNINSTALL</a><p style="line-height:1.5">RADAR TEST9 proof / calibration / AI shield: 5,971,011 bytes, SHA-256 9dc3052bdb3d1df3e8dc43ab005db603d6d4972cdc8c88041144f29ba407c017. Version test9. Package org.projecttranquility.mbiscanner.test9. Side-by-side debug test, no uninstall. Main APK and earlier tests unchanged.</p></div><div style="max-width:720px;margin:18px auto;padding:0 14px;text-align:center"><a style="display:block;max-width:680px;margin:10px auto;padding:18px 12px;background:#39ff88;color:#04150a;border:3px solid #d8ff3d;border-radius:14px;font-weight:900;font-size:1.05em;text-align:center;text-decoration:none;font-family:Arial,sans-serif" href="downloads/MBI-Signal-Seeker-test8.apk" download="MBI-Signal-Seeker-test8.apk">DOWNLOAD RADAR TEST8 SIDE-BY-SIDE NO UNINSTALL</a><p style="line-height:1.5">RADAR TEST8: 5,966,915 bytes, SHA-256 7786705748ce78cc0118bef49ef1076bfa596ac7e50e58c210a171d4a98a0713. Version test8 (debug-signed, side-by-side). Package org.projecttranquility.mbiscanner.test8. Side-by-side debug test: installs alongside your current app, no uninstall. Main APK, test6, test7 and test7b unchanged.</p></div><div style="max-width:720px;margin:18px auto;padding:0 14px;text-align:center"><a style="display:block;max-width:680px;margin:10px auto;padding:18px 12px;background:#39ff88;color:#04150a;border:3px solid #d8ff3d;border-radius:14px;font-weight:900;font-size:1.05em;text-align:center;text-decoration:none;font-family:Arial,sans-serif" href="downloads/MBI-Signal-Seeker-test7b.apk" download="MBI-Signal-Seeker-test7b.apk">DOWNLOAD RADAR TEST7B SIDE-BY-SIDE NO UNINSTALL</a><p style="line-height:1.5">RADAR TEST7B: 5,966,915 bytes, SHA-256 ea45b83173a433e7aac55ac0f426b4e1222220193c3f1e7ec16a626558429457. Version 3.19.7-test7b test7b (debug-signed, side-by-side). Package org.projecttranquility.mbiscanner.test7. Side-by-side debug test: installs alongside your current app, no uninstall. Main APK, test6 and test7 unchanged.</p></div><div style="max-width:720px;margin:18px auto;padding:0 14px;text-align:center"><a style="display:block;max-width:680px;margin:10px auto;padding:16px 12px;background:#39ff88;color:#04150a;border:2px solid #d8ff3d;border-radius:14px;font-weight:800;text-align:center;text-decoration:none;font-family:Arial,sans-serif" href="downloads/MBI-Signal-Seeker-test7.apk" download="MBI-Signal-Seeker-test7.apk">DOWNLOAD RADAR TEST7 APK (DEBUG TEST - UNINSTALL OLD APP FIRST)</a><p style="line-height:1.5">RADAR TEST7: 5,966,915 bytes, SHA-256 4d8ec63558b3645e74059e63fc10460803488e7d02589382a6f70595637d5ef5. Version 3.19.7-test7 test7 (debug-signed). Debug-signed: uninstall old Signal Seeker first if Android says App not installed, then install test7. Main APK and test6 unchanged.</p><a style="display:block;max-width:680px;margin:10px auto;padding:16px 12px;background:#39ff88;color:#04150a;border:2px solid #d8ff3d;border-radius:14px;font-weight:800;text-align:center;text-decoration:none;font-family:Arial,sans-serif" href="downloads/MBI-Signal-Seeker-test6.apk" download="MBI-Signal-Seeker-test6.apk">DOWNLOAD RADAR TEST6 APK (DEBUG TEST - UNINSTALL OLD APP FIRST)</a><p style="line-height:1.5">RADAR TEST6: 5,966,915 bytes, SHA-256 9e5ad7743586b849ed6ee94e97413c126b0f0956b0f735ac38149985710aacd4.</p></div></main></body></html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>MedusaGuardian</title>
+    <link rel="canonical" href="https://medusa-bureau-of-investigations.github.io/mbi-live-test/" />
+    <meta property="og:url" content="https://medusa-bureau-of-investigations.github.io/mbi-live-test/" />
+    <!-- v18.0.12: link preview when the site link is shared. Title is MedusaGuardian, based on the owner's X name, and the image is the MBI seal. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Medusa Guardian" />
+    <meta property="og:title" content="MedusaGuardian" />
+    <meta property="og:description" content="A free library on directed energy, radio waves and brain technology. Every claim is labelled by how well it is backed up." />
+    <meta property="og:image" content="https://medusa-bureau-of-investigations.github.io/mbi-live-test/icons/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Medusa Bureau of Investigations seal" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MedusaGuardian" />
+    <meta name="twitter:description" content="A free library on directed energy, radio waves and brain technology. Every claim is labelled by how well it is backed up." />
+    <meta name="twitter:image" content="https://medusa-bureau-of-investigations.github.io/mbi-live-test/icons/icon-512.png" />
+    <meta name="description" content="Medusa Guardian (Medusa Bureau of Investigations): sourced public archive of directed energy, RF health studies, published patents, RF meters, and defense guides." />
+    <meta name="theme-color" content="#22c55e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Medusa" />
+    <link rel="manifest" href="/mbi-live-test/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/mbi-live-test/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/mbi-live-test/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/mbi-live-test/icons/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/mbi-live-test/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Exo+2:wght@500;600;700&family=Creepster&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script>
+      (function () {
+        try {
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var v = localStorage.getItem("mg-hologram-v2");
+          var on = !reduce && v !== "0";
+          document.documentElement.setAttribute("data-mg-holo", on ? "on" : "off");
+        } catch (e) {}
+      })();
+    </script>
+    <!-- v18.0.41: apply the optional Medusa Seal (Handmade) theme before paint. Original is the default. -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("mg-theme-v1") === "seal") document.documentElement.setAttribute("data-mg-theme", "seal");
+        } catch (e) {}
+      })();
+    </script>
+    <script src="/mbi-live-test/test-enhance.js?v=step89" defer></script>
+    <script type="module">
+      const fix=s=>s.split('/project-tranquility/').join('/mbi-live-test/');
+      const css=await (await fetch('/mbi-live-test/assets/index-Djmfv4Jw.css')).text();
+      const style=document.createElement('style');style.textContent=fix(css);document.head.appendChild(style);
+      let js=await (await fetch('/mbi-live-test/assets/index-C89l_kIo.js')).text();
+      js=fix(js).split('import("./').join('import("/mbi-live-test/assets/').split("import('./").join("import('/mbi-live-test/assets/").split('from"./').join('from"/mbi-live-test/assets/').split("from'./").join("from'/mbi-live-test/assets/");
+      await import(URL.createObjectURL(new Blob([js],{type:'text/javascript'})));
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        function addDownloads() {
+          if (document.getElementById('test-downloads-entry')) return;
+          var anchor = document.querySelector('.mg-hub-frame.mg-hub-only');
+          if (!anchor) return;
+          var section = document.createElement('aside');
+          section.className = 'mg-hub-frame mg-hub-only mg-no-listen';
+          section.style.width = 'calc(100% - 24px)';
+          section.style.maxWidth = '736px';
+          section.style.boxSizing = 'border-box';
+          section.style.order = '10';
+          section.id = 'test-downloads-entry';
+          section.setAttribute('aria-label', 'Test downloads');
+          section.setAttribute('data-mg-chrome', '');
+          section.innerHTML = '<details class="mg-fold mg-hub-collapse" data-mg-hub-collapse><summary class="mg-hub-collapse-sum"><span class="mg-hub-collapse-ico" aria-hidden="true">📂</span><span class="mg-hub-collapse-txt"><span class="mg-hub-important-k">Test downloads</span></span><span class="mg-fold-caret" aria-hidden="true">▾</span></summary><div class="mg-fold-body"><p class="mg-sym-links"><a class="mg-record-cta" href="/mbi-live-test/test-downloads.html" style="text-decoration:none">Test downloads</a></p></div></details>';
+          anchor.insertAdjacentElement('afterend', section);
+        }
+        new MutationObserver(addDownloads).observe(document.getElementById('root'), {childList: true, subtree: true});
+        addDownloads();
+      })();
+    </script>
+  </body>
+
+</html>
