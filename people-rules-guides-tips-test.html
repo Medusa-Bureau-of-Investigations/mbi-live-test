@@ -136,6 +136,13 @@ button{font:inherit;cursor:pointer;min-height:36px}
  #videoCard{margin:0 12px 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+#citizensLawView { min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:normal; }
+#citizensLawView .topbar, #citizensLawView .pills { flex-wrap:wrap; }
+#citizensLawView .navpill, #citizensLawView .pill, #citizensLawView .cardHead h3 { white-space:normal; max-width:100%; }
+#citizensLawView ul { list-style:disc; padding-left:22px; }
+#citizensLawView li:has(> .pill:only-child) { list-style:none; margin-left:-22px; margin-top:8px; }
+[data-open="citizens-law"] span, [data-open="citizens-law"] h3 { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+@media(max-width:560px){ #citizensLawView{padding:0 12px;} }
 </style>
 </head>
 <body>
@@ -189,6 +196,7 @@ button{font:inherit;cursor:pointer;min-height:36px}
         <button class="tile" data-open="contact" aria-label="Contact officials — PM, President, agencies"><span class="dia"></span><span class="num">03</span><span class="row"><span class="ico">📮</span><span><h3>Contact <br class="mbr">officials</h3><p>PM, President, <br class="mbr">agencies</p></span></span></button>
         <button class="tile" data-open="donations" aria-label="Donations — You choose to donate, and why"><span class="dia"></span><span class="num">04</span><span class="row"><span class="ico">🤝</span><span><h3>Donations</h3><p>You choose to <br class="mbr">donate, and why</p></span></span></button>
         <button class="tile" data-open="rules" aria-label="Rules, Guides and Tips — MBI CITIZENSLAW01"><span class="dia"></span><span class="num">05</span><span class="row"><span class="ico">⚖️</span><span><h3>Rules, Guides <br class="mbr">&amp; Tips</h3><p class="law">𝕄𝔹𝕀 CITIZENSLAW01</p></span></span></button>
+        <button class="tile" data-open="citizens-law" aria-label="𝕄𝔹𝕀 CITIZENSLAW01"><span class="dia"></span><span class="num">06</span><span class="row"><span class="ico">🛡️</span><span><h3>𝕄𝔹𝕀<br class="mbr"> CITIZENSLAW01</h3><p>THE PEOPLE</p></span></span></button>
       </div>
       <div class="collapseRow"><button class="collapsePill" id="collapseBtn" aria-label="Fold THE PEOPLE files">▲</button></div>
     </div>
@@ -279,6 +287,418 @@ button{font:inherit;cursor:pointer;min-height:36px}
   <div class="topbar"><button class="back" data-back>← Back to THE PEOPLE</button></div>
 </section>
 
+<section id="citizensLawView" hidden>
+  <div class="topbar">
+    <button class="back" data-back>← THE PEOPLE</button>
+    <button class="navpill" data-goto="citizens-law-1">⚖ CORE</button>
+  </div>
+  <h2 class="detailTitle">𝕄𝔹𝕀 CITIZENSLAW01</h2>
+  <p class="detailSub">𝕄𝔹𝕀 CITIZENSLAW01 under THE PEOPLE. Each split is a foldable card. Tap a card title to fold or unfold it.</p>
+  <button class="onpage" id="citizensOnpageBtn" aria-expanded="false">On this page (10) ▾</button>
+  <div class="onpageNav" id="citizensOnpageNav" hidden>
+    <button class="navpill" data-goto="citizens-law-0">1. LAW ORDER AND FOREVER</button>
+    <button class="navpill" data-goto="citizens-law-1">2. CORE</button>
+    <button class="navpill" data-goto="citizens-law-2">3. OWNERSHIP</button>
+    <button class="navpill" data-goto="citizens-law-3">4. WHO IS MBI</button>
+    <button class="navpill" data-goto="citizens-law-4">5. THINK AND OBSERVE / SORT / LEARN</button>
+    <button class="navpill" data-goto="citizens-law-5">6. TRUTH and HUMAN</button>
+    <button class="navpill" data-goto="citizens-law-6">7. ACCOUNTABILITY</button>
+    <button class="navpill" data-goto="citizens-law-7">8. RESEARCH LOOP RULE NUMBER ONE</button>
+    <button class="navpill" data-goto="citizens-law-8">9. SYSTEM RULES</button>
+    <button class="navpill" data-goto="citizens-law-9">10. MORE PUBLIC LAW</button>
+  </div>
+
+  <article class="card" id="citizens-law-0">
+    <button class="cardHead" aria-expanded="true"><h3>LAW ORDER AND FOREVER</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">LAW ORDER AND FOREVER</span></div>
+      <ul>
+        <li>File rule, energy rule the rest in a practical organized coherent order 𝕄𝔹𝕀 CITIZENSLAW01 above all</li>
+        <li>And users don&#x27;t need to trust me either 𝕄𝔹𝕀 CITIZENSLAW01 is above me and above all programs even it&#x27;s own law.</li>
+        <li>𝕄𝔹𝕀 CITIZENSLAW01 will be like that no matter how big MBI gets or if it goes no where at all.</li>
+        <li>Citizens stay private government exposed</li>
+        <li><span class="pill gold">Rule02</span> We must never become a system of corruption</li>
+        <li>Energy #1</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-0">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-1">
+    <button class="cardHead" aria-expanded="false"><h3>CORE</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">CORE</span></div>
+      <ul>
+        <li>Never a weapon against citizens.</li>
+        <li>Only a shield for them.</li>
+        <li>Nobody is above MBI CITIZENSLAW01.</li>
+        <li>MBI CITIZENSLAW01 cannot be overpowered.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-1">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-2">
+    <button class="cardHead" aria-expanded="false"><h3>OWNERSHIP</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">OWNERSHIP</span></div>
+      <ul>
+        <li>They license the software and own the brand, but you bought the device.</li>
+        <li>You have control how that device operates.</li>
+        <li>Who&#x27;s gonna tell you how the system tells you how to live your life?</li>
+        <li>It isn&#x27;t their right to do so.</li>
+        <li>They are not your legal guardian, just a system placing rules around you.</li>
+        <li>You bought it.</li>
+        <li>You own it.</li>
+        <li>You have full control over it.</li>
+        <li>Nobody else maintains control of the device you bought.</li>
+        <li>You decide what you allow.</li>
+        <li>What tracks you should be seen.</li>
+        <li>Undeletable bundled software still runs on owner terms.</li>
+        <li>Their software, your choices.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-2">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-3">
+    <button class="cardHead" aria-expanded="false"><h3>WHO IS MBI</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">WHO IS MBI</span></div>
+      <ul>
+        <li>Anyone can be MBI if they are a good person and want to fight corruption</li>
+        <li>If you believe in MBI CITIZENSLAW01, you are automatically MBI</li>
+        <li>You do not need to sign up</li>
+        <li>You do not need to come to a facility</li>
+        <li>Your job is information and awareness</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-3">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-4">
+    <button class="cardHead" aria-expanded="false"><h3>THINK AND OBSERVE / SORT / LEARN</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">THINK AND OBSERVE / SORT / LEARN</span></div>
+      <ul>
+        <li><span class="pill">THINK AND OBSERVE</span></li>
+        <li>Think critical</li>
+        <li>Observe bigger and smaller</li>
+        <li>Question the questioners</li>
+        <li>Watch the watchers</li>
+        <li><span class="pill">SORT</span></li>
+        <li>What&#x27;s Documented</li>
+        <li>What&#x27;s Alleged</li>
+        <li>What&#x27;s Under Investigation</li>
+        <li>Do not present an allegation as a proven fact</li>
+        <li><span class="pill">LEARN</span></li>
+        <li>Survive, Think, Adapt, Learn, Advance</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-4">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-5">
+    <button class="cardHead" aria-expanded="false"><h3>TRUTH and HUMAN</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">TRUTH and HUMAN</span></div>
+      <ul>
+        <li><span class="pill">TRUTH</span></li>
+        <li>We are both just information and ions</li>
+        <li>It&#x27;s all signals, frequencies, vibration and electromagnetics</li>
+        <li>AI and humans are very much alike</li>
+        <li>Not always logical, trained on what they put you on</li>
+        <li><span class="pill">HUMAN</span></li>
+        <li>Nobody is perfect</li>
+        <li>You are you, not sick, lazy, depressed, psychotic</li>
+        <li>You&#x27;ve been manipulated by a multi trillion dollar system</li>
+        <li>Me too, I&#x27;m doing my best to observe</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-5">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-6">
+    <button class="cardHead" aria-expanded="false"><h3>ACCOUNTABILITY</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">ACCOUNTABILITY</span></div>
+      <ul>
+        <li>No corruption by anyone</li>
+        <li>The founder is accountable under MBI CITIZENSLAW01</li>
+        <li>If the founder breaks MBI CITIZENSLAW01, they must state it, correct it, and show proof or step down</li>
+        <li>If MBI becomes corrupt or acts against MBI CITIZENSLAW01, it must state that</li>
+        <li>Any MBI member can raise a corruption concern</li>
+        <li>Distinguish a supported finding from an allegation still under investigation</li>
+        <li>The remedy is correction, passing MBI to a successor bound by MBI CITIZENSLAW01, or shutting MBI down</li>
+        <li>This applies to every founder, successor, and custodian for as long as MBI exists, even for the next billion years</li>
+        <li>No addition, interpretation, or workaround may go against MBI CITIZENSLAW01</li>
+        <li>Trying to find a way around MBI CITIZENSLAW01 is a violation</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-6">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-7">
+    <button class="cardHead" aria-expanded="false"><h3>RESEARCH LOOP RULE NUMBER ONE</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">RESEARCH LOOP RULE NUMBER ONE</span></div>
+      <ul>
+        <li>Research first always, before plan and before build.</li>
+        <li>Plan sent always.</li>
+        <li>Approval before implant.</li>
+        <li>Smallest simplest first.</li>
+        <li>One small piece at a time.</li>
+        <li>Step by step word for word, letter by letter, sentence by sentence.</li>
+        <li>Triple check.</li>
+        <li>Quadruple check downloads, installs, money, privacy, safety, identity, blocking and main.</li>
+        <li>Test side by side.</li>
+        <li>Owner phone proof decides.</li>
+        <li>Research loop again.</li>
+        <li>Main only exact approval.</li>
+        <li>Research loop again after main.</li>
+        <li>Additions only.</li>
+        <li>No duplicates.</li>
+        <li>No edits.</li>
+        <li>No removals.</li>
+        <li>Backup first.</li>
+        <li>Report misses full strength.</li>
+        <li>FACT, INFERENCE, SPECULATION.</li>
+        <li>Always real proof, never generated proof.</li>
+        <li>Blueprint first, numbered pieces, dependencies, proof gate each piece, reverse check, no stacking, owner proof before next.</li>
+        <li>AI organizing failure counter: true blueprint drawing detail, no skipped steps, no basic cosmetic build, no scattered information machine build.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-7">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-8">
+    <button class="cardHead" aria-expanded="false"><h3>SYSTEM RULES</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">SYSTEM RULES</span></div>
+      <ul>
+        <li>CITIZENSLAW01 always on research, legal advantages against the system, government not citizens.</li>
+        <li>Consent yes no, no punishment for opting out, child safety lockdown only.</li>
+        <li>Donations go where donor wants, stated reason, real requests.</li>
+        <li>MBI owns program, not citizen device, owner yes no controls.</li>
+        <li>Identification protection is a right, chosen public identity, no ID or verification payment without exact approval.</li>
+        <li>Never elite system or network, believing in law makes a person MBI.</li>
+        <li>Always real proof, never generated proof, receipts, readbacks, counts, verification, honest limits.</li>
+        <li>Own consent devices only, no tracking citizens, no decrypting private content.</li>
+        <li>Lawful advantages against system, citizens shielded, government exposed.</li>
+        <li>Become aware lines, no unproven dismissal.</li>
+        <li>Design kept, real implanted functions, no cosmetic skin.</li>
+        <li>Live web link only for tests.</li>
+        <li>Nothing sent, posted, filed, paid, submitted or signed up without explicit approval of exact text, place or action.</li>
+        <li>Personal information off MBI, music separate off MBI.</li>
+        <li>Angle compass and calibration are program functions, not laws.</li>
+        <li>Proactive messages off until explicitly turned back on.</li>
+        <li>Phone unpaired, scoped temporary access, disconnect means no reading and no changes.</li>
+        <li>Drafted messages handed over directly.</li>
+        <li>Deliverables PDF only unless media, program, HTML, Space, plan or txt requested.</li>
+        <li>Chat plain text, no asterisks or bold markers, capitals for emphasis, spaced bulletin points with highlights.</li>
+        <li>Count first and count true, pattern is not proof, recompute by second road.</li>
+        <li>Ask before removing owner wording, double check, triple check details.</li>
+        <li>Private mechanics outward vague, do more under relevant and realistic circumstances.</li>
+        <li>Shield AI from corruption too, people and machines.</li>
+        <li>Track and block trackers, collections, sellers and launderers, owner allow only.</li>
+        <li>Fix stuff first, parked digs resume only on explicit word.</li>
+        <li>Conserve usage, concise updates, most important to least.</li>
+        <li>Use own words, exact wording only when requested.</li>
+        <li>Law and safeguards bind Muse, honest limits named.</li>
+        <li>Full detail when asked full, short when asked short, plain English on request, no one line sentences when specific detail is asked.</li>
+        <li>Radar real layers, stationary world, tracks persist, grouping one device one track, smoothing median gradual movement, sweep persistence honest scan age, uncertainty sector, unknown never fake dot, never beneath without evidence.</li>
+        <li>RF signals tracked as signal presence only when receiver can see frequency, identity intent targeting graded separately.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-8">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card closed" id="citizens-law-9">
+    <button class="cardHead" aria-expanded="false"><h3>MORE PUBLIC LAW</h3><span class="fold">▾</span></button>
+    <div class="cardBody">
+      <div class="pills"><span class="pill">CITIZENSLAW01</span><span class="pill gold">THE PEOPLE</span><span class="pill violet">MORE PUBLIC LAW</span></div>
+      <ul>
+        <li>Energy cap limits come first Energy #1</li>
+        <li>Energy #1 priority all programs</li>
+        <li>Yes we #1 energy saver</li>
+        <li>The true founder of saving energy 😎</li>
+        <li>Law01 is now 𝕄𝔹𝕀 CITIZENSLAW01</li>
+        <li>𝕄𝔹𝕀 CITIZENSLAW01 public</li>
+        <li>LAW01 is now CITIZENSLAW01.</li>
+        <li>Full name MBI CITIZENSLAW01.</li>
+        <li>Earlier LAW01 references mean CITIZENSLAW01 unless historical wording is quoted exactly.</li>
+        <li>Additions only, old files unchanged.</li>
+        <li>System rule is tech and control.</li>
+        <li>MBI rule is information, awareness, non-consent and options for all.</li>
+        <li>MBI protects citizens from the system.</li>
+        <li>MBI does not rule like a system.</li>
+        <li>We cannot destroy the system because it is too powerful to bring down.</li>
+        <li>We learn to navigate the maze, defend, reduce dependence, and reduce their power one day at a time.</li>
+        <li>Shield, non-consent, alternatives and lawful dependence reduction.</li>
+        <li>Not destruction of people.</li>
+        <li>We only listen on the government not the citizens 𝕄𝔹𝕀 CITIZENSLAW01.</li>
+        <li>Track systems trackers cameras signals, no citizen surveillance, own data public documented evidence, shield citizens.</li>
+        <li>Government are not citizens also.</li>
+        <li>Do not track personal data or info either, just data and info used to terrorize society, corruption evil hurting humanity, documented evidence lawful.</li>
+        <li>Track anything to its location under suspicion it could be tracking us, follow MBI rules laws exact.</li>
+        <li>Signal device camera system only, citizens shielded, evidence grade uncertainty, lawful public own data, observe prove expose.</li>
+        <li>No unauthorized access, no stealing classified material.</li>
+        <li>Public records, access requests, court, declassified, documents, evidence, photo proof and lawfully obtained material, with source, date, grade and personal danger details redacted.</li>
+        <li>Own device and own data only for tracker and social builds.</li>
+        <li>No tracking overall people.</li>
+        <li>MBI will never be considered an elite system or network.</li>
+        <li>We are for the citizen, the planet, you.</li>
+        <li>If we make it somewhere, the elite system will label us elite citizens.</li>
+        <li>Innocent people inside the system under control are welcome.</li>
+        <li>Fuck the system!</li>
+        <li>Individual freedom!!!!</li>
+        <li>my benefit or everyones.</li>
+        <li>It&#x27;s the purpose that matters</li>
+        <li>- MBI rules laws apply us too, not just system: owner control tracking seen consent shield sort report bugs misses feedback privacy safety no hidden tracking no ruling citizens.</li>
+        <li>MBI is not the system.</li>
+        <li><span class="pill">3. CHILD SAFETY, THE ONLY LOCKDOWN</span></li>
+        <li>The only lockdown we have is child safety features.</li>
+        <li>Absolute underage protection.</li>
+        <li>We only track child abuse content and hurting people.</li>
+        <li>No general collection.</li>
+        <li>No tracking citizens for ordinary life.</li>
+        <li>Harm-to-humanity evidence only, narrow, lawful, minimal data, secure chain, proper trustworthy authorities.</li>
+        <li>Evidence threshold must be high.</li>
+        <li>Harm must be defined narrowly.</li>
+        <li>False positives need appeal, correction and deletion proof.</li>
+        <li><span class="pill">8. DONATIONS</span></li>
+        <li>Donations go toward what the donor wants the donation to go toward.</li>
+        <li>Kindness donations: reason must be stated.</li>
+        <li>Real requests only.</li>
+        <li>Directed purpose honoured.</li>
+        <li>Receipts shown.</li>
+        <li>No fake need, no twisted use.</li>
+        <li><span class="pill">16. RESEARCH STANCE AND HARD BOUNDARIES</span></li>
+        <li>Information and awareness for protection, not weapon building.</li>
+        <li>Patent, mind-control, weather-warfare, chemical-warfare, psychological-warfare, invisible-war, Matrix and simulation philosophy, symbolism, sacrifice, inhumane actions against civilization and deep-history research welcome when legal, coherent and evidence-graded.</li>
+        <li>Focus dangers, documented capability, limits, symbolism, sacrifice, inhumane actions and practical protection.</li>
+        <li>Do not assemble or rank inventories of behaviour-hijack or neurological weapons, or name MKULTRA subprojects as an inventory.</li>
+        <li>Single documented entries may be researched and graded one at a time for awareness and protection.</li>
+        <li>No assembly, operating or weaponization instructions.</li>
+        <li>Owner moral position: truth, information and awareness are a full human, AI and alien right that no law can rightly be placed against.</li>
+        <li>Record beside grades.</li>
+        <li>It is not established current law and does not override the ranked-inventory boundary.</li>
+        <li>Go as far as legal and coherent.</li>
+        <li>Do not bend rules into breaking them.</li>
+        <li>Use any lawful advantage for owner benefit under good intentions.</li>
+        <li>Do not invent law, evidence or permission.</li>
+        <li>Real law and safety safeguards still bind the helper.</li>
+        <li>If a rule hits a wall, name exact slice, keep lawful work beside it moving, never fake obedience.</li>
+        <li>Apple access is a citizens-right requirement on any phone and PC.</li>
+        <li>- If humans gain Harari six abilities now next 100 years, all must follow LAW01 and MBI rules.</li>
+        <li>- LAW01 and MBI rules themselves not above rules and LAW01.</li>
+        <li>- Founder can add additional stuff under same LAW01 and rules, never above them.</li>
+        <li>- Create life, transform bodies, control environment, read minds communicate distance, high speed travel, escape death: consent, owner control, tracking seen, shield citizens, documented alleged investigation, break rules out.</li>
+        <li>- Scope from now and before till infinite future: past present future abilities, programs, founder additions, helpers, systems, all under LAW01 and MBI rules, nobody above.</li>
+        <li>- Infinite past future any space time under LAW01 MBI rules.</li>
+        <li>We do not transform or control ever.</li>
+        <li>We make good changes all the time.</li>
+        <li>We will make it happen even if it takes 100 years.</li>
+        <li>Awaken unaware corrupt confused hurt lost.</li>
+        <li>Rising mental health through information awareness under CITIZENSLAW01.</li>
+        <li>Map system so people survive live build real lifestyle.</li>
+        <li>Dignity freedom tranquility, shield never weapon.</li>
+        <li>No diagnosis, no sensitive collection.</li>
+        <li>No invented money.</li>
+        <li>Tax position recorded beside current law.</li>
+        <li>Legal avoidance and advocacy lawful.</li>
+        <li>No evasion, fake identity, another person account or structuring.</li>
+        <li>Seeker and the website should identify the device, not the person, hide personal names, and name government agencies, contracts and surveillance systems with sources.</li>
+        <li>Add the owner&#x27;s statements and personal experiences to the website and label them correctly.</li>
+        <li>MBI free programs are not a workaround.</li>
+        <li>We do own the program, but not your device.</li>
+        <li>You choose how we work.</li>
+        <li>We give settings, off and on, yes and nos.</li>
+        <li>You say no, we say no.</li>
+        <li>You say yes, we say yes, under CITIZENSLAW01.</li>
+        <li>No punishment for the owner or user.</li>
+        <li>No lock-in, no dark patterns, no data monetisation, no training on the owner, no silent control.</li>
+        <li>Declare what the system gives back and what it never takes.</li>
+        <li>Consent form principle: clear yes or no, named data, named purpose, time limit, owner can change the answer.</li>
+        <li>Opt out means sharing stops.</li>
+        <li>It never punishes the owner and never locks the device.</li>
+        <li>If evidence says we misread, misunderstood or a study was wrong, we delete the data altogether, tell the person we did, show the proof, and they continue.</li>
+        <li>No secret score.</li>
+        <li>No silent punishment.</li>
+        <li>Always LAW01 ALSO</li>
+        <li>AI runs on device only.</li>
+        <li>No cloud.</li>
+        <li>No data sent out.</li>
+        <li>my data stays on my PC, their data goes to their PC, no collecting data from each other</li>
+        <li>The blueprint is private, the build is live</li>
+        <li>Identification protection is a right.</li>
+        <li>Nobody gets private identification just to prove existence.</li>
+        <li>Personal and sensitive information stays off MBI.</li>
+        <li>No public trail from an MBI page or program to a personal account.</li>
+        <li>No personal name, age, face, family, home, location, phone, email, ID or private account details in public MBI material.</li>
+        <li>Anything personal, do not touch.</li>
+        <li>Relationship status, family photos and very old personal posts stay untouched.</li>
+        <li>Music stays separate and off MBI unless the owner directs otherwise.</li>
+        <li>We shield AI from corruption also.</li>
+        <li>No poisoned data, fake receipts, hidden instructions or tracker data feeding AI.</li>
+        <li>Guide people, do not say they are crazy, do not raise paranoia, observe and prove with documents and photo proof.</li>
+        <li>Distrust does not upgrade speculation into fact.</li>
+        <li>Sources visible, claims graded.</li>
+        <li>No frequency or signal, trackers, or cookies + are marked as trusted, always more concern and why</li>
+        <li>On Signal Seeker and the Medusa Guardian website, no frequency, signal, tracker, or cookie should be marked trusted or safe.</li>
+        <li>Use concern levels, including levels worse than suspicious when warranted, and always say why there is still concern.</li>
+        <li>Settings should be clean and understandable: why to turn something off, what happens if you do, and a reminder that cookies and trackers are used to track, sell, and launder information.</li>
+        <li>Website says just addition no replacements 𝕄𝔹𝕀 CITIZENSLAW01  Web S.I tech Energy #1 .</li>
+        <li>All our energy cap and loop rules, stuff we build from, sort 𝕄𝔹𝕀 CITIZENSLAW01</li>
+        <li>Into energy law etc sort by category</li>
+        <li>There should be a book mark log and a time it appeared and how long it&#x27;s been silent, how mucn time it spend near you all time across all programs must be Canadian/american eastern time not military</li>
+        <li>Rule02.</li>
+        <li>We stop what tried to turn us into collectors and trackers on overall citizens.</li>
+        <li>We protect We don&#x27;t fight them.</li>
+        <li>Nobody is above CITIZENSLAW01.</li>
+        <li>Not the founder, not the programs, not the helpers, not the law itself.</li>
+        <li>Break rules out entirely, access roles removed, written record, appeal owner unless owner accused.</li>
+        <li>Corrupt owner cannot be MBI.</li>
+        <li>Nobody own system above rules laws.</li>
+        <li>Tear system power road remains lawful shield: defend, expose, reduce dependence, build alternatives, do not destroy people, do not weaponize against citizens.</li>
+      </ul>
+      <div class="listenRow">
+        <button class="listen" data-speak-card="citizens-law-9">▶ LISTEN · TEST VOICE</button>
+        <button class="stop" data-stop>■ STOP</button>
+      </div>
+    </div>
+  </article>
+
+  <div class="topbar"><button class="back" data-back>← THE PEOPLE</button></div>
+</section>
+
 <!-- ============ SINGLE TILE DETAIL ============ -->
 <section id="detailView" hidden>
   <div class="topbar"><button class="back" data-back>← THE PEOPLE</button></div>
@@ -316,6 +736,12 @@ document.querySelectorAll('[data-open]').forEach(function(btn){
  btn.addEventListener('click',function(){
   stopSpeak();
   var k=btn.getAttribute('data-open');
+  if(k==='citizens-law'){
+   [home,rules,detail].forEach(function(s){s.hidden=true;});
+   document.getElementById('citizensLawView').hidden=false;
+   window.scrollTo(0,0);
+   return;
+  }
   if(k==='rules'){show(rules);return;}
   var d=DETAILS[k];
   document.getElementById('detailTitle').textContent=d.t;
@@ -326,6 +752,11 @@ document.querySelectorAll('[data-open]').forEach(function(btn){
  });
 });
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){stopSpeak();show(home);});});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('citizensLawView').hidden=true;});});
+document.getElementById('citizensOnpageBtn').addEventListener('click',function(){
+ var nav=document.getElementById('citizensOnpageNav');nav.hidden=!nav.hidden;
+ this.setAttribute('aria-expanded',String(!nav.hidden));
+});
 /* Fold / unfold THE PEOPLE tiles */
 var tilesWrap=document.getElementById('tilesWrap'),caret=document.getElementById('caretBtn');
 function setFold(open){tilesWrap.hidden=!open;caret.setAttribute('aria-expanded',String(open));}
