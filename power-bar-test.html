@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBI Power Bar (test)</title>
+<style>
+body{margin:0;background:#0c1410;color:#dfe;font:15px system-ui,sans-serif}
+header{padding:14px;background:#13241b;border-bottom:2px solid #b9a6e8;text-align:center}
+h1{margin:0;font-size:18px;color:#7dffb0}small{color:#b9a6e8}
+details{margin:10px;border:1px solid #2e5a40;border-radius:10px;background:#111d16}
+summary{padding:12px;font-weight:700;color:#7dffb0;cursor:pointer}
+.row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #1f3a2a}
+.row label{flex:1}.lv{font-size:11px;padding:2px 6px;border-radius:6px}
+.H{background:#5a1f1f;color:#ffb3b3}.M{background:#5a4a1f;color:#ffe6a3}.L{background:#1f4a2e;color:#a3ffc4}
+a.b{color:#0c1410;background:#7dffb0;text-decoration:none;padding:5px 9px;border-radius:7px;font-size:13px}
+p.n{margin:10px 14px;color:#b9a6e8;font-size:13px}
+</style></head><body>
+<header><h1>POWER BAR</h1><small>Medusa Bureau of Investigations · 𝕄𝔹𝕀 CITIZENSLAW01 · Web S.I Tech division</small></header>
+<p class="n">Tick what you cut. Tap OPEN to go to the real phone setting. Ticks stay on this phone only.</p>
+<div id="c"></div>
+<p class="n">ONLY WHEN USED: set an app's Battery to Restricted. It then runs only when you open it.</p>
+<p class="n">Android does not let any web page or app turn off other apps by itself. OPEN takes you to the switch.</p>
+<script>
+const D=[
+["BATTERY + ENERGY",[["Battery usage by app","android.intent.action.POWER_USAGE_SUMMARY","H"],["Battery saver","android.settings.BATTERY_SAVER_SETTINGS","H"],["Battery optimization per app","android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS","M"]]],
+["DATA DRAIN",[["Mobile data usage by app","android.settings.DATA_USAGE_SETTINGS","H"],["Data roaming","android.settings.DATA_ROAMING_SETTINGS","M"]]],
+["CPU + APPS",[["All apps (force stop, restrict)","android.settings.MANAGE_APPLICATIONS_SETTINGS","H"],["Usage access","android.settings.USAGE_ACCESS_SETTINGS","L"]]],
+["PHONE RADIOS",[["Location","android.settings.LOCATION_SOURCE_SETTINGS","H"],["Bluetooth","android.settings.BLUETOOTH_SETTINGS","M"],["Wi-Fi","android.settings.WIFI_SETTINGS","M"],["NFC","android.settings.NFC_SETTINGS","L"],["Airplane mode","android.settings.AIRPLANE_MODE_SETTINGS","H"]]],
+["SCREEN",[["Display (brightness, timeout)","android.settings.DISPLAY_SETTINGS","H"]]]];
+const S=JSON.parse(localStorage.pb||"{}"),c=document.getElementById("c"),N={H:"HIGH",M:"MEDIUM",L:"LOW"};
+D.forEach(([t,r])=>{const d=document.createElement("details");d.innerHTML="<summary>"+t+"</summary>";
+r.forEach(([n,a,l])=>{const w=document.createElement("div");w.className="row";
+w.innerHTML='<input type="checkbox" id="'+a+'"'+(S[a]?" checked":"")+'><label for="'+a+'">'+n+'</label><span class="lv '+l+'">'+N[l]+'</span><a class="b" href="intent:#Intent;action='+a+';end">OPEN</a>';
+w.querySelector("input").onchange=e=>{S[a]=e.target.checked;localStorage.pb=JSON.stringify(S)};d.appendChild(w)});c.appendChild(d)});
+</script></body></html>
