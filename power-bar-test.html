@@ -39,7 +39,8 @@ button.r{display:block;margin:10px auto;background:#b9a6e8;color:#0c1410;border:
 "android.settings.SYNC_SETTINGS":["Stops accounts syncing in the background","Cuts data and battery","Mail, contacts and photos do not update until you sync"],
 "android.settings.APPLICATION_DEVELOPMENT_SETTINGS":["Limits background processes","Fewer apps running at once","Advanced menu, a wrong change can break apps"],
 "android.settings.NOTIFICATION_SETTINGS":["Turns app notifications off","Each one wakes the phone","You miss messages from that app"],
-"android.settings.SOUND_SETTINGS":["Cuts vibration and sounds","The vibration motor uses power","You may miss calls"]};</script>
+"android.settings.SOUND_SETTINGS":["Cuts vibration and sounds","The vibration motor uses power","You may miss calls"],
+"android.settings.SECURITY_SETTINGS":["Shows apps with admin rights over your phone","Admin apps can block your own switches","Removing admin from a work or school app can stop that app"]};</script>
 
 <script>const NA={
 "android.settings.AIRPLANE_MODE_SETTINGS":"Turn off only Bluetooth, NFC or Location instead. Calls and texts keep working.",
@@ -55,7 +56,8 @@ const D=[
 ["SCREEN",[["Display (brightness, timeout)","android.settings.DISPLAY_SETTINGS","H"]]],
 ["SYNC + BACKGROUND",[["Account sync","android.settings.SYNC_SETTINGS","M"],["Developer options (background limit)","android.settings.APPLICATION_DEVELOPMENT_SETTINGS","L"]]],
 ["NOTIFICATIONS",[["Notification settings","android.settings.NOTIFICATION_SETTINGS","L"]]],
-["SOUND + VIBRATION",[["Sound settings","android.settings.SOUND_SETTINGS","L"]]]];
+["SOUND + VIBRATION",[["Sound settings","android.settings.SOUND_SETTINGS","L"]]],
+["ADMIN + SECURITY",[["Security (find Device admin apps)","android.settings.SECURITY_SETTINGS","M"]]]];
 const S=JSON.parse(localStorage.pb||"{}"),c=document.getElementById("c"),N={H:"HIGH",M:"MEDIUM",L:"LOW"};
 D.forEach(([t,r])=>{const d=document.createElement("details");d.innerHTML="<summary>"+t+"</summary>";
 r.forEach(([n,a,l])=>{const w=document.createElement("div");w.className="row";
