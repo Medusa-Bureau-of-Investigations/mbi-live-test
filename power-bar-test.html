@@ -14,7 +14,7 @@ p.n{margin:10px 14px;color:#b9a6e8;font-size:13px}
 </style></head><body>
 <header><h1>POWER BAR</h1><small>Medusa Bureau of Investigations · 𝕄𝔹𝕀 CITIZENSLAW01 · Web S.I Tech division</small></header>
 <p class="n">Tick what you cut. Tap OPEN to go to the real phone setting. Ticks stay on this phone only.</p>
-<div id="c"></div>
+<p class="n" id="k" style="color:#7dffb0;font-weight:700"></p><div id="c"></div>
 <p class="n">ONLY WHEN USED: set an app's Battery to Restricted. It then runs only when you open it.</p>
 <p class="n">Android does not let any web page or app turn off other apps by itself. OPEN takes you to the switch.</p>
 <script>
@@ -31,5 +31,6 @@ const S=JSON.parse(localStorage.pb||"{}"),c=document.getElementById("c"),N={H:"H
 D.forEach(([t,r])=>{const d=document.createElement("details");d.innerHTML="<summary>"+t+"</summary>";
 r.forEach(([n,a,l])=>{const w=document.createElement("div");w.className="row";
 w.innerHTML='<input type="checkbox" id="'+a+'"'+(S[a]?" checked":"")+'><label for="'+a+'">'+n+'</label><span class="lv '+l+'">'+N[l]+'</span><a class="b" href="intent:#Intent;action='+a+';end">OPEN</a>';
-w.querySelector("input").onchange=e=>{S[a]=e.target.checked;localStorage.pb=JSON.stringify(S)};d.appendChild(w)});c.appendChild(d)});
+w.querySelector("input").onchange=e=>{S[a]=e.target.checked;localStorage.pb=JSON.stringify(S);K()};d.appendChild(w)});c.appendChild(d)});
+function K(){const a=document.querySelectorAll("#c input"),t=[...a].filter(x=>x.checked).length;document.getElementById("k").textContent="CUT: "+t+" of "+a.length}K();
 </script></body></html>
