@@ -11,6 +11,7 @@ summary{padding:12px;font-weight:700;color:#7dffb0;cursor:pointer}
 .H{background:#5a1f1f;color:#ffb3b3}.M{background:#5a4a1f;color:#ffe6a3}.L{background:#1f4a2e;color:#a3ffc4}
 a.b{color:#0c1410;background:#7dffb0;text-decoration:none;padding:5px 9px;border-radius:7px;font-size:13px}
 p.n{margin:10px 14px;color:#b9a6e8;font-size:13px}
+.w{font-size:12px;color:#b9cbbf;padding:0 12px 9px 36px;line-height:1.45}
 </style></head><body>
 <header><h1>POWER BAR</h1><small>Medusa Bureau of Investigations · 𝕄𝔹𝕀 CITIZENSLAW01 · Web S.I Tech division</small></header>
 <p class="n">Tick what you cut. Tap OPEN to go to the real phone setting. Ticks stay on this phone only.</p>
@@ -18,6 +19,25 @@ p.n{margin:10px 14px;color:#b9a6e8;font-size:13px}
 <p class="n" id="k" style="color:#7dffb0;font-weight:700"></p><div id="c"></div>
 <p class="n">ONLY WHEN USED: set an app's Battery to Restricted. It then runs only when you open it.</p>
 <p class="n">Android does not let any web page or app turn off other apps by itself. OPEN takes you to the switch.</p>
+<script>const W={
+"android.intent.action.POWER_USAGE_SUMMARY":["Shows which apps drain battery","Find the worst app first","Nothing, it only shows"],
+"android.settings.BATTERY_SAVER_SETTINGS":["Slows background work","Battery lasts longer","Phone feels slower, notifications and sync can be late"],
+"android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS":["Pick which apps may run unrestricted","Keep draining apps optimized","If Seeker is optimized, background scans stop"],
+"android.settings.DATA_USAGE_SETTINGS":["Shows mobile data per app, sets limits","Stops hidden data drain","An app cut from mobile data will not update away from Wi-Fi"],
+"android.settings.DATA_ROAMING_SETTINGS":["Blocks data outside your network","Avoids roaming charges","No mobile data when travelling"],
+"android.settings.MANAGE_APPLICATIONS_SETTINGS":["Stop or restrict one app","Cuts apps you do not use","A stopped app misses alarms and messages until reopened"],
+"android.settings.USAGE_ACCESS_SETTINGS":["Lets an app read which app uses what","Needed for the what-is-doing-what list","That app can see your app usage times"],
+"android.settings.LOCATION_SOURCE_SETTINGS":["Turns GPS off","GPS is a big drain","Maps, Seeker ground spots and location sharing stop"],
+"android.settings.BLUETOOTH_SETTINGS":["Turns Bluetooth off","Less radio use, fewer devices see you","Speaker, watch and Seeker Bluetooth scan stop"],
+"android.settings.WIFI_SETTINGS":["Turns Wi-Fi off","Saves scan power away from home","Phone uses mobile data instead, Seeker Wi-Fi scan stops"],
+"android.settings.NFC_SETTINGS":["Turns NFC off","Rarely needed, one less radio","Tap to pay stops"],
+"android.settings.AIRPLANE_MODE_SETTINGS":["Turns all radios off","Biggest cut, nothing transmits","No calls, texts or data"],
+"android.settings.DISPLAY_SETTINGS":["Lowers brightness and screen timeout","The screen is often the top drain","Harder to read in sunlight"],
+"android.settings.SYNC_SETTINGS":["Stops accounts syncing in the background","Cuts data and battery","Mail, contacts and photos do not update until you sync"],
+"android.settings.APPLICATION_DEVELOPMENT_SETTINGS":["Limits background processes","Fewer apps running at once","Advanced menu, a wrong change can break apps"],
+"android.settings.NOTIFICATION_SETTINGS":["Turns app notifications off","Each one wakes the phone","You miss messages from that app"],
+"android.settings.SOUND_SETTINGS":["Cuts vibration and sounds","The vibration motor uses power","You may miss calls"]};</script>
+
 <script>
 const D=[
 ["BATTERY + ENERGY",[["Battery usage by app","android.intent.action.POWER_USAGE_SUMMARY","H"],["Battery saver","android.settings.BATTERY_SAVER_SETTINGS","H"],["Battery optimization per app","android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS","M"]]],
@@ -32,7 +52,7 @@ const S=JSON.parse(localStorage.pb||"{}"),c=document.getElementById("c"),N={H:"H
 D.forEach(([t,r])=>{const d=document.createElement("details");d.innerHTML="<summary>"+t+"</summary>";
 r.forEach(([n,a,l])=>{const w=document.createElement("div");w.className="row";
 w.innerHTML='<input type="checkbox" id="'+a+'"'+(S[a]?" checked":"")+'><label for="'+a+'">'+n+'</label><span class="lv '+l+'">'+N[l]+'</span><a class="b" href="intent:#Intent;action='+a+';end">OPEN</a>';
-w.querySelector("input").onchange=e=>{S[a]=e.target.checked;localStorage.pb=JSON.stringify(S);K()};d.appendChild(w)});c.appendChild(d)});
+w.querySelector("input").onchange=e=>{S[a]=e.target.checked;localStorage.pb=JSON.stringify(S);K()};d.appendChild(w);if(W[a]){const x=document.createElement("div");x.className="w";x.innerHTML="WHY IT WANTS TO: "+W[a][0]+"<br>WHY IT SHOULD: "+W[a][1]+"<br>WHAT BAD HAPPENS IF YOU DO: "+W[a][2];d.appendChild(x)}});c.appendChild(d)});
 function K(){const a=document.querySelectorAll("#c input"),t=[...a].filter(x=>x.checked).length;document.getElementById("k").textContent="CUT: "+t+" of "+a.length}K();
 function R(n,v){return '<div class="row"><label>'+n+'</label><b>'+v+'</b></div>'}
 function T(s){if(!isFinite(s)||s<=0)return "-";return Math.floor(s/3600)+"h "+Math.round(s%3600/60)+"m"}
