@@ -23,7 +23,10 @@ const D=[
 ["DATA DRAIN",[["Mobile data usage by app","android.settings.DATA_USAGE_SETTINGS","H"],["Data roaming","android.settings.DATA_ROAMING_SETTINGS","M"]]],
 ["CPU + APPS",[["All apps (force stop, restrict)","android.settings.MANAGE_APPLICATIONS_SETTINGS","H"],["Usage access","android.settings.USAGE_ACCESS_SETTINGS","L"]]],
 ["PHONE RADIOS",[["Location","android.settings.LOCATION_SOURCE_SETTINGS","H"],["Bluetooth","android.settings.BLUETOOTH_SETTINGS","M"],["Wi-Fi","android.settings.WIFI_SETTINGS","M"],["NFC","android.settings.NFC_SETTINGS","L"],["Airplane mode","android.settings.AIRPLANE_MODE_SETTINGS","H"]]],
-["SCREEN",[["Display (brightness, timeout)","android.settings.DISPLAY_SETTINGS","H"]]]];
+["SCREEN",[["Display (brightness, timeout)","android.settings.DISPLAY_SETTINGS","H"]]],
+["SYNC + BACKGROUND",[["Account sync","android.settings.SYNC_SETTINGS","M"],["Developer options (background limit)","android.settings.APPLICATION_DEVELOPMENT_SETTINGS","L"]]],
+["NOTIFICATIONS",[["Notification settings","android.settings.NOTIFICATION_SETTINGS","L"]]],
+["SOUND + VIBRATION",[["Sound settings","android.settings.SOUND_SETTINGS","L"]]]];
 const S=JSON.parse(localStorage.pb||"{}"),c=document.getElementById("c"),N={H:"HIGH",M:"MEDIUM",L:"LOW"};
 D.forEach(([t,r])=>{const d=document.createElement("details");d.innerHTML="<summary>"+t+"</summary>";
 r.forEach(([n,a,l])=>{const w=document.createElement("div");w.className="row";
